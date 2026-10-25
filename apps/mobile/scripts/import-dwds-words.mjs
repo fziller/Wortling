@@ -342,7 +342,7 @@ if (smokeTests) {
   }
 }
 
-const collator = new Intl.Collator("de-DE", { sensitivity: "base" });
+const collator = new Intl.Collator("de-DE", { sensitivity: "variant" });
 const initialSortedWords = Array.from(words).sort(collator.compare);
 
 // Build tiered targets from frequency data (SUBTLEX-DE via FrequencyWords) + morphology buckets.

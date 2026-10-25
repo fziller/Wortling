@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { allowedGuesses } from "./content";
-import { applyBetweenHint, getBetweenRevealedHintLetters, getOpenAlphabetLetters, getTargetRangeMetrics } from "./engine";
+import { applyBetweenHint, compareWords, getBetweenRevealedHintLetters, getOpenAlphabetLetters, getTargetRangeMetrics, submitGuess } from "./engine";
 import type { BetweenState } from "./types";
 
 describe("between engine", () => {
@@ -24,9 +24,28 @@ describe("between engine", () => {
   it("shows available letters for the active input position", () => {
     expect(getOpenAlphabetLetters("insel", "kuppe", 0)).toEqual(["I", "J", "K"]);
     expect(getOpenAlphabetLetters("hanau", "insel", 0)).toEqual(["H", "I"]);
-    expect(getOpenAlphabetLetters("insel", "kuppe", 1, ["j", "", "", "", ""])).toEqual("AÄBCDEFGHIJKLMNOÖPQRSTUÜVWXYZ".split(""));
+    expect(getOpenAlphabetLetters("insel", "kuppe", 1, ["j", "", "", "", ""])).toEqual(["A", "Ä", "E", "I", "O", "U", "Ü"]);
     expect(getOpenAlphabetLetters("insel", "kuppe", 1, ["a", "", "", "", ""])).toEqual([]);
-    expect(getOpenAlphabetLetters("hanau", "hanaw", 4, ["h", "a", "n", "a", ""])).toEqual(["V"]);
+    expect(getOpenAlphabetLetters("hanau", "hanaw", 4, ["h", "a", "n", "a", ""])).toEqual([]);
+    expect(getOpenAlphabetLetters("rügen", "rumpf", 1, ["r", "", "", "", ""])).toEqual(["U", "Ü"]);
+  });
+
+  it("sorts umlauts as distinct letters", () => {
+    expect(compareWords("u", "ü")).toBeLessThan(0);
+    expect(compareWords("ruder", "rügen")).toBeLessThan(0);
+    expect(compareWords("rügen", "rumpf")).toBeLessThan(0);
+  });
+
+  it("rejects guesses outside the open range", () => {
+    const state: BetweenState = {
+      targetWord: "rumpf",
+      lowerBound: "rügen",
+      upperBound: "zuzug",
+      guesses: [],
+      status: "playing",
+    };
+
+    expect(submitGuess(state, "ruder")).toMatchObject({ ok: false, reason: "Dieses Wort liegt außerhalb des offenen Bereichs." });
   });
 
   it("adds random hint positions without repeating them", () => {

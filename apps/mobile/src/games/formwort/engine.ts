@@ -57,6 +57,23 @@ export function getFormwortLetterStates(state: FormwortState): Record<string, Ke
   return letterStates;
 }
 
+function matchesFormwortPattern(symbols: readonly string[], letters: readonly string[]): boolean {
+  const letterBySymbol = new Map<string, string>();
+  const symbolByLetter = new Map<string, string>();
+
+  return symbols.every((symbol, index) => {
+    const letter = letters[index];
+    const knownLetter = letterBySymbol.get(symbol);
+    const knownSymbol = symbolByLetter.get(letter);
+
+    if ((knownLetter && knownLetter !== letter) || (knownSymbol && knownSymbol !== symbol)) return false;
+
+    letterBySymbol.set(symbol, letter);
+    symbolByLetter.set(letter, symbol);
+    return true;
+  });
+}
+
 export function submitFormwortGuess(puzzle: FormwortPuzzle, state: FormwortState, rawGuess: string, options: { ignoreAttemptLimit?: boolean } = {}): FormwortSubmitResult {
   const value = normalizeWorttrefferGuess(rawGuess);
 
@@ -75,6 +92,10 @@ export function submitFormwortGuess(puzzle: FormwortPuzzle, state: FormwortState
   // Keep archived/persisted puzzles playable if editorial word pools change.
   if (!allowedGuesses.has(value) && value !== normalizeWorttrefferGuess(puzzle.answer)) {
     return { ok: false, state, reason: "Unbekanntes Wort." };
+  }
+
+  if (!matchesFormwortPattern(puzzle.symbols, Array.from(value))) {
+    return { ok: false, state, reason: "Dieses Wort passt nicht zu den Formen." };
   }
 
   if (state.guesses.some((guess) => guess.value === value)) {

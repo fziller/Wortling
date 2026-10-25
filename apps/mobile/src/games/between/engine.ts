@@ -1,7 +1,7 @@
 import { allowedGuesses, WORD_LENGTH } from "./content";
 import { BetweenState, GuessResult } from "./types";
 
-const collator = new Intl.Collator("de-DE", { sensitivity: "base" });
+const collator = new Intl.Collator("de-DE", { sensitivity: "variant" });
 const alphabet = "aäbcdefghijklmnoöpqrstuüvwxyz";
 const allowedGuessSet = new Set(allowedGuesses);
 const wordRankByWord = new Map(allowedGuesses.map((word, index) => [word, index]));
@@ -152,16 +152,13 @@ export function getOpenAlphabetLetters(
     return alphabet.toLocaleUpperCase("de-DE").split("");
   }
 
+  const wordsInRange = allowedGuesses.filter((word) => (
+    compareWords(word, normalizedLower) > 0 && compareWords(word, normalizedUpper) < 0
+  ));
+
   return alphabet
     .split("")
-    .filter((letter) => {
-      const candidatePrefix = `${prefix}${letter}`;
-      const remainingLength = WORD_LENGTH - candidatePrefix.length;
-      const lowestCandidate = `${candidatePrefix}${"a".repeat(remainingLength)}`;
-      const highestCandidate = `${candidatePrefix}${"z".repeat(remainingLength)}`;
-
-      return compareWords(highestCandidate, normalizedLower) > 0 && compareWords(lowestCandidate, normalizedUpper) < 0;
-    })
+    .filter((letter) => wordsInRange.some((word) => word.startsWith(`${prefix}${letter}`)))
     .join("")
     .toLocaleUpperCase("de-DE")
     .split("");
@@ -193,6 +190,10 @@ export function submitGuess(state: BetweenState, rawGuess: string): GuessResult 
 
   if (state.guesses.some((guess) => guess.word === word)) {
     return { ok: false, state, reason: "Das Wort hattest du schon." };
+  }
+
+  if (compareWords(word, state.lowerBound) <= 0 || compareWords(word, state.upperBound) >= 0) {
+    return { ok: false, state, reason: "Dieses Wort liegt außerhalb des offenen Bereichs." };
   }
 
   const targetComparison = compareWords(word, state.targetWord);

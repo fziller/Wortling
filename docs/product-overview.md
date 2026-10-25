@@ -17,7 +17,7 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 | Anagramm | Reorder scrambled letters into a German word. | New rounds use curated five- to eight-letter words (5% / 40% / 35% / 20%). Place every tile once, solve within five wrong attempts, and use hints to lock correct positions across further attempts. Valid alternative anagrams also win and are shown as the solved word. |
 | Dazwischen | Narrow down a German target word alphabetically. | Guess valid 5-letter words; each guess shows whether the target comes before or after it. |
 | Galgenwort | Guess a German word before running out of mistakes. | Guess letters from a clue category; wrong guesses count against the limit. |
-| Formwort | Solve a 5- to 7-letter word with shape and color feedback. | Guess words and use visual hints to infer repeated letters and positions. |
+| Formwort | Solve a 5- to 7-letter word with shape and color feedback. | Guess words whose repeated-letter pattern matches the shapes, then use color feedback to infer positions. |
 | Worttreffer | Guess a 4- to 7-letter word with color feedback. | Green means correct position, yellow means present elsewhere, gray means absent. |
 | Wortschmelze | Guess an 8-letter merge made from two overlapping 5-letter German words. | The last two letters of the first word are the first two letters of the second word; color feedback matches Worttreffer. |
 | Wabenwort | Build German words from a seven-letter honeycomb. | Words have at least four letters, must use the center letter, and may repeat letters. Every valid generated word form counts; curated common words power hints and the visible solution pool. Longer words score more; pangrams use all seven letters. Reach Gold to complete a round. |

@@ -39,7 +39,7 @@ export const gameHelp = {
     title: "So geht Formwort",
     paragraphs: [
       "Errate das Wort in sechs Versuchen.",
-      "Oben siehst du Formen für die Buchstaben des Lösungsworts. Gleiche Formen bedeuten gleiche Buchstaben.",
+      "Oben siehst du Formen für die Buchstaben des Lösungsworts. Gleiche Formen bedeuten gleiche Buchstaben, unterschiedliche Formen unterschiedliche Buchstaben.",
       "Nach jedem Versuch zeigt Grün die richtige Stelle, Gelb einen enthaltenen Buchstaben und Grau einen falschen Buchstaben.",
       "Ein Hinweis zeigt einen Lösungsbuchstaben als Platzhalter, schränkt deine Eingabe aber nicht ein."
     ]

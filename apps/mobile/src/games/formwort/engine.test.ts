@@ -48,10 +48,23 @@ describe("formwort engine", () => {
   });
 
   it("submits guesses with wordle feedback", () => {
-    const result = submitFormwortGuess(puzzle, createFormwortState(puzzle), "apfel");
+    const distinctLetterPuzzle = createFormwortPuzzle("apfel", 5, "distinct-letters");
+    const result = submitFormwortGuess(distinctLetterPuzzle, createFormwortState(distinctLetterPuzzle), "kater");
 
     expect(result.ok).toBe(true);
-    expect(result.state.guesses[0].marks).toEqual(["correct", "absent", "absent", "correct", "present"]);
+    expect(result.state.guesses[0].marks).toEqual(["absent", "present", "absent", "correct", "absent"]);
+  });
+
+  it("rejects guesses that do not match the forms", () => {
+    const result = submitFormwortGuess(puzzle, createFormwortState(puzzle), "apfel");
+
+    expect(result).toMatchObject({ ok: false, reason: "Dieses Wort passt nicht zu den Formen." });
+  });
+
+  it("accepts a guess with the same repeated-letter pattern", () => {
+    const result = submitFormwortGuess(puzzle, createFormwortState(puzzle), "reell");
+
+    expect(result.ok).toBe(true);
   });
 
   it("wins and rejects repeated guesses", () => {

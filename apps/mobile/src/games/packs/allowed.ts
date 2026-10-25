@@ -22,7 +22,7 @@ export function getAllAllowedGuesses(length: number): readonly string[] {
   if (mergedListCache.has(length)) return mergedListCache.get(length)!;
   const core = coreByLength[length] ?? [];
   const bio = bioByLength[length] ?? [];
-  const merged = [...new Set([...core, ...bio])].sort(new Intl.Collator("de-DE", { sensitivity: "base" }).compare);
+  const merged = [...new Set([...core, ...bio])].sort(new Intl.Collator("de-DE", { sensitivity: "variant" }).compare);
   mergedListCache.set(length, merged);
   mergedByLengthCache.set(length, new Set(merged));
   return merged;
@@ -48,4 +48,4 @@ export function isAllowedGuess(word: string, length?: number): boolean {
 // Flat set for engines that validate without length (e.g. worttreffer guessWords)
 const allAllowedFlat = new Set<string>([4, 5, 6, 7].flatMap((len) => [...getAllAllowedGuesses(len)] as string[]));
 export const allAllowedGuessesSet = allAllowedFlat;
-export const allAllowedGuessesList = [...allAllowedFlat].sort(new Intl.Collator("de-DE", { sensitivity: "base" }).compare);
+export const allAllowedGuessesList = [...allAllowedFlat].sort(new Intl.Collator("de-DE", { sensitivity: "variant" }).compare);
