@@ -66,6 +66,10 @@ const MIGRATIONS: Record<number, string> = {
     ALTER TABLE game_sessions ADD COLUMN official_loss_attempt_count INTEGER;
     ALTER TABLE game_sessions ADD COLUMN post_loss_completion TEXT;
   `,
+  3: `
+    ALTER TABLE game_sessions ADD COLUMN round_scope TEXT NOT NULL DEFAULT 'free';
+    CREATE INDEX IF NOT EXISTS idx_game_sessions_round_scope ON game_sessions (round_scope);
+  `,
 };
 
 export function initStats(): Promise<SQLite.SQLiteDatabase> {

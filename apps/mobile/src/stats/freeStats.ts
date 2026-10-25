@@ -1,5 +1,6 @@
 import { getBerlinDateKey } from "@/daily/date";
 import { generateDailyKniffe } from "@/dailyKniffe";
+import { applyDailyStreakMigration, migrateLegacyDailyStreak } from "@/dailyKniffe/streakMigration";
 import { games } from "@/games/registry";
 
 import { computeLifetimeStats, computePersonalRecords, type LifetimeStats, type PersonalRecords } from "./engine/lifetime";
@@ -23,11 +24,12 @@ export type FreeStats = {
 };
 
 export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<FreeStats> {
-  const [sessions, guesses, silbenmixGuesses, recent] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getRecentSessions(5)]);
+  const [sessions, guesses, silbenmixGuesses, recent, migration] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getRecentSessions(5), migrateLegacyDailyStreak(todayKey)]);
+  const exactDailyStreak = summarizeWinDays(sessions.filter((session) => session.roundScope === "daily"), todayKey, resolveDailyGameIds);
 
   return {
     activityStreak: computeStreaks(sessions.map((session) => session.playDate), todayKey),
-    winDayStreak: summarizeWinDays(sessions, todayKey, resolveDailyGameIds),
+    winDayStreak: applyDailyStreakMigration(exactDailyStreak, migration, todayKey),
     lifetime: computeLifetimeStats(sessions),
     words: computeWordStats(guesses),
     records: computePersonalRecords(sessions),
@@ -38,11 +40,15 @@ export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<Free
 }
 
 export async function loadCurrentWinDayStreak(todayKey = getBerlinDateKey()): Promise<StreakSummary & { todayIsWinDay: boolean }> {
-  const sessions = await getAllSessions();
+  const [sessions, migration] = await Promise.all([getAllSessions(), migrateLegacyDailyStreak(todayKey)]);
 
-  return summarizeWinDays(sessions, todayKey, resolveDailyGameIds);
+  return applyDailyStreakMigration(
+    summarizeWinDays(sessions.filter((session) => session.roundScope === "daily"), todayKey, resolveDailyGameIds),
+    migration,
+    todayKey,
+  );
 }
 
-function resolveDailyGameIds(dateKey: string): string[] {
-  return generateDailyKniffe({ dateKey, games }).map((kniff) => kniff.gameId);
+function resolveDailyGameIds(dateKey: string) {
+  return generateDailyKniffe({ dateKey, games }).map((kniff) => ({ gameId: kniff.gameId, id: kniff.id }));
 }

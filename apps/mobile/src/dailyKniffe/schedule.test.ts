@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+
+import { getScheduledDailyKniff, getScheduledDailyPuzzle, getScheduledDailyKniffDates } from "./schedule";
+
+describe("Daily Kniff schedule", () => {
+  it("has a stable, three-puzzle bundle for the launch day", () => {
+    const bundle = getScheduledDailyKniff("2026-10-22");
+
+    expect(bundle?.puzzles).toHaveLength(3);
+    expect(bundle?.puzzles.map((puzzle) => puzzle.gameId)).toEqual(["worttreffer", "formwort", "wortcode"]);
+    expect(new Set(bundle?.puzzles.map((puzzle) => puzzle.wordLength))).toEqual(new Set([5, 6, 7]));
+  });
+
+  it("keeps concrete puzzle payloads addressable by game and date", () => {
+    const puzzle = getScheduledDailyPuzzle("worttreffer", "2026-10-22");
+
+    expect(puzzle).toMatchObject({
+      gameId: "worttreffer",
+      puzzleId: "daily-v1:2026-10-22:worttreffer",
+      wordLength: 5,
+    });
+    expect(puzzle?.answer).toMatch(/^[a-zäöüß]+$/u);
+  });
+
+  it("preserves the published v1 bundle and rotates v2 games from the next day", () => {
+    expect(getScheduledDailyKniff("2026-10-25")?.puzzles.map((puzzle) => puzzle.gameId)).toEqual([
+      "worttreffer",
+      "formwort",
+      "wortcode",
+    ]);
+    expect(getScheduledDailyKniff("2026-10-26")?.puzzles.map((puzzle) => puzzle.gameId)).toEqual([
+      "wortcode",
+      "galgenwort",
+      "anagramm",
+    ]);
+  });
+
+  it("covers three years of immutable dates", () => {
+    const dates = getScheduledDailyKniffDates();
+
+    expect(dates[0]).toBe("2026-10-22");
+    expect(dates.at(-1)).toBe("2029-10-21");
+    expect(dates).toHaveLength(1096);
+  });
+
+  it("keeps every bundle eligible, distinct, and difficulty-balanced", () => {
+    for (const dateKey of getScheduledDailyKniffDates()) {
+      const bundle = getScheduledDailyKniff(dateKey)!;
+      expect(new Set(bundle.puzzles.map((puzzle) => puzzle.gameId))).toHaveLength(3);
+      expect(bundle.puzzles.map((puzzle) => puzzle.gameId)).not.toContain("wortleiter");
+      expect(bundle.puzzles.map((puzzle) => puzzle.gameId)).not.toContain("doppel");
+      expect(new Set(bundle.puzzles.map((puzzle) => puzzle.difficulty))).toEqual(new Set(["easy", "medium", "hard"]));
+      expect(bundle.puzzles.every((puzzle) => Array.from(puzzle.answer).length === puzzle.wordLength)).toBe(true);
+    }
+  });
+});

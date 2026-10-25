@@ -24,6 +24,7 @@ import { OnboardingModal } from "@/onboarding/OnboardingModal";
 import { hasSeenOnboarding, markOnboardingSeen } from "@/onboarding/storage";
 import { loadDailyKniffeSeedOverride } from "@/storage/dailyKniffeDev";
 import { hasSeenDailyKniffeReward, markDailyKniffeRewardSeen } from "@/dailyKniffe/rewardStorage";
+import { hasUnfinishedArchivedDailyKniffe } from "@/dailyKniffe/archive";
 import { loadCurrentWinDayStreak } from "@/stats/freeStats";
 import { isStartedProgress, loadProgressForGames, type StoredProgress } from "@/storage/progress";
 import { hydrateRecentRounds } from "@/storage/recentRounds";
@@ -39,6 +40,7 @@ export default function HomeScreen() {
   const [winDayStreak, setWinDayStreak] = useState({ current: 0, longest: 0, todayIsWinDay: false });
   const [seedOverride, setSeedOverride] = useState<number | undefined>();
   const [dailyRewardSeen, setDailyRewardSeen] = useState(true);
+  const [hasUnfinishedArchive, setHasUnfinishedArchive] = useState(false);
   const completedEventIds = useRef(new Set<string>());
   const celebratedDateKeys = useRef(new Set<string>());
   const orderedGames = homeOrder
@@ -56,6 +58,9 @@ export default function HomeScreen() {
   const dailyKniffCompletedGames = useMemo(() => Object.fromEntries(
     dailyKniffe.map((kniff) => [kniff.gameId, isDailyKniffCompleted(progressByGame[kniff.gameId])]),
   ), [dailyKniffe, progressByGame]);
+  const dailyKniffDifficulties = useMemo(() => Object.fromEntries(
+    dailyKniffe.flatMap((kniff) => kniff.difficulty ? [[kniff.gameId, kniff.difficulty] as const] : []),
+  ) as Record<string, "easy" | "medium" | "hard">, [dailyKniffe]);
   const dailySummary = getDailyKniffeSummary(dailyKniffe, progressByGame);
 
   useEffect(() => {
@@ -71,15 +76,17 @@ export default function HomeScreen() {
       loadCurrentWinDayStreak(),
       hasSeenOnboarding(),
       currentNews ? hasSeenNews(currentNews.id) : Promise.resolve(true),
-      loadProgressForGames(games.map((game) => game.id), dateKey),
+      loadProgressForGames(dailyKniffe.map((kniff) => kniff.gameId), dateKey, "daily"),
       hasSeenDailyKniffeReward(dateKey),
+      hasUnfinishedArchivedDailyKniffe(dateKey),
       hydrateRecentRounds(),
-    ]).then(([nextSeedOverride, nextStreak, seenOnboarding, seenNews, progress, seenDailyReward]) => {
+    ]).then(([nextSeedOverride, nextStreak, seenOnboarding, seenNews, progress, seenDailyReward, nextHasUnfinishedArchive]) => {
       if (!mounted) return;
       setSeedOverride(nextSeedOverride);
       setWinDayStreak(nextStreak);
       setProgressByGame(progress);
       setDailyRewardSeen(seenDailyReward);
+      setHasUnfinishedArchive(nextHasUnfinishedArchive);
       updateBadgeCount(progress, dateKey, nextSeedOverride);
       scheduleDailyReminder().catch(() => {});
       if (!seenOnboarding) setOnboardingVisible(true);
@@ -94,7 +101,7 @@ export default function HomeScreen() {
     return () => {
       mounted = false;
     };
-  }, [dateKey, posthog]));
+  }, [dailyKniffe, dateKey, posthog]));
 
   useEffect(() => {
     for (const kniff of dailyKniffe) {
@@ -128,7 +135,7 @@ export default function HomeScreen() {
       completed: String(isDailyKniffCompleted(progressByGame[gameId])),
     });
 
-    router.push(game.route as never);
+    router.push({ pathname: game.route as never, params: { dateKey, scope: "daily" } });
   }
 
   async function closeOnboarding(action: "started" | "dismissed") {
@@ -159,8 +166,10 @@ export default function HomeScreen() {
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <DailyKniffeCard
           completedGames={dailyKniffCompletedGames}
+          difficulties={dailyKniffDifficulties}
           games={dailyKniffGames}
           onContinue={openNextDailyKniff}
+          onOpenArchive={hasUnfinishedArchive ? () => router.push("/tageskniffe-archiv" as never) : undefined}
           onOpenGame={openDailyKniff}
           streakCurrent={winDayStreak.current}
           summary={dailySummary}

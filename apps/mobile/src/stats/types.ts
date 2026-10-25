@@ -1,6 +1,6 @@
 export type GameOutcome = "won" | "lost" | "revealed" | "abandoned";
 
-export const STATS_SCHEMA_VERSION = 2;
+export const STATS_SCHEMA_VERSION = 3;
 export const STATS_DB_NAME = "wortkniff-stats.db";
 
 export type GameSessionRow = {
@@ -8,6 +8,7 @@ export type GameSessionRow = {
   gameId: string;
   gameVersion: number;
   playDate: string;
+  roundScope?: "free" | "daily" | "daily_archive";
   puzzleId: string | null;
   startedAt: string;
   completedAt: string | null;
@@ -31,6 +32,7 @@ export type GameSessionRow = {
 export type SessionStartInput = {
   gameId: string;
   playDate: string;
+  roundScope?: "free" | "daily" | "daily_archive";
   puzzleId?: string;
   gameVersion?: number;
   wordLength?: number;

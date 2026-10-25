@@ -61,4 +61,16 @@ describe("summarizeWinDays", () => {
 
     expect(summarizeWinDays(sessions, today, daily)).toMatchObject({ current: 1, longest: 1, todayIsWinDay: true });
   });
+
+  it("requires the exact scheduled puzzle, not merely a win in the same game", () => {
+    const scheduled = (dateKey: string) => dateKey === "2026-08-23"
+      ? [{ gameId: "a", id: "scheduled-a" }, { gameId: "b", id: "scheduled-b" }]
+      : [];
+    const sessions = [
+      { playDate: "2026-08-23", gameId: "a", puzzleId: "free-a", outcome: "won" as const },
+      { playDate: "2026-08-23", gameId: "b", puzzleId: "scheduled-b", outcome: "won" as const },
+    ];
+
+    expect(summarizeWinDays(sessions, today, scheduled)).toMatchObject({ current: 0, todayIsWinDay: false });
+  });
 });

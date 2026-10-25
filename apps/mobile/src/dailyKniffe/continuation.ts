@@ -21,10 +21,11 @@ export function useNextOpenDailyKniff(currentGameId: string, dateKey: string, cu
       return;
     }
 
-    loadProgressForGames(dailyKniffe.map((kniff) => kniff.gameId), dateKey).then((progress) => {
+    loadProgressForGames(dailyKniffe.map((kniff) => kniff.gameId), dateKey, "daily").then((progress) => {
       if (!mounted) return;
       const next = dailyKniffe.find((kniff) => kniff.gameId !== currentGameId && !isDailyKniffCompleted(progress[kniff.gameId]));
-      setNextRoute(next ? gameRegistry[next.gameId]?.route ?? null : null);
+      const route = next ? gameRegistry[next.gameId]?.route : null;
+      setNextRoute(route ? `${route}?dateKey=${encodeURIComponent(dateKey)}&scope=daily` : null);
     }).catch(() => {
       if (mounted) setNextRoute(null);
     });

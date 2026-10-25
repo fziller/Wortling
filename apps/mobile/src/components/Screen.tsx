@@ -2,8 +2,8 @@ import { tokens } from "@/design/tokens";
 import * as Device from "expo-device";
 import { LinearGradient } from "expo-linear-gradient";
 import { VideoView, useVideoPlayer } from "expo-video";
-import { PropsWithChildren, ReactNode, useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import { PropsWithChildren, ReactNode, useEffect, useMemo } from "react";
+import { AppState, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const gameBackgroundVideos = [
@@ -88,6 +88,14 @@ function BackgroundVideo() {
     player.muted = true;
     player.play();
   });
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (status) => {
+      if (status === "active") player.play();
+    });
+
+    return () => subscription.remove();
+  }, [player]);
 
   return (
     <VideoView

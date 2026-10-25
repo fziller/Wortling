@@ -36,14 +36,16 @@ Wortkniff is an offline-first German word-game app. It provides short daily puzz
 
 - A new installation starts with **three hints**. Hints are global across games and regenerate one every 30 minutes until the balance reaches three. Development and Preview builds can select a shorter debug-only interval; Production always uses 30 minutes.
 - Hint behavior is game-specific: most word games reveal a target-letter placeholder; Anagramm locks one correct unresolved position in the same green Worttreffer-style input tile and keeps it there across further attempts; Galgenwort reveals a correct letter; Wortleiter inserts a valid next step; Wabenwort reveals a missing word; Silbenmix marks a start syllable or adjacent pair, or reveals one missing word; Doppel reveals its staged clues.
-- Revealing a solution ends the official round without a win. Games with attempt limits allow continued play after an official loss; that later solve does not change the official loss used for streaks and win rates.
+- Revealing a solution ends the official free-play round without a win. Tageskniffe never reveal their solution, including after an official loss. Games with attempt limits allow continued play after an official loss; that later solve does not change the official loss used for streaks and win rates.
 
 ## Daily loop and progression
 
-- Every Berlin calendar day, **Tageskniffe** highlights three existing game modes.
+- Every Berlin calendar day, **Tageskniffe** presents three fixed, globally identical puzzles. Bundles published through 25 October 2026 remain Worttreffer, Formwort, and Wortcode; from 26 October 2026 onward, Worttreffer, Formwort, Wortcode, Anagramm, and Galgenwort rotate through the bundles. Easy/medium/hard word-length roles rotate daily; Wortleiter and Doppel are excluded.
 - Completing all three gives one completed day and contributes to the local daily streak.
 - Home, result screens, and optional notifications point players to the next unfinished Tageskniff. Moving from a result to the next Tageskniff replaces the completed game in navigation, so Back returns to Home.
 - In-progress rounds, draft input, and completion state are stored locally. Home exposes a `Weiterspielen` shortcut when relevant.
+- **Tageskniffe-Archiv** lists incomplete past bundles from the last 90 days. Archive rounds use the original immutable puzzle, count toward personal statistics, and do not repair or extend the current streak.
+- When fixed Tageskniffe first arrive, an existing active Tageskniffe streak carries over once. No historic free-play rounds are reclassified.
 - New rounds are random and avoid each game's ten most recently selected puzzles; an in-progress round still resumes unchanged.
 
 ## Onboarding, help, and feedback

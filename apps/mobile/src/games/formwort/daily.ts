@@ -8,6 +8,7 @@ import type { FormwortPuzzle } from "./types";
 import { pickRandomTargetWordWithPack } from "../packs/selection";
 import type { PacksSettings } from "@/storage/packs";
 import { pickFreshRound } from "@/storage/recentRounds";
+import type { ScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 
 type FormwortWordLength = Exclude<SupportedWordLength, 4>;
 
@@ -17,6 +18,12 @@ export function createDailyFormwortGame(date = new Date(), preset: BucketPreset 
   const dateKey = getBerlinDateKey(date);
 
   return createNextFormwortGame(undefined, dateKey, preset, packs);
+}
+
+export function createScheduledFormwortGame(dateKey: string, entry: ScheduledDailyPuzzle) {
+  if (entry.gameId !== "formwort") throw new Error("Expected a Formwort Daily puzzle.");
+  const puzzle = createFormwortPuzzle(entry.answer, entry.wordLength, entry.puzzleId);
+  return { dateKey, puzzle, state: createFormwortState(puzzle) };
 }
 
 export function createNextFormwortGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings) {

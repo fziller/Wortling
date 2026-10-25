@@ -89,7 +89,7 @@ export const games = [
     route: "/games/wortleiter",
     estimatedMinutes: 4,
     badge: "4 Buchstaben",
-    dailyKniffEligible: true
+    dailyKniffEligible: false
   },
   {
     id: "wortcode",

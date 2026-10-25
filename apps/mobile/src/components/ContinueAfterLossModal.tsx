@@ -6,10 +6,11 @@ import { tokens } from "@/design/tokens";
 type ContinueAfterLossModalProps = {
   onContinue: () => void;
   onGiveUp: () => void;
+  showGiveUp?: boolean;
   visible: boolean;
 };
 
-export function ContinueAfterLossModal({ onContinue, onGiveUp, visible }: ContinueAfterLossModalProps) {
+export function ContinueAfterLossModal({ onContinue, onGiveUp, showGiveUp = true, visible }: ContinueAfterLossModalProps) {
   const progress = useSharedValue(visible ? 1 : 0);
   progress.value = withSpring(visible ? 1 : 0, { damping: 18, stiffness: 220 });
   const style = useAnimatedStyle(() => ({ opacity: progress.value, transform: [{ scale: 0.94 + progress.value * 0.06 }] }));
@@ -22,9 +23,11 @@ export function ContinueAfterLossModal({ onContinue, onGiveUp, visible }: Contin
           <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.button, styles.primary]}>
             <Text style={styles.primaryText}>Weiterknobeln</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={onGiveUp} style={[styles.button, styles.secondary]}>
-            <Text style={styles.secondaryText}>Aufgeben & Lösung ansehen</Text>
-          </Pressable>
+          {showGiveUp ? (
+            <Pressable accessibilityRole="button" onPress={onGiveUp} style={[styles.button, styles.secondary]}>
+              <Text style={styles.secondaryText}>Aufgeben & Lösung ansehen</Text>
+            </Pressable>
+          ) : null}
         </Animated.View>
       </View>
     </Modal>

@@ -3,6 +3,8 @@ daily_kniff_completed,daily,Tageskniff offiziell abgeschlossen,dateKey|gameId,No
 daily_kniff_opened,daily,Tageskniff von Home geöffnet,dateKey|gameId|completed,No gameplay content
 daily_kniffe_all_completed,daily,Alle Tageskniffe gewonnen,dateKey|streak,No gameplay content
 daily_kniffe_viewed,daily,Home zeigt Tageskniffe,dateKey|total,No gameplay content
+daily_kniffe_archive_opened,daily,Offenen Archivtag geöffnet,dateKey|completed|total,No guesses or answers
+daily_kniffe_archive_viewed,daily,Tageskniff-Archiv angezeigt,availableDays,No gameplay content
 daily_streak_updated,daily,Tageskniff-Serie wächst,dateKey|streak,No gameplay content
 game_abandoned,game,Spiel mit Fortschritt verlassen,gameId|dateKey|attempts|score?|foundWordCount?,No guesses or answers
 game_completed,game,Runde endet,gameId|dateKey|durationMs|attempts|outcome|success|score?|rank?|foundWordCount?|totalWords?|pangramCount?|highestWordLength?,No guesses or answers

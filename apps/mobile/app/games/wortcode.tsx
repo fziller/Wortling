@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import Animated, { FadeInDown, LinearTransition } from "react-native-reanimated";
 
 import { captureEvent } from "@/analytics/events";
@@ -21,7 +21,8 @@ import { buildSimpleShareText } from "@/games/share/grid";
 import { gameHelp } from "@/games/help";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
 import { games } from "@/games/registry";
-import { createNextWortcodeGame, restoreWortcodePuzzle } from "@/games/wortcode/daily";
+import { createNextWortcodeGame, createScheduledWortcodeGame, restoreWortcodePuzzle } from "@/games/wortcode/daily";
+import { getScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import {
   applyWortcodeHint,
   getWortcodeRevealedLetters,
@@ -57,13 +58,21 @@ function createEmptyInput(length: number) {
 export default function WortcodeScreen() {
   const router = useRouter();
   const today = getBerlinDateKey();
+  const params = useLocalSearchParams<{ dateKey?: string; scope?: "daily" | "daily_archive" }>();
+  const dailyScope = params.scope === "daily" || params.scope === "daily_archive" ? params.scope : null;
+  const requestedDateKey = typeof params.dateKey === "string" ? params.dateKey : today;
+  const scheduledPuzzle = dailyScope ? getScheduledDailyPuzzle("wortcode", requestedDateKey) : null;
+  const progressScope = dailyScope ? "daily" : "free";
+  const roundScope = dailyScope ?? "free";
   const stats = useGameRecorder();
   const completedAtRef = useRef<string | undefined>(undefined);
   const completedStatusRef = useRef<StoredProgress["status"] | undefined>(undefined);
   const officialOutcomeRef = useRef<StoredProgress["officialOutcome"] | undefined>(undefined);
   const [bucketPreset, setBucketPreset] = useState<BucketPreset>("klassisch");
   const { packs } = usePacksSettings();
-  const [game, setGame] = useState<WortcodeGame>(() => createNextWortcodeGame(undefined, today, "klassisch"));
+  const [game, setGame] = useState<WortcodeGame>(() => scheduledPuzzle
+    ? createScheduledWortcodeGame(requestedDateKey, scheduledPuzzle)
+    : createNextWortcodeGame(undefined, today, "klassisch"));
 
   useEffect(() => {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));
@@ -81,7 +90,7 @@ export default function WortcodeScreen() {
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const { elapsedSeconds, reset: resetTimer } = useActiveTimer(state.status === "playing", finishedAt);
-  const nextDailyKniffRoute = useNextOpenDailyKniff("wortcode", dateKey, state.status === "won" && officialOutcomeRef.current !== "lost");
+  const nextDailyKniffRoute = useNextOpenDailyKniff("wortcode", dateKey, dailyScope === "daily" && state.status === "won" && officialOutcomeRef.current !== "lost");
   const posthog = usePostHog();
   const trackGameStarted = useGameStarted(posthog, "wortcode", dateKey);
   const hintWallet = useHintWallet();
@@ -98,12 +107,14 @@ export default function WortcodeScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<WortcodeState>("wortcode", today).then((progress) => {
+    loadProgress<WortcodeState>("wortcode", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
       setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
-      const restoredPuzzle = restoreWortcodePuzzle(progress?.puzzle);
+      const restoredPuzzle = dailyScope && scheduledPuzzle
+        ? createScheduledWortcodeGame(requestedDateKey, scheduledPuzzle).puzzle
+        : restoreWortcodePuzzle(progress?.puzzle);
       if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
         const nextGame = { dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state };
         setGame(nextGame);
@@ -113,7 +124,7 @@ export default function WortcodeScreen() {
       }
       setProgressLoaded(true);
     });
-  }, [today]);
+  }, [progressScope, requestedDateKey]);
 
   useEffect(() => {
     if (!progressLoaded) return;
@@ -128,6 +139,7 @@ export default function WortcodeScreen() {
     saveProgress({
       gameId: "wortcode",
       dateKey,
+      scope: progressScope,
       completedStatus,
       puzzle,
       puzzleId: puzzle.id,
@@ -144,8 +156,8 @@ export default function WortcodeScreen() {
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
-    if (state.status !== "playing") {
-      loadProgressForGames(games.map((g) => g.id), dateKey).then((progress) => {
+    if (state.status !== "playing" && dailyScope !== "daily_archive") {
+      loadProgressForGames(games.map((g) => g.id), dateKey, progressScope).then((progress) => {
         updateBadgeCount(progress);
         scheduleDailyReminder().catch(() => {});
       });
@@ -215,7 +227,7 @@ export default function WortcodeScreen() {
 
   function startStats() {
     trackGameStarted(puzzle.id);
-    stats.start({ gameId: "wortcode", playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
+    stats.start({ gameId: "wortcode", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
   }
 
   function submit() {
@@ -294,6 +306,10 @@ export default function WortcodeScreen() {
   }
 
   function startNextWord() {
+    if (dailyScope) {
+      router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
+      return;
+    }
     const nextGame = createNextWortcodeGame(puzzle.answer, today, bucketPreset, packs);
 
     officialOutcomeRef.current = undefined;
@@ -334,7 +350,7 @@ export default function WortcodeScreen() {
       actions={
         <View style={{ flexDirection: "row", flexShrink: 1, flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "center" }}>
           {state.status === "playing" ? <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /> : null}
-          {state.status === "playing" ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
+          {state.status === "playing" && !dailyScope ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
         </View>
       }
       keyboard={{
@@ -441,7 +457,7 @@ export default function WortcodeScreen() {
         title="Lösung anzeigen?"
         visible={giveUpVisible}
       />
-      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} visible={lossVisible} />
+      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
         attempts={state.guesses.length}
         dateKey={dateKey}

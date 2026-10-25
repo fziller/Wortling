@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -26,8 +26,10 @@ import { useFirstGameHelp } from "@/games/useFirstGameHelp";
 import { games } from "@/games/registry";
 import {
   createNextWorttrefferGame,
+  createScheduledWorttrefferGame,
   restoreWorttrefferPuzzle,
 } from "@/games/worttreffer/daily";
+import { getScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import {
   applyWorttrefferHint,
   getWorttrefferLetterStates,
@@ -76,13 +78,21 @@ export default function WorttrefferScreen() {
   const router = useRouter();
   const posthog = usePostHog();
   const today = getBerlinDateKey();
+  const params = useLocalSearchParams<{ dateKey?: string; scope?: "daily" | "daily_archive" }>();
+  const dailyScope = params.scope === "daily" || params.scope === "daily_archive" ? params.scope : null;
+  const requestedDateKey = typeof params.dateKey === "string" ? params.dateKey : today;
+  const scheduledPuzzle = dailyScope ? getScheduledDailyPuzzle("worttreffer", requestedDateKey) : null;
+  const progressScope = dailyScope ? "daily" : "free";
+  const roundScope = dailyScope ?? "free";
   const stats = useGameRecorder();
   const completedAtRef = useRef<string | undefined>(undefined);
   const completedStatusRef = useRef<StoredProgress["status"] | undefined>(undefined);
   const officialOutcomeRef = useRef<StoredProgress["officialOutcome"] | undefined>(undefined);
   const [bucketPreset, setBucketPreset] = useState<BucketPreset>("klassisch");
   const { packs } = usePacksSettings();
-  const [game, setGame] = useState<WorttrefferGame>(() => createNextWorttrefferGame(undefined, today, "klassisch"));
+  const [game, setGame] = useState<WorttrefferGame>(() => scheduledPuzzle
+    ? createScheduledWorttrefferGame(requestedDateKey, scheduledPuzzle)
+    : createNextWorttrefferGame(undefined, today, "klassisch"));
 
   useEffect(() => {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));
@@ -125,12 +135,14 @@ export default function WorttrefferScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<WorttrefferState>("worttreffer", today).then((progress) => {
+    loadProgress<WorttrefferState>("worttreffer", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
       setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
-      const restoredPuzzle = restoreWorttrefferPuzzle(progress?.puzzle);
+      const restoredPuzzle = dailyScope && scheduledPuzzle
+        ? createScheduledWorttrefferGame(requestedDateKey, scheduledPuzzle).puzzle
+        : restoreWorttrefferPuzzle(progress?.puzzle);
       if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
         const nextGame = { dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state };
         setGame(nextGame);
@@ -140,7 +152,7 @@ export default function WorttrefferScreen() {
       }
       setProgressLoaded(true);
     });
-  }, [today]);
+  }, [progressScope, requestedDateKey]);
 
   useEffect(() => {
     if (!progressLoaded) return;
@@ -154,6 +166,7 @@ export default function WorttrefferScreen() {
     saveProgress({
       gameId: "worttreffer",
       dateKey,
+      scope: progressScope,
       completedStatus,
       puzzle,
       puzzleId: puzzle.id,
@@ -170,11 +183,12 @@ export default function WorttrefferScreen() {
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
-    if (state.status !== "playing") {
-      loadProgressForGames(
-        games.map((g) => g.id),
-        dateKey,
-      ).then((progress) => {
+    if (state.status !== "playing" && dailyScope !== "daily_archive") {
+        loadProgressForGames(
+          games.map((g) => g.id),
+          dateKey,
+          progressScope,
+        ).then((progress) => {
         updateBadgeCount(progress);
         scheduleDailyReminder().catch(() => {});
       });
@@ -195,7 +209,7 @@ export default function WorttrefferScreen() {
   const boardTileMinHeight = board.minHeight;
   const boardTileTextSize = board.fontSize;
   const visibleRows = state.guesses.length + (state.status === "playing" && revealingGuessIndex === null ? 1 : 0);
-  const nextDailyKniffRoute = useNextOpenDailyKniff("worttreffer", dateKey, state.status === "won" && officialOutcomeRef.current !== "lost");
+  const nextDailyKniffRoute = useNextOpenDailyKniff("worttreffer", dateKey, dailyScope === "daily" && state.status === "won" && officialOutcomeRef.current !== "lost");
 
   function addLetter(letter: string) {
     if (state.status !== "playing") return;
@@ -263,7 +277,7 @@ export default function WorttrefferScreen() {
 
   function startStats() {
     trackGameStarted(puzzle.id);
-    stats.start({ gameId: "worttreffer", playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength });
+    stats.start({ gameId: "worttreffer", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength });
   }
 
   async function submit() {
@@ -356,6 +370,10 @@ export default function WorttrefferScreen() {
   }
 
   function startNextWord() {
+    if (dailyScope) {
+      router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
+      return;
+    }
     const nextGame = createNextWorttrefferGame(puzzle.answer, today, bucketPreset, packs);
 
     if (revealDoneTimeoutRef.current) clearTimeout(revealDoneTimeoutRef.current);
@@ -401,7 +419,7 @@ export default function WorttrefferScreen() {
           {state.status === "playing" ? (
             <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} />
           ) : null}
-          {state.status === "playing" ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
+          {state.status === "playing" && !dailyScope ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
         </View>
       }
       keyboard={{
@@ -485,7 +503,7 @@ export default function WorttrefferScreen() {
         title="Lösung anzeigen?"
         visible={giveUpVisible}
       />
-      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} visible={lossVisible} />
+      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
         attempts={state.guesses.length}
         dateKey={dateKey}

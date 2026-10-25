@@ -8,6 +8,7 @@ import { WortcodePuzzle } from "./types";
 import { pickRandomTargetWordWithPack } from "../packs/selection";
 import type { PacksSettings } from "@/storage/packs";
 import { pickFreshRound } from "@/storage/recentRounds";
+import type { ScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 
 type WortcodeWordLength = Exclude<SupportedWordLength, 4>;
 
@@ -18,6 +19,12 @@ export function createDailyWortcodeGame(date = new Date(), preset: BucketPreset 
   const dateKey = getBerlinDateKey(date);
 
   return createNextWortcodeGame(undefined, dateKey, preset, packs);
+}
+
+export function createScheduledWortcodeGame(dateKey: string, entry: ScheduledDailyPuzzle) {
+  if (entry.gameId !== "wortcode") throw new Error("Expected a Wortcode Daily puzzle.");
+  const puzzle = createWortcodePuzzle(entry.answer, entry.wordLength, entry.puzzleId);
+  return { dateKey, puzzle, state: createWortcodeState(puzzle) };
 }
 
 export function createNextWortcodeGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings) {

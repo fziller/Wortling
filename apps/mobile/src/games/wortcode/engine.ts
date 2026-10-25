@@ -61,7 +61,8 @@ export function submitWortcodeGuess(puzzle: WortcodePuzzle, state: WortcodeState
     return { ok: false, state, reason: "Bitte nur Buchstaben eingeben." };
   }
 
-  if (!allowedGuesses.has(value)) {
+  // Keep archived/persisted puzzles playable if editorial word pools change.
+  if (!allowedGuesses.has(value) && value !== normalizeWortcodeGuess(puzzle.answer)) {
     return { ok: false, state, reason: "Unbekanntes Wort." };
   }
 

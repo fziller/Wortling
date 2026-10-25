@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import Animated, { FadeInDown, LinearTransition, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 
@@ -17,8 +17,9 @@ import { ShakeView } from "@/components/ShakeView";
 import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
 import { useNextOpenDailyKniff } from "@/dailyKniffe/continuation";
+import { getScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import { tokens } from "@/design/tokens";
-import { createNextAnagrammGame, restoreAnagrammPuzzle } from "@/games/anagramm/daily";
+import { createNextAnagrammGame, createScheduledAnagrammGame, restoreAnagrammPuzzle } from "@/games/anagramm/daily";
 import { applyAnagrammHint, getAnagrammDraft, getAnagrammHintPosition, moveAnagrammTile, placeAnagrammTile, removeAnagrammTile, revealAnagrammSolution, submitAnagrammGuess } from "@/games/anagramm/engine";
 import type { AnagrammState } from "@/games/anagramm/types";
 import { gameHelp } from "@/games/help";
@@ -49,6 +50,12 @@ export default function AnagrammScreen() {
   const router = useRouter();
   const posthog = usePostHog();
   const today = getBerlinDateKey();
+  const params = useLocalSearchParams<{ dateKey?: string; scope?: "daily" | "daily_archive" }>();
+  const dailyScope = params.scope === "daily" || params.scope === "daily_archive" ? params.scope : null;
+  const requestedDateKey = typeof params.dateKey === "string" ? params.dateKey : today;
+  const scheduledPuzzle = dailyScope ? getScheduledDailyPuzzle("anagramm", requestedDateKey) : null;
+  const progressScope = dailyScope ? "daily" : "free";
+  const roundScope = dailyScope ?? "free";
   const stats = useGameRecorder();
   const hintWallet = useHintWallet();
   const hintPolicy = getHintPolicy();
@@ -57,7 +64,9 @@ export default function AnagrammScreen() {
   const officialOutcomeRef = useRef<StoredProgress["officialOutcome"] | undefined>(undefined);
   const slotRefs = useRef(new Map<number, View>());
   const [bucketPreset, setBucketPreset] = useState<BucketPreset>("klassisch");
-  const [game, setGame] = useState<AnagrammGame>(() => createNextAnagrammGame(undefined, today));
+  const [game, setGame] = useState<AnagrammGame>(() => scheduledPuzzle
+    ? createScheduledAnagrammGame(requestedDateKey, scheduledPuzzle)
+    : createNextAnagrammGame(undefined, today));
   const { dateKey, puzzle } = game;
   const trackGameStarted = useGameStarted(posthog, "anagramm", dateKey);
   const [state, setState] = useState<AnagrammState>(game.state);
@@ -70,7 +79,7 @@ export default function AnagrammScreen() {
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const { elapsedSeconds, reset: resetTimer } = useActiveTimer(state.status === "playing", finishedAt);
-  const nextDailyKniffRoute = useNextOpenDailyKniff("anagramm", dateKey, state.status === "won" && officialOutcomeRef.current !== "lost");
+  const nextDailyKniffRoute = useNextOpenDailyKniff("anagramm", dateKey, dailyScope === "daily" && state.status === "won" && officialOutcomeRef.current !== "lost");
   const help = useFirstGameHelp({
     enabled: progressLoaded && state.status === "playing",
     gameId: "anagramm",
@@ -86,19 +95,21 @@ export default function AnagrammScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<AnagrammState>("anagramm", today).then((progress) => {
+    loadProgress<AnagrammState>("anagramm", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
       setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
-      const restoredPuzzle = restoreAnagrammPuzzle(progress?.puzzle);
+      const restoredPuzzle = dailyScope && scheduledPuzzle
+        ? createScheduledAnagrammGame(requestedDateKey, scheduledPuzzle).puzzle
+        : restoreAnagrammPuzzle(progress?.puzzle);
       if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
         setGame({ dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state });
         setState(progress.state);
       }
       setProgressLoaded(true);
     });
-  }, [today]);
+  }, [progressScope, requestedDateKey]);
 
   useEffect(() => {
     if (!progressLoaded) return;
@@ -108,11 +119,11 @@ export default function AnagrammScreen() {
     completedAtRef.current = completedAt;
     completedStatusRef.current = completedStatus;
     officialOutcomeRef.current = officialOutcome;
-    saveProgress({ gameId: "anagramm", dateKey, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
+    saveProgress({ gameId: "anagramm", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
-    if (state.status !== "playing") loadProgressForGames(games.map((game) => game.id), dateKey).then((progress) => {
+    if (state.status !== "playing" && dailyScope !== "daily_archive") loadProgressForGames(games.map((game) => game.id), dateKey, progressScope).then((progress) => {
       updateBadgeCount(progress);
       scheduleDailyReminder().catch(() => {});
     });
@@ -130,7 +141,7 @@ export default function AnagrammScreen() {
 
   function startStats() {
     trackGameStarted(puzzle.id);
-    stats.start({ gameId: "anagramm", playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
+    stats.start({ gameId: "anagramm", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
   }
 
   function place(tileIndex: number, preferredSlotIndex?: number) {
@@ -242,6 +253,10 @@ export default function AnagrammScreen() {
   }
 
   function nextGame() {
+    if (dailyScope) {
+      router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
+      return;
+    }
     const next = createNextAnagrammGame(puzzle.answer, today, bucketPreset);
     officialOutcomeRef.current = undefined;
     setGame(next); setState(next.state); setMessage(""); setResultVisible(false); setLossVisible(false); setContinuedAfterLoss(false); setFinishedAt(null); resetTimer();
@@ -254,7 +269,7 @@ export default function AnagrammScreen() {
 
   return (
     <GameScreenFrame
-      actions={<View style={styles.actions}>{state.status === "playing" ? <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /> : null}{state.status === "playing" ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}</View>}
+      actions={<View style={styles.actions}>{state.status === "playing" ? <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /> : null}{state.status === "playing" && !dailyScope ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}</View>}
       keyboard={{ disabled: state.status !== "playing", onBackspace: () => undefined, onLetter: () => undefined, onSubmit: submit, showBackspace: false, showLetters: false, showSubmit: true, submitDisabled: !canSubmit }}
       onBack={goBack}
       onHelp={() => { captureEvent(posthog, "help_opened", { gameId: "anagramm", dateKey, source: "manual" }); help.open(); }}
@@ -280,7 +295,7 @@ export default function AnagrammScreen() {
         <Text style={styles.remaining}>{continuedAfterLoss ? "Fehler zählen nicht mehr." : `${Math.max(0, puzzle.maxAttempts - state.guesses.length)} Fehlversuche übrig`}</Text>
       </View>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
-      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} visible={lossVisible} />
+      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal attempts={state.guesses.length} dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId="anagramm" guesses={state.guesses} message={state.status === "won" ? "Buchstaben sauber sortiert." : "Die Lösung ist raus. Noch eins?"} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "anagramm", dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined} onNext={() => { setResultVisible(false); if (nextDailyKniffRoute) setTimeout(() => router.replace(nextDailyKniffRoute as never), 0); else nextGame(); }} onShare={() => captureEvent(posthog, "result_shared", { gameId: "anagramm", dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: "anagramm", dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Anagramm", dateKey, state.status, `${state.guesses.length} Versuche · ${elapsedSeconds} Sek.`)} solution={displayedSolution} stats={[{ label: "Versuche", value: state.guesses.length }, { label: "Hinweise", value: state.fixedIndices.length }, { label: "Zeit", value: `${elapsedSeconds} Sek.` }]} success={state.status === "won"} title={state.status === "won" ? "Gelöst." : state.status === "lost" ? "Heute nicht gelöst." : "Aufgelöst."} visible={resultVisible && state.status !== "playing"} />
       <HelpModal {...gameHelp.anagramm} onClose={help.close} visible={help.visible} />
     </GameScreenFrame>

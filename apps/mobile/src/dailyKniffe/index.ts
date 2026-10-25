@@ -2,6 +2,7 @@ import { getBerlinDateKey } from "@/daily/date";
 import { hashSeed } from "@/daily/seed";
 import type { GameDefinition, GameStatus } from "@/games/types";
 import { getStoredOfficialOutcome, type StoredProgress } from "@/storage/progress";
+import { getScheduledDailyKniff } from "./schedule";
 
 export const DAILY_KNIFFE_VERSION = 1;
 export const DAILY_KNIFFE_COUNT = 3;
@@ -10,6 +11,7 @@ export type DailyKniff = {
   id: string;
   dateKey: string;
   gameId: string;
+  difficulty?: "easy" | "medium" | "hard";
 };
 
 export type DailyKniffeSummary = {
@@ -41,6 +43,17 @@ export function generateDailyKniffe({
   games,
   rotationVersion = DAILY_KNIFFE_VERSION,
 }: GenerateDailyKniffeOptions): DailyKniff[] {
+  const scheduled = getScheduledDailyKniff(dateKey);
+
+  if (scheduled) {
+    return scheduled.puzzles.map((puzzle) => ({
+      id: puzzle.puzzleId,
+      dateKey: scheduled.dateKey,
+      gameId: puzzle.gameId,
+      difficulty: puzzle.difficulty,
+    }));
+  }
+
   const eligibleGames = games.filter((game) => game.dailyKniffEligible === true);
 
   if (eligibleGames.length < DAILY_KNIFFE_COUNT && typeof __DEV__ !== "undefined" && __DEV__) {

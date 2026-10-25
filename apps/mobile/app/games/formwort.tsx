@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import Animated, { FadeInDown, LinearTransition } from "react-native-reanimated";
 
@@ -17,7 +17,8 @@ import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
 import { useNextOpenDailyKniff } from "@/dailyKniffe/continuation";
 import { tokens } from "@/design/tokens";
-import { createNextFormwortGame, restoreFormwortPuzzle } from "@/games/formwort/daily";
+import { createNextFormwortGame, createScheduledFormwortGame, restoreFormwortPuzzle } from "@/games/formwort/daily";
+import { getScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import {
   applyFormwortHint,
   applyFormwortInputLetter,
@@ -85,13 +86,21 @@ export default function FormwortScreen() {
   const router = useRouter();
   const posthog = usePostHog();
   const today = getBerlinDateKey();
+  const params = useLocalSearchParams<{ dateKey?: string; scope?: "daily" | "daily_archive" }>();
+  const dailyScope = params.scope === "daily" || params.scope === "daily_archive" ? params.scope : null;
+  const requestedDateKey = typeof params.dateKey === "string" ? params.dateKey : today;
+  const scheduledPuzzle = dailyScope ? getScheduledDailyPuzzle("formwort", requestedDateKey) : null;
+  const progressScope = dailyScope ? "daily" : "free";
+  const roundScope = dailyScope ?? "free";
   const stats = useGameRecorder();
   const completedAtRef = useRef<string | undefined>(undefined);
   const completedStatusRef = useRef<StoredProgress["status"] | undefined>(undefined);
   const officialOutcomeRef = useRef<StoredProgress["officialOutcome"] | undefined>(undefined);
   const [bucketPreset, setBucketPreset] = useState<BucketPreset>("klassisch");
   const { packs } = usePacksSettings();
-  const [game, setGame] = useState<FormwortGame>(() => createNextFormwortGame(undefined, today, "klassisch"));
+  const [game, setGame] = useState<FormwortGame>(() => scheduledPuzzle
+    ? createScheduledFormwortGame(requestedDateKey, scheduledPuzzle)
+    : createNextFormwortGame(undefined, today, "klassisch"));
 
   useEffect(() => {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));
@@ -110,7 +119,7 @@ export default function FormwortScreen() {
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const { elapsedSeconds, reset: resetTimer } = useActiveTimer(state.status === "playing", finishedAt);
-  const nextDailyKniffRoute = useNextOpenDailyKniff("formwort", dateKey, state.status === "won" && officialOutcomeRef.current !== "lost");
+  const nextDailyKniffRoute = useNextOpenDailyKniff("formwort", dateKey, dailyScope === "daily" && state.status === "won" && officialOutcomeRef.current !== "lost");
   const hintWallet = useHintWallet();
   const hintPolicy = getHintPolicy();
   const revealedLetters = getFormwortRevealedLetters(puzzle, state);
@@ -125,12 +134,14 @@ export default function FormwortScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<FormwortState>("formwort", today).then((progress) => {
+    loadProgress<FormwortState>("formwort", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
       setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
-      const restoredPuzzle = restoreFormwortPuzzle(progress?.puzzle);
+      const restoredPuzzle = dailyScope && scheduledPuzzle
+        ? createScheduledFormwortGame(requestedDateKey, scheduledPuzzle).puzzle
+        : restoreFormwortPuzzle(progress?.puzzle);
       if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
         const nextGame = { dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state };
         setGame(nextGame);
@@ -140,7 +151,7 @@ export default function FormwortScreen() {
       }
       setProgressLoaded(true);
     });
-  }, [today]);
+  }, [progressScope, requestedDateKey]);
 
   useEffect(() => {
     if (!progressLoaded) return;
@@ -151,11 +162,11 @@ export default function FormwortScreen() {
     completedAtRef.current = completedAt;
     completedStatusRef.current = completedStatus;
     officialOutcomeRef.current = officialOutcome;
-    saveProgress({ gameId: "formwort", dateKey, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
+    saveProgress({ gameId: "formwort", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
-    if (state.status !== "playing") loadProgressForGames(games.map((g) => g.id), dateKey).then((progress) => {
+    if (state.status !== "playing" && dailyScope !== "daily_archive") loadProgressForGames(games.map((g) => g.id), dateKey, progressScope).then((progress) => {
       updateBadgeCount(progress);
       scheduleDailyReminder().catch(() => {});
     });
@@ -228,7 +239,7 @@ export default function FormwortScreen() {
 
   function startStats() {
     trackGameStarted(puzzle.id);
-    stats.start({ gameId: "formwort", playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength });
+    stats.start({ gameId: "formwort", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength });
   }
 
   function submit() {
@@ -285,6 +296,10 @@ export default function FormwortScreen() {
   }
 
   function startNextWord() {
+    if (dailyScope) {
+      router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
+      return;
+    }
     const nextGame = createNextFormwortGame(puzzle.answer, today, bucketPreset, packs);
 
     officialOutcomeRef.current = undefined;
@@ -325,7 +340,7 @@ export default function FormwortScreen() {
       actions={
         <View style={{ flexDirection: "row", flexShrink: 1, flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "center" }}>
           {state.status === "playing" ? <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /> : null}
-          {state.status === "playing" ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
+          {state.status === "playing" && !dailyScope ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
         </View>
       }
       keyboard={{
@@ -408,7 +423,7 @@ export default function FormwortScreen() {
         </View>
       </ScrollView>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
-      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} visible={lossVisible} />
+      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
         attempts={state.guesses.length}
         dateKey={dateKey}

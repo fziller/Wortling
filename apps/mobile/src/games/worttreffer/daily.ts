@@ -8,6 +8,7 @@ import { WorttrefferPuzzle } from "./types";
 import { pickRandomTargetWordWithPack } from "../packs/selection";
 import type { PacksSettings } from "@/storage/packs";
 import { pickFreshRound } from "@/storage/recentRounds";
+import type { ScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 
 const maxAttemptsByLength = { 4: 5, 5: 6, 6: 7, 7: 8 } as const satisfies Record<SupportedWordLength, number>;
 const worttrefferWordLengthWeights = [
@@ -21,6 +22,14 @@ export function createDailyWorttrefferGame(date = new Date(), preset: BucketPres
   const dateKey = getBerlinDateKey(date);
 
   return createNextWorttrefferGame(undefined, dateKey, preset, packs);
+}
+
+/** Restores the immutable schedule entry used by a Daily Kniff. */
+export function createScheduledWorttrefferGame(dateKey: string, entry: ScheduledDailyPuzzle) {
+  if (entry.gameId !== "worttreffer") throw new Error("Expected a Worttreffer Daily puzzle.");
+  const wordLength = entry.wordLength as SupportedWordLength;
+  const puzzle = createWorttrefferPuzzle(entry.answer, wordLength, entry.puzzleId);
+  return { dateKey, puzzle, state: createWorttrefferState(puzzle) };
 }
 
 export function createNextWorttrefferGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings) {

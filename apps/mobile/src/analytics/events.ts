@@ -16,6 +16,8 @@ export type WortkniffEvents = {
   daily_kniff_completed: { gameId: string; dateKey: string };
   daily_kniffe_all_completed: { dateKey: string; streak: number };
   daily_streak_updated: { dateKey: string; streak: number };
+  daily_kniffe_archive_viewed: { availableDays: number };
+  daily_kniffe_archive_opened: { dateKey: string; completed: number; total: number };
   screen_viewed: { screen: string; params?: Record<string, string> };
   settings_changed: { key: string; value: string };
   result_viewed: { gameId?: string; dateKey: string; scope: "game" | "daily_kniffe"; outcome?: string; success?: boolean };

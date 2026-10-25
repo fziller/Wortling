@@ -121,7 +121,7 @@ export function useGameRecorder(): GameRecorder {
 
     enqueue(async () => {
       try {
-        const existing = await findResumableSession(input.gameId, input.playDate, input.puzzleId);
+        const existing = await findResumableSession(input.gameId, input.playDate, input.puzzleId, input.roundScope ?? "free");
 
         if (existing) {
           next.session = existing;

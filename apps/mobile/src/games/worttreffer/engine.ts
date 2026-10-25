@@ -55,7 +55,8 @@ export function submitWorttrefferGuess(puzzle: WorttrefferPuzzle, state: Worttre
     return { ok: false, state, reason: "Bitte nur Buchstaben eingeben." };
   }
 
-  if (!allowed.has(value)) {
+  // Keep archived/persisted puzzles playable if editorial word pools change.
+  if (!allowed.has(value) && value !== normalizeWorttrefferGuess(puzzle.answer)) {
     return { ok: false, state, reason: "Unbekanntes Wort." };
   }
 

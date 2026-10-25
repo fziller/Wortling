@@ -10,6 +10,7 @@ import type { PacksSettings } from "@/storage/packs";
 import { galgenwortPoolsByPreset } from "./content";
 import type { GalgenwortPuzzle } from "./types";
 import { pickFreshRound } from "@/storage/recentRounds";
+import type { ScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 
 function buildBioPuzzlePool(): string[] {
   const allBio = [4, 5, 6, 7].flatMap((len) => [...getBioTargetsForLength(len)]);
@@ -54,6 +55,18 @@ function pickWeightedPuzzle(pool: GalgenwortPuzzle[], coreSize: number, bioSize:
 
 export function createDailyGalgenwortGame(date = new Date(), preset: BucketPreset = "klassisch", packs?: PacksSettings) {
   return createNextGalgenwortGame(undefined, getBerlinDateKey(date), preset, packs);
+}
+
+export function createScheduledGalgenwortGame(dateKey: string, entry: ScheduledDailyPuzzle) {
+  if (entry.gameId !== "galgenwort") throw new Error("Expected a Galgenwort Daily puzzle.");
+  const puzzle: GalgenwortPuzzle = {
+    id: entry.puzzleId,
+    version: entry.contentVersion,
+    answer: entry.answer,
+    clue: "",
+    maxWrongGuesses: 8,
+  };
+  return { dateKey, puzzle, state: createGalgenwortState(puzzle) };
 }
 
 export function createNextGalgenwortGame(previousPuzzleId?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings) {

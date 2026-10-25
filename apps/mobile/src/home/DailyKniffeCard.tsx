@@ -8,14 +8,16 @@ import { HomeTape } from "@/home/HomeTape";
 
 type DailyKniffeCardProps = {
   completedGames: Record<string, boolean>;
+  difficulties?: Record<string, "easy" | "medium" | "hard">;
   games: readonly GameDefinition[];
   onContinue?: () => void;
+  onOpenArchive?: () => void;
   onOpenGame: (gameId: string) => void;
   streakCurrent: number;
   summary: DailyKniffeSummary;
 };
 
-export function DailyKniffeCard({ completedGames, games, onContinue, onOpenGame, streakCurrent, summary }: DailyKniffeCardProps) {
+export function DailyKniffeCard({ completedGames, difficulties = {}, games, onContinue, onOpenArchive, onOpenGame, streakCurrent, summary }: DailyKniffeCardProps) {
   const openCount = Math.max(0, summary.total - summary.completed);
 
   return (
@@ -55,6 +57,7 @@ export function DailyKniffeCard({ completedGames, games, onContinue, onOpenGame,
                 </View>
               )}
               <Text style={[styles.dailyGameTitle, complete && styles.dailyGameTitleDone]}>{game.title}</Text>
+              {difficulties[game.id] ? <Text style={styles.difficulty}>{difficultyLabel(difficulties[game.id])}</Text> : null}
               {complete ? (
                 <Text style={styles.dailyDoneLabel}>ABGESCHLOSSEN</Text>
               ) : (
@@ -74,8 +77,17 @@ export function DailyKniffeCard({ completedGames, games, onContinue, onOpenGame,
             ? "Noch nicht genug Spiele freigegeben."
             : `Noch ${openCount} für deine Serie`}
       </Text>
+      {onOpenArchive ? (
+        <Pressable accessibilityRole="button" onPress={onOpenArchive} style={({ pressed }) => [styles.archiveButton, pressed && styles.pressed]}>
+          <Text style={styles.archiveButtonText}>Vergangene Tage nachholen</Text>
+        </Pressable>
+      ) : null}
     </Animated.View>
   );
+}
+
+function difficultyLabel(difficulty: "easy" | "medium" | "hard"): string {
+  return difficulty === "easy" ? "LEICHT" : difficulty === "medium" ? "MITTEL" : "KNACKIG";
 }
 
 const styles = StyleSheet.create({
@@ -180,6 +192,7 @@ const styles = StyleSheet.create({
     fontFamily: tokens.font.ui.semibold,
   },
   dailyGameTitleDone: { color: tokens.color.ink },
+  difficulty: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 9 },
   dailyDoneLabel: {
     color: tokens.semantic.correct,
     fontSize: 10,
@@ -209,4 +222,6 @@ const styles = StyleSheet.create({
     fontFamily: tokens.font.ui.medium,
     textAlign: "center",
   },
+  archiveButton: { alignSelf: "center", minHeight: 32, justifyContent: "center", paddingHorizontal: tokens.space.sm },
+  archiveButtonText: { color: tokens.color.primaryDark, fontFamily: tokens.font.ui.semibold, fontSize: tokens.type.small },
 });

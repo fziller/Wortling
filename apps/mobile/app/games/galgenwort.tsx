@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
@@ -15,9 +15,10 @@ import { ShakeView } from "@/components/ShakeView";
 import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
 import { useNextOpenDailyKniff } from "@/dailyKniffe/continuation";
+import { getScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import { tokens } from "@/design/tokens";
 import { buildSimpleShareText } from "@/games/share/grid";
-import { createNextGalgenwortGame } from "@/games/galgenwort/daily";
+import { createNextGalgenwortGame, createScheduledGalgenwortGame } from "@/games/galgenwort/daily";
 import { applyGalgenwortHint, getGalgenwortHintLetter, getGalgenwortLetterStates, getGalgenwortRevealedLetters, getGalgenwortWrongLetters, revealGalgenwortSolution, submitGalgenwortLetter } from "@/games/galgenwort/engine";
 import type { GalgenwortState } from "@/games/galgenwort/types";
 import { gameHelp } from "@/games/help";
@@ -40,6 +41,12 @@ export default function GalgenwortScreen() {
   const router = useRouter();
   const posthog = usePostHog();
   const today = getBerlinDateKey();
+  const params = useLocalSearchParams<{ dateKey?: string; scope?: "daily" | "daily_archive" }>();
+  const dailyScope = params.scope === "daily" || params.scope === "daily_archive" ? params.scope : null;
+  const requestedDateKey = typeof params.dateKey === "string" ? params.dateKey : today;
+  const scheduledPuzzle = dailyScope ? getScheduledDailyPuzzle("galgenwort", requestedDateKey) : null;
+  const progressScope = dailyScope ? "daily" : "free";
+  const roundScope = dailyScope ?? "free";
   const stats = useGameRecorder();
   const hintWallet = useHintWallet();
   const hintPolicy = getHintPolicy();
@@ -48,7 +55,9 @@ export default function GalgenwortScreen() {
   const officialOutcomeRef = useRef<StoredProgress["officialOutcome"] | undefined>(undefined);
   const [bucketPreset, setBucketPreset] = useState<BucketPreset>("klassisch");
   const { packs } = usePacksSettings();
-  const [game, setGame] = useState<GalgenwortGame>(() => createNextGalgenwortGame(undefined, today, "klassisch"));
+  const [game, setGame] = useState<GalgenwortGame>(() => scheduledPuzzle
+    ? createScheduledGalgenwortGame(requestedDateKey, scheduledPuzzle)
+    : createNextGalgenwortGame(undefined, today, "klassisch"));
 
   useEffect(() => {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));
@@ -65,7 +74,7 @@ export default function GalgenwortScreen() {
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const { elapsedSeconds, reset: resetTimer } = useActiveTimer(state.status === "playing", finishedAt);
-  const nextDailyKniffRoute = useNextOpenDailyKniff("galgenwort", dateKey, state.status === "won" && officialOutcomeRef.current !== "lost");
+  const nextDailyKniffRoute = useNextOpenDailyKniff("galgenwort", dateKey, dailyScope === "daily" && state.status === "won" && officialOutcomeRef.current !== "lost");
   const help = useFirstGameHelp({
     enabled: progressLoaded && state.status === "playing",
     gameId: "galgenwort",
@@ -77,18 +86,21 @@ export default function GalgenwortScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<GalgenwortState>("galgenwort", today).then((progress) => {
+    loadProgress<GalgenwortState>("galgenwort", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
       setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
-      if (isStartedProgress(progress)) {
-        setGame({ dateKey: progress.dateKey, puzzle: progress.puzzle as GalgenwortGame["puzzle"], state: progress.state });
+      const restoredPuzzle = dailyScope && scheduledPuzzle
+        ? createScheduledGalgenwortGame(requestedDateKey, scheduledPuzzle).puzzle
+        : progress?.puzzle as GalgenwortGame["puzzle"] | undefined;
+      if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
+        setGame({ dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state });
         setState(progress.state);
       }
       setProgressLoaded(true);
     });
-  }, [today]);
+  }, [progressScope, requestedDateKey]);
 
   useEffect(() => {
     if (!progressLoaded) return;
@@ -99,11 +111,11 @@ export default function GalgenwortScreen() {
     completedAtRef.current = completedAt;
     completedStatusRef.current = completedStatus;
     officialOutcomeRef.current = officialOutcome;
-    saveProgress({ gameId: "galgenwort", dateKey, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? state.guessedLetters.length : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
+    saveProgress({ gameId: "galgenwort", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? state.guessedLetters.length : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
-    if (state.status !== "playing") loadProgressForGames(games.map((g) => g.id), dateKey).then((progress) => {
+    if (state.status !== "playing" && dailyScope !== "daily_archive") loadProgressForGames(games.map((g) => g.id), dateKey, progressScope).then((progress) => {
       updateBadgeCount(progress);
       scheduleDailyReminder().catch(() => {});
     });
@@ -119,7 +131,7 @@ export default function GalgenwortScreen() {
 
   function startStats() {
     trackGameStarted(puzzle.id);
-    stats.start({ gameId: "galgenwort", playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version });
+    stats.start({ gameId: "galgenwort", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version });
   }
 
   function guess(letter: string) {
@@ -193,7 +205,7 @@ export default function GalgenwortScreen() {
   }
 
   function reveal() {
-    stats.start({ gameId: "galgenwort", playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version });
+    stats.start({ gameId: "galgenwort", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version });
     if (continuedAfterLoss) stats.finishAfterLoss("revealed"); else stats.finish("revealed");
     captureEvent(posthog, "solution_revealed", { gameId: "galgenwort", dateKey, attempts: state.guessedLetters.length });
     captureEvent(posthog, "game_completed", { gameId: "galgenwort", dateKey, durationMs: elapsedSeconds * 1000, attempts: state.guessedLetters.length, outcome: "revealed", success: false });
@@ -214,6 +226,10 @@ export default function GalgenwortScreen() {
   }
 
   function startNextWord() {
+    if (dailyScope) {
+      router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
+      return;
+    }
     const nextGame = createNextGalgenwortGame(puzzle.id, today, bucketPreset, packs);
 
     officialOutcomeRef.current = undefined;
@@ -248,7 +264,7 @@ export default function GalgenwortScreen() {
       actions={
         <View style={{ flexDirection: "row", flexShrink: 1, flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "center" }}>
           {state.status === "playing" ? <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /> : null}
-          {state.status === "playing" ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
+          {state.status === "playing" && !dailyScope ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}
         </View>
       }
       keyboard={{
@@ -293,7 +309,7 @@ export default function GalgenwortScreen() {
 
       </View>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
-      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} visible={lossVisible} />
+      <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
         attempts={state.guessedLetters.length}
         dateKey={dateKey}

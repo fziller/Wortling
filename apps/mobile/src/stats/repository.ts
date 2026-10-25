@@ -14,11 +14,11 @@ import {
 // ponytail: full-table reads for stats; add a statistics_cache when session
 // volume makes recomputation measurably slow (spec section 9).
 
-export async function findOpenSession(gameId: string, playDate: string, puzzleId: string): Promise<GameSessionRow | null> {
+export async function findOpenSession(gameId: string, playDate: string, puzzleId: string, roundScope = "free"): Promise<GameSessionRow | null> {
   const db = await initStats();
   const row = await db.getFirstAsync<Record<string, unknown>>(
-    "SELECT * FROM game_sessions WHERE game_id = ? AND play_date = ? AND puzzle_id = ? AND outcome IS NULL ORDER BY started_at DESC LIMIT 1",
-    [gameId, playDate, puzzleId],
+    "SELECT * FROM game_sessions WHERE game_id = ? AND play_date = ? AND puzzle_id = ? AND round_scope = ? AND outcome IS NULL ORDER BY started_at DESC LIMIT 1",
+    [gameId, playDate, puzzleId, roundScope],
   );
 
   return row ? mapSessionRow(row) : null;
@@ -34,14 +34,14 @@ export async function hasStartedGame(gameId: string): Promise<boolean> {
   return Boolean(row?.started);
 }
 
-export async function findResumableSession(gameId: string, playDate: string, puzzleId: string): Promise<GameSessionRow | null> {
+export async function findResumableSession(gameId: string, playDate: string, puzzleId: string, roundScope = "free"): Promise<GameSessionRow | null> {
   const db = await initStats();
   const row = await db.getFirstAsync<Record<string, unknown>>(
     `SELECT * FROM game_sessions
-     WHERE game_id = ? AND play_date = ? AND puzzle_id = ?
+      WHERE game_id = ? AND play_date = ? AND puzzle_id = ? AND round_scope = ?
        AND (outcome IS NULL OR (outcome = 'lost' AND continued_after_loss = 1 AND post_loss_completion IS NULL))
      ORDER BY started_at DESC LIMIT 1`,
-    [gameId, playDate, puzzleId],
+    [gameId, playDate, puzzleId, roundScope],
   );
   return row ? mapSessionRow(row) : null;
 }
@@ -54,6 +54,7 @@ export async function createSession(input: SessionStartInput): Promise<GameSessi
     gameId: input.gameId,
     gameVersion: input.gameVersion ?? 0,
     playDate: input.playDate,
+    roundScope: input.roundScope ?? "free",
     puzzleId: input.puzzleId ?? null,
     startedAt: now,
     completedAt: null,
@@ -76,15 +77,16 @@ export async function createSession(input: SessionStartInput): Promise<GameSessi
 
   await db.runAsync(
     `INSERT INTO game_sessions (
-      id, game_id, game_version, play_date, puzzle_id, started_at, completed_at, outcome,
+       id, game_id, game_version, play_date, round_scope, puzzle_id, started_at, completed_at, outcome,
       word_length, difficulty, attempt_count, hint_count, invalid_guess_count, duplicate_guess_count,
       active_duration_ms, game_data, created_at, updated_at, schema_version
-    ) VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?, 0, 0, 0, 0, 0, NULL, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?, 0, 0, 0, 0, 0, NULL, ?, ?, ?)`,
     [
       row.id,
       row.gameId,
       row.gameVersion,
       row.playDate,
+      row.roundScope ?? "free",
       row.puzzleId,
       row.startedAt,
       row.wordLength,
@@ -276,6 +278,7 @@ function mapSessionRow(row: Record<string, unknown>): GameSessionRow {
     gameId: String(row.game_id),
     gameVersion: Number(row.game_version ?? 0),
     playDate: String(row.play_date),
+    roundScope: row.round_scope === "daily" || row.round_scope === "daily_archive" ? row.round_scope : "free",
     puzzleId: row.puzzle_id == null ? null : String(row.puzzle_id),
     startedAt: String(row.started_at),
     completedAt: row.completed_at == null ? null : String(row.completed_at),

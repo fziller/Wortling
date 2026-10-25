@@ -5,6 +5,8 @@ import type { GameStatus } from "@/games/types";
 export type StoredProgress<TState = unknown> = {
   gameId: string;
   dateKey: string;
+  /** Separates free rounds from the immutable Daily Kniff and its archive. */
+  scope?: "free" | "daily" | "daily_archive";
   draft?: unknown;
   completedStatus?: GameStatus;
   puzzle?: unknown;
@@ -22,13 +24,18 @@ export type StoredProgress<TState = unknown> = {
   postLossCompletion?: "solved" | "revealed";
 };
 
-function progressKey(gameId: string, dateKey: string): string {
+function progressKey(gameId: string, dateKey: string, scope: StoredProgress["scope"] = "free"): string {
+  return `wortkniff:progress:${scope ?? "free"}:${gameId}:${dateKey}`;
+}
+
+function legacyProgressKey(gameId: string, dateKey: string): string {
   return `wortkniff:progress:${gameId}:${dateKey}`;
 }
 
-export async function loadProgress<TState = unknown>(gameId: string, dateKey: string): Promise<StoredProgress<TState> | null> {
+export async function loadProgress<TState = unknown>(gameId: string, dateKey: string, scope: StoredProgress["scope"] = "free"): Promise<StoredProgress<TState> | null> {
   try {
-    const raw = await AsyncStorage.getItem(progressKey(gameId, dateKey));
+    const raw = await AsyncStorage.getItem(progressKey(gameId, dateKey, scope))
+      ?? (scope === "free" ? await AsyncStorage.getItem(legacyProgressKey(gameId, dateKey)) : null);
 
     return raw ? JSON.parse(raw) as StoredProgress<TState> : null;
   } catch {
@@ -38,14 +45,14 @@ export async function loadProgress<TState = unknown>(gameId: string, dateKey: st
 
 export async function saveProgress<TState>(progress: StoredProgress<TState>): Promise<void> {
   try {
-    await AsyncStorage.setItem(progressKey(progress.gameId, progress.dateKey), JSON.stringify(progress));
+    await AsyncStorage.setItem(progressKey(progress.gameId, progress.dateKey, progress.scope), JSON.stringify(progress));
   } catch {
     // Local progress is nice-to-have; gameplay should not crash if storage is unavailable in a dev client.
   }
 }
 
-export async function loadProgressForGames(gameIds: readonly string[], dateKey: string): Promise<Record<string, StoredProgress | null>> {
-  const entries = await Promise.all(gameIds.map(async (gameId) => [gameId, await loadProgress(gameId, dateKey)] as const));
+export async function loadProgressForGames(gameIds: readonly string[], dateKey: string, scope: StoredProgress["scope"] = "free"): Promise<Record<string, StoredProgress | null>> {
+  const entries = await Promise.all(gameIds.map(async (gameId) => [gameId, await loadProgress(gameId, dateKey, scope)] as const));
 
   return Object.fromEntries(entries);
 }

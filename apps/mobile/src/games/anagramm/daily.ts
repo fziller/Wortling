@@ -5,6 +5,7 @@ import { ANAGRAMM_CONTENT_VERSION, anagrammTargetsByPreset } from "./content";
 import { createAnagrammState, getAnagrammSolutions, normalizeAnagrammWord, shuffleAnagrammLetters } from "./engine";
 import type { AnagrammDifficulty, AnagrammPuzzle, AnagrammWordLength } from "./types";
 import { pickFreshRound } from "@/storage/recentRounds";
+import type { ScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 
 const lengths: readonly AnagrammWordLength[] = [4, 5, 6, 7, 8];
 const selectableLengths: readonly AnagrammWordLength[] = [5, 6, 7, 8];
@@ -16,6 +17,12 @@ export function getAnagrammDifficulty(wordLength: AnagrammWordLength): AnagrammD
 
 export function createDailyAnagrammGame(date = new Date(), preset: BucketPreset = "klassisch") {
   return createNextAnagrammGame(undefined, getBerlinDateKey(date), preset);
+}
+
+export function createScheduledAnagrammGame(dateKey: string, entry: ScheduledDailyPuzzle) {
+  if (entry.gameId !== "anagramm") throw new Error("Expected an Anagramm Daily puzzle.");
+  const puzzle = createAnagrammPuzzle(entry.answer, entry.puzzleId);
+  return { dateKey, puzzle, state: createAnagrammState(puzzle) };
 }
 
 export function createNextAnagrammGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch") {
