@@ -18,6 +18,7 @@ Wortkniff is an Expo + React Native + TypeScript mobile app for German daily wor
 - Prefer existing Expo/React Native APIs before adding dependencies.
 - Only change dependencies when the user explicitly asks for it, or when a bug fix or requested feature genuinely requires a package/version change. Do not update packages just to make hygiene checks pass; report that as separate maintenance instead.
 - Aim to keep files around 300 lines when touching them, splitting into smaller components/modules where it improves readability. This is a soft guideline, not a hard limit; slightly larger files are fine when splitting would add noise. Generated files and static data files are exempt.
+- Commit completed user-requested changes with a descriptive Conventional Commit message unless the user explicitly says not to. Stage only files changed for the current task; never include pre-existing or unrelated work.
 
 ## Game UI
 
