@@ -32,4 +32,18 @@ describe("wortschmelze", () => {
   it("allows structurally valid guesses even when they are not targets", () => {
     expect(isAllowedWortschmelzeGuess("walzebra")).toBe(true);
   });
+
+  it("tags every rejection with a stable code for local stats", () => {
+    const item = wortschmelzePuzzlesByPreset.klassisch[0];
+    const puzzle = createWortschmelzePuzzle(item, "test");
+    const playing = createWorttrefferState(puzzle);
+    const accepted = submitWortschmelzeGuess(puzzle, playing, "walzebra");
+
+    expect(submitWortschmelzeGuess(puzzle, { ...playing, status: "won" }, item.answer)).toMatchObject({ code: "round_finished" });
+    expect(submitWortschmelzeGuess(puzzle, playing, "haus")).toMatchObject({ code: "wrong_length" });
+    expect(submitWortschmelzeGuess(puzzle, playing, "12345678")).toMatchObject({ code: "invalid_characters" });
+    expect(submitWortschmelzeGuess(puzzle, playing, "qqqqqqqq")).toMatchObject({ code: "unknown_word" });
+    expect(accepted.ok).toBe(true);
+    expect(submitWortschmelzeGuess(puzzle, accepted.state, "walzebra")).toMatchObject({ code: "duplicate_guess" });
+  });
 });

@@ -44,24 +44,24 @@ export function submitWorttrefferGuess(puzzle: WorttrefferPuzzle, state: Worttre
   const value = normalizeWorttrefferGuess(rawGuess);
 
   if (state.status !== "playing") {
-    return { ok: false, state, reason: "Diese Runde ist schon beendet." };
+    return { ok: false, state, reason: "Diese Runde ist schon beendet.", code: "round_finished" };
   }
 
   if (Array.from(value).length !== puzzle.wordLength) {
-    return { ok: false, state, reason: `Bitte gib ein Wort mit ${puzzle.wordLength} Buchstaben ein.` };
+    return { ok: false, state, reason: `Bitte gib ein Wort mit ${puzzle.wordLength} Buchstaben ein.`, code: "wrong_length" };
   }
 
   if (!/^[a-zäöü]+$/u.test(value)) {
-    return { ok: false, state, reason: "Bitte nur Buchstaben eingeben." };
+    return { ok: false, state, reason: "Bitte nur Buchstaben eingeben.", code: "invalid_characters" };
   }
 
   // Keep archived/persisted puzzles playable if editorial word pools change.
   if (!allowed.has(value) && value !== normalizeWorttrefferGuess(puzzle.answer)) {
-    return { ok: false, state, reason: "Unbekanntes Wort." };
+    return { ok: false, state, reason: "Unbekanntes Wort.", code: "unknown_word" };
   }
 
   if (state.guesses.some((guess) => guess.value === value)) {
-    return { ok: false, state, reason: "Schon versucht." };
+    return { ok: false, state, reason: "Schon versucht.", code: "duplicate_guess" };
   }
 
   const marks = evaluateWorttrefferGuess(puzzle.answer, value);

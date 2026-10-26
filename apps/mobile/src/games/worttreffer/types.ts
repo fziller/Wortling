@@ -24,8 +24,11 @@ export type WorttrefferState = {
   revealedIndices?: number[];
 };
 
+// Stable codes for local stats; the German reason stays the user-facing copy.
+export type WorttrefferRejectCode = "round_finished" | "wrong_length" | "invalid_characters" | "unknown_word" | "duplicate_guess";
+
 export type WorttrefferSubmitResult =
   | { ok: true; state: WorttrefferState; guess: WorttrefferGuess }
-  | { ok: false; state: WorttrefferState; reason: string };
+  | { ok: false; state: WorttrefferState; reason: string; code: WorttrefferRejectCode };
 
 export type WorttrefferLetterStates = Record<string, KeyboardLetterState>;

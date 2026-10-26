@@ -23,6 +23,12 @@ import { games } from "@/games/registry";
 import { BucketPreset } from "@/games/wordBuckets";
 import { createNextWortschmelzeGame, restoreWortschmelzePuzzle } from "@/games/wortschmelze/daily";
 import { submitWortschmelzeGuess } from "@/games/wortschmelze/engine";
+import {
+  getWortschmelzeGuessMetrics,
+  getWortschmelzeHintMetrics,
+  getWortschmelzeRejectMetrics,
+  type WortschmelzeHintSource,
+} from "@/games/wortschmelze/stats";
 import type { WortschmelzeState } from "@/games/wortschmelze/types";
 import { applyWorttrefferHint, getWorttrefferLetterStates, getWorttrefferRevealedLetters, revealWorttrefferSolution } from "@/games/worttreffer/engine";
 import { useFittedBoardMetrics } from "@/games/useFittedBoardMetrics";
@@ -171,7 +177,7 @@ export default function WortschmelzeScreen() {
       return;
     }
 
-    let source = "earned";
+    let source: WortschmelzeHintSource = "earned";
     if (hintPolicy === "ads") {
       const ok = await requestAdHint();
       if (!ok) {
@@ -190,7 +196,7 @@ export default function WortschmelzeScreen() {
 
     startStats();
     setState(next);
-    stats.recordHint({ source, gameId: GAME_ID, revealedCount: next.revealedIndices?.length });
+    stats.recordHint(getWortschmelzeHintMetrics(puzzle, next, source));
     captureEvent(posthog, "hint_used", { gameId: GAME_ID, dateKey, source });
     setMessage("Hinweis: Buchstabe aufgedeckt.");
   }
@@ -208,12 +214,12 @@ export default function WortschmelzeScreen() {
     setMessage(result.ok ? result.state.status === "won" ? "Verschmolzen!" : result.state.status === "lost" ? "Heute nicht geschmolzen." : "" : rejectMessage(result.reason));
 
     if (!result.ok) {
-      stats.recordRejectedGuess(result.reason, inputLetters.join(""));
+      stats.recordRejectedGuess(result.reason, inputLetters.join(""), getWortschmelzeRejectMetrics(puzzle, state, result.code, inputLetters.join("")));
       setShakeTick((value) => value + 1);
       return;
     }
 
-    stats.recordAcceptedGuess(result.guess.value, { marks: [...result.guess.marks], left: puzzle.left, right: puzzle.right, overlap: puzzle.overlap });
+    stats.recordAcceptedGuess(result.guess.value, getWortschmelzeGuessMetrics(puzzle, result.state, result.guess));
     const nextGuessIndex = result.state.guesses.length - 1;
     setRevealingGuessIndex(nextGuessIndex);
     setInputLetters(createEmptyInput(puzzle.wordLength));
