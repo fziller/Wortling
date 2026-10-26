@@ -253,19 +253,53 @@ export async function getValidWordGuesses(): Promise<ValidGuessRow[]> {
 
 export type GameGuessDataRow = {
   sessionId: string;
+  sequence: number;
+  submittedAt: string;
+  valid: boolean;
+  duplicate: boolean;
+  elapsedMs: number | null;
   gameData: Record<string, unknown>;
 };
 
+// Raw per-game metrics stay local. Engines receive an ordered, parsed view so
+// they never need SQLite access or ad-hoc JSON handling.
 export async function getGameGuessData(gameId: string): Promise<GameGuessDataRow[]> {
   const db = await initStats();
-  const rows = await db.getAllAsync<{ sessionId: string; gameData: string | null }>(
-    "SELECT guesses.session_id AS sessionId, guesses.game_data AS gameData FROM guesses INNER JOIN game_sessions ON game_sessions.id = guesses.session_id WHERE game_sessions.game_id = ? AND guesses.game_data IS NOT NULL",
+  const rows = await db.getAllAsync<{
+    sessionId: string;
+    sequence: number;
+    submittedAt: string;
+    valid: number;
+    duplicate: number;
+    elapsedMs: number | null;
+    gameData: string | null;
+  }>(
+    `SELECT guesses.session_id AS sessionId, guesses.sequence AS sequence, guesses.submitted_at AS submittedAt,
+            guesses.valid AS valid, guesses.duplicate AS duplicate, guesses.elapsed_ms AS elapsedMs,
+            guesses.game_data AS gameData
+       FROM guesses
+       INNER JOIN game_sessions ON game_sessions.id = guesses.session_id
+      WHERE game_sessions.game_id = ? AND guesses.game_data IS NOT NULL
+      ORDER BY game_sessions.play_date ASC, game_sessions.started_at ASC, guesses.sequence ASC, guesses.id ASC`,
     [gameId],
   );
+
   return rows.flatMap((row) => {
     try {
       const gameData = row.gameData ? JSON.parse(row.gameData) : null;
-      return gameData && typeof gameData === "object" && !Array.isArray(gameData) ? [{ sessionId: row.sessionId, gameData: gameData as Record<string, unknown> }] : [];
+      if (!gameData || typeof gameData !== "object" || Array.isArray(gameData)) return [];
+
+      return [
+        {
+          sessionId: row.sessionId,
+          sequence: Number(row.sequence),
+          submittedAt: row.submittedAt,
+          valid: Number(row.valid) === 1,
+          duplicate: Number(row.duplicate) === 1,
+          elapsedMs: row.elapsedMs == null ? null : Number(row.elapsedMs),
+          gameData: gameData as Record<string, unknown>,
+        },
+      ];
     } catch {
       return [];
     }

@@ -23,7 +23,7 @@ export type RecorderStartInput = SessionStartInput & { puzzleId: string };
 export type GameRecorder = {
   start: (input: RecorderStartInput) => void;
   recordAcceptedGuess: (word?: string, gameData?: Record<string, unknown>) => void;
-  recordRejectedGuess: (reason: string, word?: string) => void;
+  recordRejectedGuess: (reason: string, word?: string, gameData?: Record<string, unknown>) => void;
   recordHint: (metadata?: Record<string, unknown>) => void;
   finish: (outcome: GameOutcome) => void;
   continueAfterLoss: (officialLossAttemptCount: number) => void;
@@ -167,7 +167,7 @@ export function useGameRecorder(): GameRecorder {
     });
   };
 
-  const recordRejectedGuess = (reason: string, word?: string) => {
+  const recordRejectedGuess = (reason: string, word?: string, gameData?: Record<string, unknown>) => {
     const kind = classifyRejectReason(reason);
 
     if (!kind) return;
@@ -188,6 +188,7 @@ export function useGameRecorder(): GameRecorder {
         valid: false,
         duplicate: kind === "duplicate",
         elapsedMs: currentActiveMs(state),
+        gameData,
       });
       await updateSessionProgress(sessionId, countersOf(state));
     });

@@ -47,4 +47,37 @@ describe("game recorder queue", () => {
     expect(repository.addEvent).toHaveBeenCalledWith(expect.objectContaining({ type: "hint_used" }));
     expect(repository.finishSession).toHaveBeenCalledWith(1, "won", expect.objectContaining({ hintCount: 1 }));
   });
+
+  it("persists game-specific metadata for an invalid guess without storing its word", async () => {
+    const recorder = useGameRecorder();
+    recorder.start(round);
+    recorder.recordRejectedGuess("Kein gültiges Wort.", "nest", { rule: "dictionary", letterCount: 4 });
+
+    await vi.waitFor(() => expect(repository.addGuess).toHaveBeenCalledOnce());
+    expect(repository.addGuess).toHaveBeenCalledWith(
+      1,
+      expect.objectContaining({ word: undefined, valid: false, duplicate: false, gameData: { rule: "dictionary", letterCount: 4 } }),
+    );
+  });
+
+  it("keeps duplicate words and their game-specific metadata", async () => {
+    const recorder = useGameRecorder();
+    recorder.start(round);
+    recorder.recordRejectedGuess("Schon versucht.", "nest", { rule: "duplicate" });
+
+    await vi.waitFor(() => expect(repository.addGuess).toHaveBeenCalledOnce());
+    expect(repository.addGuess).toHaveBeenCalledWith(
+      1,
+      expect.objectContaining({ word: "nest", valid: false, duplicate: true, gameData: { rule: "duplicate" } }),
+    );
+  });
+
+  it("keeps rejected guesses without metadata backwards compatible", async () => {
+    const recorder = useGameRecorder();
+    recorder.start(round);
+    recorder.recordRejectedGuess("Kein gültiges Wort.", "nest");
+
+    await vi.waitFor(() => expect(repository.addGuess).toHaveBeenCalledOnce());
+    expect(repository.addGuess).toHaveBeenCalledWith(1, expect.objectContaining({ gameData: undefined }));
+  });
 });
