@@ -1035,6 +1035,12 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "bast",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "bäte",
     "zipf": 1,
     "tier": "unknown",
@@ -7027,6 +7033,12 @@ export const generatedWordMeta = [
     "zipf": 4.31,
     "tier": "easy",
     "bucket": "imperativ"
+  },
+  {
+    "word": "last",
+    "zipf": 4.21,
+    "tier": "easy",
+    "bucket": "genitive"
   },
   {
     "word": "latz",

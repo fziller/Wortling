@@ -87,7 +87,7 @@ export const gameHelp = {
       "Verwandle das Startwort in das Zielwort.",
       "Jeder Schritt muss ein gültiges deutsches Wort sein und genau einen Buchstaben ändern.",
       "Du darfst Wörter in derselben Leiter nicht wiederholen. Mit Zurück nimmst du den letzten Schritt raus.",
-      "Ein Hinweis ergänzt einen gültigen nächsten Schritt Richtung Ziel."
+      "Ein Hinweis sucht vom aktuellen Wort einen nächsten Schritt Richtung Ziel. Führt von hier kein Weg weiter, geh mit Zurück einen Schritt zurück."
     ]
   },
   wortcode: {

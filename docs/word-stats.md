@@ -1,13 +1,13 @@
 # Wort-Statistik
 
 > Auto-generated — `yarn words:stats` (oder `yarn content:generate` regeneriert Bio + Core). Quelle: `src/games/**/generated/*.ts` + `src/games/packs/bio/generated/bioTargets.ts`.
-> Letztes Update: 2026-10-22 · Core via DWDS + LanguageTool POS + SUBTLEX-DE Zipf und Englisch-Review, Bio ohne Zipf (alle validen Shapes).
+> Letztes Update: 2026-10-26 · Core via DWDS + LanguageTool POS + SUBTLEX-DE Zipf und Englisch-Review, Bio ohne Zipf (alle validen Shapes).
 
 ## Überblick
 
 | Kategorie | Wörter | Hinweis |
 |---|---|---|
-| Core allowed (alle ratebaren, 4–7) | 45695 | `allowedGuesses` — immer vollständig, auch Bio ist hier drin (Union) |
+| Core allowed (alle ratebaren, 4–7) | 45697 | `allowedGuesses` — immer vollständig, auch Bio ist hier drin (Union) |
 | Core klassisch Targets (Zipf ≥ Threshold, base only) | 2475 | `targetWords` — was ohne Pack als Lösung kommt |
 | Bio Targets (4–7, ohne Zipf) | 76 | `bioTargetWordsByLength` — nur wenn Pack aktiviert |
 
@@ -17,7 +17,7 @@
 
 | Länge | allowed | klassisch | erweitert | hart | easy | medium | hard | unknown |
 |---|---|---|---|---|---|---|---|
-| 4 | 2357 | 582 | 633 | 991 | 570 | 551 | 216 | 1020 |
+| 4 | 2359 | 582 | 633 | 991 | 571 | 551 | 216 | 1021 |
 | 5 | 6262 | 536 | 636 | 1514 | 929 | 1225 | 460 | 3648 |
 | 6 | 13387 | 656 | 882 | 2329 | 1161 | 1946 | 837 | 9443 |
 | 7 | 23689 | 701 | 971 | 2964 | 966 | 2241 | 1145 | 19337 |
@@ -28,7 +28,7 @@
 
 | Länge | base | plural | verb-finite | partizip | konjunktiv | imperativ | adj-flex | genitive |
 |---|---|---|---|---|---|---|---|---|
-| 4 | 1070 | 0 | 77 | 0 | 108 | 545 | 22 | 535 |
+| 4 | 1071 | 0 | 77 | 0 | 108 | 545 | 22 | 536 |
 | 5 | 2253 | 35 | 303 | 10 | 859 | 812 | 137 | 1853 |
 | 6 | 4259 | 241 | 1077 | 287 | 2879 | 815 | 410 | 3419 |
 | 7 | 7295 | 573 | 1894 | 1488 | 5724 | 983 | 969 | 4763 |

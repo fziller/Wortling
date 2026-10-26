@@ -149,7 +149,9 @@ export function useGameRecorder(): GameRecorder {
 
     enqueue(async () => {
       const sessionId = state.session?.id;
-      if (!sessionId || state.finished) return;
+      // Calls are gated before enqueue. The queue must still write this guess
+      // when finish() marks the round completed later in the same JS turn.
+      if (!sessionId) return;
 
       state.attempts += 1;
       state.sequence += 1;
@@ -175,7 +177,7 @@ export function useGameRecorder(): GameRecorder {
 
     enqueue(async () => {
       const sessionId = state.session?.id;
-      if (!sessionId || state.finished) return;
+      if (!sessionId) return;
 
       if (kind === "duplicate") state.duplicates += 1;
       else state.invalid += 1;
@@ -197,7 +199,7 @@ export function useGameRecorder(): GameRecorder {
 
     enqueue(async () => {
       const sessionId = state.session?.id;
-      if (!sessionId || state.finished) return;
+      if (!sessionId) return;
 
       state.hints += 1;
       await addEvent({ sessionId, type: "hint_used", timestamp: new Date().toISOString(), metadata });

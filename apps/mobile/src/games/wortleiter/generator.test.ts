@@ -35,6 +35,6 @@ describe("wortleiter generator helpers", () => {
 
     expect(puzzle.optimalSteps).toBe(3);
     expect(puzzle.difficulty).toBe("easy");
-    expect(isSuitableWortleiterPath(puzzle.solution)).toBe(true);
+    expect(isSuitableWortleiterPath(puzzle.solution ?? null)).toBe(true);
   });
 });

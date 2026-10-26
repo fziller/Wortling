@@ -16,6 +16,7 @@ const markers = [
   "scripts/sources/bio.mjs",
   "scripts/data/bio.tsv",
   "scripts/generate-wortleiter-puzzles.mjs",
+  "src/games/packs/bio/generated/bioTargets.ts",
     "scripts/generate-wortschmelze-puzzles.mjs",
     "scripts/generate-wabenwort-puzzles.mjs",
     "scripts/generate-silbenmix-puzzles.mjs",

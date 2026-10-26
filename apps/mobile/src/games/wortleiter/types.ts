@@ -10,12 +10,15 @@ export type WortleiterPuzzle = {
   wordLength: number;
   optimalSteps: number;
   difficulty: WortleiterDifficulty;
-  solution: string[];
+  // Present only in progress saved before the dynamic graph migration.
+  solution?: string[];
 };
 
 export type WortleiterState = {
   puzzleId: string;
   words: string[];
+  // Captured before a revealed solution appends its remaining steps.
+  playerWords?: string[];
   status: GameStatus;
   startedAt?: string;
   completedAt?: string;

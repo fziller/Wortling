@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Pressable,
   ScrollView,
@@ -34,6 +34,7 @@ import {
 import {
   getWortleiterRating,
   applyWortleiterHint,
+  getWortleiterOptimalPath,
   revealWortleiterSolution,
   submitWortleiterGuess,
   undoWortleiterStep,
@@ -83,6 +84,8 @@ export default function WortleiterScreen() {
   const { dateKey, puzzle } = game;
   const trackGameStarted = useGameStarted(posthog, "wortleiter", dateKey);
   const [state, setState] = useState<WortleiterState>(game.state);
+  const playerWords = state.status === "revealed" ? (state.playerWords ?? state.words) : state.words;
+  const playedSteps = Math.max(0, playerWords.length - 1);
   const [inputLetters, setInputLetters] = useState(() =>
     createEmptyInput(game.puzzle.wordLength),
   );
@@ -91,6 +94,12 @@ export default function WortleiterScreen() {
   const [shakeTick, setShakeTick] = useState(0);
   const [revealVisible, setRevealVisible] = useState(false);
   const [resultVisible, setResultVisible] = useState(false);
+  const optimalPath = useMemo(() => {
+    if (!resultVisible || state.status === "playing") return null;
+    const path = getWortleiterOptimalPath(puzzle);
+    return path?.length && path[0] === puzzle.startWord && path.at(-1) === puzzle.targetWord ? path : null;
+  }, [puzzle, resultVisible, state.status]);
+  const displayedOptimalSteps = optimalPath ? optimalPath.length - 1 : puzzle.optimalSteps;
   const [progressLoaded, setProgressLoaded] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const { elapsedSeconds, reset: resetTimer } = useActiveTimer(state.status === "playing", finishedAt);
@@ -247,7 +256,7 @@ export default function WortleiterScreen() {
     const hintedWord = nextState.words[nextState.words.length - 1];
 
     if (nextState === state) {
-      setMessage("Von hier finde ich keinen sauberen nächsten Schritt.");
+       setMessage("Von hier führt kein Weg zum Ziel. Geh einen Schritt zurück.");
       return;
     }
 
@@ -292,6 +301,12 @@ export default function WortleiterScreen() {
   }
 
   function reveal() {
+    const nextState = revealWortleiterSolution(puzzle, state);
+    if (nextState === state) {
+      setRevealVisible(false);
+      setMessage("Von hier führt kein Weg zum Ziel. Geh einen Schritt zurück.");
+      return;
+    }
     startStats();
     stats.finish("revealed");
     captureEvent(posthog, "solution_revealed", { gameId: "wortleiter", dateKey, attempts: steps });
@@ -303,7 +318,6 @@ export default function WortleiterScreen() {
       outcome: "revealed",
       success: false,
     });
-    const nextState = revealWortleiterSolution(puzzle, state);
     setState(nextState);
     setMessage("Lösung aufgedeckt.");
     setInputLetters(createEmptyInput(puzzle.wordLength));
@@ -412,6 +426,12 @@ export default function WortleiterScreen() {
           </ScrollView>
         </View>
 
+        {message ? (
+          <Animated.Text entering={FadeInDown.duration(tokens.motion.normal)} key={message} style={styles.message}>
+            {message}
+          </Animated.Text>
+        ) : null}
+
         {state.status === "won" ? (
           <View style={styles.statusBlock}>
             {state.status === "won" ? (
@@ -432,12 +452,12 @@ export default function WortleiterScreen() {
       />
       <GameResultModal
         actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : "Neue Leiter"}
-        attempts={steps}
+         attempts={playedSteps}
         dateKey={dateKey}
         durationMs={elapsedSeconds * 1000}
         gameId="wortleiter"
         guesses={state.words}
-        message={state.status === "won" ? `Deine Schritte: ${steps} · Optimal: ${puzzle.optimalSteps}` : "Die kürzeste bekannte Leiter ist aufgedeckt."}
+         message={state.status === "won" ? `Deine Schritte: ${playedSteps}${optimalPath ? ` · Optimal: ${displayedOptimalSteps}` : ""}` : "Ein Weg von deinem letzten Wort zum Ziel ist aufgedeckt."}
         onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "wortleiter", dateKey, rating, outcome: state.status })}
         onHome={() => router.replace("/")}
         onNext={() => {
@@ -449,16 +469,21 @@ export default function WortleiterScreen() {
         onShare={() => captureEvent(posthog, "result_shared", { gameId: "wortleiter", dateKey, scope: "game", outcome: state.status })}
         onViewed={() => captureEvent(posthog, "result_viewed", { gameId: "wortleiter", dateKey, scope: "game", outcome: state.status, success: state.status === "won" })}
         outcome={state.status === "playing" ? undefined : state.status}
-        shareText={buildSimpleShareText("Wortleiter", dateKey, state.status, `${steps} Schritte · ${formatElapsedTime(elapsedSeconds)}`)}
+         shareText={buildSimpleShareText("Wortleiter", dateKey, state.status, `${playedSteps} Schritte · ${formatElapsedTime(elapsedSeconds)}`)}
         solution={state.words[state.words.length - 1]}
         stats={[
-          { label: "Schritte", value: steps },
-          { label: "Optimal", value: puzzle.optimalSteps },
+           { label: "Schritte", value: playedSteps },
+           ...(optimalPath ? [{ label: "Optimal", value: displayedOptimalSteps }] : []),
           { label: "Zeit", value: formatElapsedTime(elapsedSeconds) }
         ]}
         success={state.status === "won"}
         title={state.status === "won" ? "Geschafft!" : "Aufgelöst."}
         visible={resultVisible && state.status !== "playing"}
+        wortleiterPaths={
+          state.status === "playing"
+            ? undefined
+             : { optimal: optimalPath, player: playerWords, playerReachedTarget: playerWords.at(-1) === puzzle.targetWord, revealedWithoutPlayerPath: state.status === "revealed" && !state.playerWords }
+        }
       />
       <HelpModal
         {...gameHelp.wortleiter}

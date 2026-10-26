@@ -39,7 +39,7 @@
     "analytics:check": "node scripts/validate-analytics-catalog.mjs",
     "content:generate": "yarn words:import && yarn words:import:bio && yarn wortleiter:generate && yarn wortschmelze:generate && yarn wabenwort:generate && yarn silbenmix:generate && yarn anagramm:generate && yarn words:review:generate && yarn words:validate && yarn words:stats && node scripts/generate-daily-kniffe-schedule.mjs",
     "anagramm:generate": "node scripts/generate-anagramm-content.mjs",
-    "wortleiter:generate": "yarn words:import:4 && node scripts/generate-wortleiter-puzzles.mjs --limit=1500",
+    "wortleiter:generate": "yarn words:import:4 && node scripts/generate-wortleiter-puzzles.mjs",
     "wortschmelze:generate": "node scripts/generate-wortschmelze-puzzles.mjs",
     "wabenwort:generate": "node scripts/generate-wabenwort-puzzles.mjs",
     "silbenmix:generate": "node scripts/generate-silbenmix-puzzles.mjs",

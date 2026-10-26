@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { applyWortleiterHint, createWortleiterState, getWortleiterHintWord, isValidTransition, revealWortleiterSolution, submitWortleiterGuess, undoWortleiterStep } from "./engine";
+import { applyWortleiterHint, createWortleiterState, findWortleiterRoute, getWortleiterHintWord, getWortleiterOptimalPath, isValidTransition, revealWortleiterSolution, submitWortleiterGuess, undoWortleiterStep } from "./engine";
 import type { WortleiterPuzzle, WortleiterState } from "./types";
 
 const puzzle: WortleiterPuzzle = {
@@ -60,6 +60,13 @@ describe("wortleiter engine", () => {
     expect(won.state.status).toBe("won");
   });
 
+  it("accepts German words blocked by the English-frequency review before the override", () => {
+    const fromBaut = createWortleiterState({ ...puzzle, startWord: "baut" });
+    const fromLaut = createWortleiterState({ ...puzzle, startWord: "laut" });
+    expect(submitWortleiterGuess(puzzle, fromBaut, "BAST").ok).toBe(true);
+    expect(submitWortleiterGuess(puzzle, fromLaut, "LAST").ok).toBe(true);
+  });
+
   it("undo removes the last step while playing", () => {
     const state = submitWortleiterGuess(puzzle, createWortleiterState(puzzle), "maus").state;
 
@@ -72,6 +79,24 @@ describe("wortleiter engine", () => {
 
     expect(state.status).toBe("revealed");
     expect(state.words).toEqual(["haus", "maus", "mais"]);
+  });
+
+  it("reveals a path from the current word instead of replacing the player's history", () => {
+    const dynamicPuzzle = { ...puzzle, solution: undefined };
+    const state = submitWortleiterGuess(dynamicPuzzle, createWortleiterState(dynamicPuzzle), "maus").state;
+    const revealed = revealWortleiterSolution(dynamicPuzzle, state);
+    expect(revealed.words.slice(0, 2)).toEqual(["haus", "maus"]);
+    expect(revealed.words.at(-1)).toBe("mais");
+    expect(revealed.status).toBe("revealed");
+    expect(revealed.playerWords).toEqual(state.words);
+  });
+
+  it("does not offer a hint or reveal from a disconnected position", () => {
+    const dynamicPuzzle = { ...puzzle, solution: undefined };
+    const deadEnd = { ...createWortleiterState(dynamicPuzzle), words: ["haus", "zzzz"] };
+    expect(findWortleiterRoute(dynamicPuzzle, deadEnd)).toBeNull();
+    expect(getWortleiterHintWord(dynamicPuzzle, deadEnd)).toBeNull();
+    expect(revealWortleiterSolution(dynamicPuzzle, deadEnd)).toBe(deadEnd);
   });
 
   it("adds a valid next hint step toward the target", () => {
@@ -89,5 +114,58 @@ describe("wortleiter engine", () => {
     const restored = JSON.parse(JSON.stringify(state)) as WortleiterState;
 
     expect(restored).toEqual(state);
+  });
+
+  it("keeps an old precomputed route usable when the dynamic graph cannot reach it", () => {
+    const legacyPuzzle: WortleiterPuzzle = { ...puzzle, targetWord: "zzzz", solution: ["haus", "maus", "zzzz"] };
+    const state = createWortleiterState(legacyPuzzle);
+
+    expect(findWortleiterRoute(legacyPuzzle, state)).toEqual(["haus", "maus", "zzzz"]);
+    expect(getWortleiterOptimalPath(legacyPuzzle)).toBeNull();
+    expect(revealWortleiterSolution(legacyPuzzle, state).words).toEqual(["haus", "maus", "zzzz"]);
+  });
+
+  it("exposes the shortest path between two generated endpoints", () => {
+    const path = getWortleiterOptimalPath({ ...puzzle, id: "wind-herd", startWord: "wind", targetWord: "herd", optimalSteps: 3, solution: undefined });
+
+    expect(path).toHaveLength(4);
+    expect(path?.at(0)).toBe("wind");
+    expect(path?.at(-1)).toBe("herd");
+    for (let index = 1; index < (path?.length ?? 0); index += 1) {
+      expect(isValidTransition(path![index - 1]!, path![index]!)).toBe(true);
+    }
+  });
+
+  it("uses the real accepted-word optimum for RIFF to MEER", () => {
+    const route = getWortleiterOptimalPath({ ...puzzle, startWord: "riff", targetWord: "meer", optimalSteps: 5, solution: undefined });
+    expect(route).toHaveLength(6);
+    expect(route?.at(0)).toBe("riff");
+    expect(route?.at(-1)).toBe("meer");
+  });
+
+  it("prefers the more familiar shortest path without changing its length", () => {
+    // "wind>wend>werd>herd" and "wind>wird>werd>herd" are both three steps;
+    // frequency metadata ranks the second one higher.
+    const path = getWortleiterOptimalPath({ ...puzzle, startWord: "wind", targetWord: "herd", optimalSteps: 3, solution: undefined });
+
+    expect(path).toEqual(["wind", "wird", "werd", "herd"]);
+  });
+
+  it("has no optimal path when a puzzle is disconnected", () => {
+    expect(getWortleiterOptimalPath({ ...puzzle, startWord: "zzzz", targetWord: "mais", solution: undefined })).toBeNull();
+  });
+
+  it("keeps hints off used words and dead ends", () => {
+    const detourPuzzle: WortleiterPuzzle = { ...puzzle, startWord: "ader", targetWord: "dieb", optimalSteps: 6, solution: undefined };
+    const state: WortleiterState = { ...createWortleiterState(detourPuzzle), words: ["ader", "aper", "aser", "user"] };
+    const route = findWortleiterRoute(detourPuzzle, state);
+
+    expect(route?.at(0)).toBe("user");
+    expect(route?.at(-1)).toBe("dieb");
+    expect(route?.slice(1).some((word) => state.words.includes(word))).toBe(false);
+    expect(getWortleiterHintWord(detourPuzzle, state)).not.toBe("aser");
+    for (let index = 1; index < (route?.length ?? 0); index += 1) {
+      expect(isValidTransition(route![index - 1]!, route![index]!)).toBe(true);
+    }
   });
 });

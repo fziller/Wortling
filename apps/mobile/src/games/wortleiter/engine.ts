@@ -1,13 +1,107 @@
 import { allowedGuesses } from "./content";
+import { generatedWordMeta } from "./generated/wordMeta";
 import { buildPatternBuckets, getWortleiterNeighbors, isValidTransition, normalizeWortleiterWord } from "./generator";
 import type { WortleiterPuzzle, WortleiterState, WortleiterSubmitResult } from "./types";
 
 const allowedGuessSet = new Set<string>(allowedGuesses);
 let hintBuckets: Map<string, string[]> | null = null;
+let familiarityScores: Map<string, number> | null = null;
 
+// One graph for guesses, hints, revealed solutions and shortest distances:
+// the same accepted dictionary the submit check uses (core + bio pack).
 function getHintBuckets() {
   hintBuckets ??= buildPatternBuckets(allowedGuesses);
   return hintBuckets;
+}
+
+// German frequency metadata (Zipf, scaled to integers) is only a secondary
+// ranking: it picks the most familiar path among equally short ones, never a
+// longer path. Words without metadata (bio pack) rank lowest.
+function getFamiliarityScores() {
+  if (!familiarityScores) {
+    familiarityScores = new Map();
+    for (const entry of generatedWordMeta as readonly { word: string; zipf: number }[]) {
+      familiarityScores.set(normalizeWortleiterWord(entry.word), Math.round(entry.zipf * 100));
+    }
+  }
+  return familiarityScores;
+}
+
+function getFamiliarity(word: string): number {
+  return getFamiliarityScores().get(word) ?? 0;
+}
+
+// Breadth-first distances back to the target, ignoring used words (except the
+// current position). Only reachable words enter the map, so a route built from
+// it can never walk into a dead end.
+function getDistancesToTarget(target: string, blocked: ReadonlySet<string>): Map<string, number> {
+  const buckets = getHintBuckets();
+  const distances = new Map<string, number>([[target, 0]]);
+  const queue = [target];
+
+  for (let queueIndex = 0; queueIndex < queue.length; queueIndex += 1) {
+    const word = queue[queueIndex]!;
+    const steps = distances.get(word)!;
+    for (const neighbor of getWortleiterNeighbors(word, buckets)) {
+      if (distances.has(neighbor) || blocked.has(neighbor)) continue;
+      distances.set(neighbor, steps + 1);
+      queue.push(neighbor);
+    }
+  }
+
+  return distances;
+}
+
+function compareWords(a: string, b: string): number {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
+// Among all shortest routes, prefer the one with the highest summed familiarity
+// (dynamic programming over the BFS layers, deterministic tie-break by word).
+function choosePreferredRoute(start: string, target: string, blocked: ReadonlySet<string>): string[] | null {
+  const distances = getDistancesToTarget(target, blocked);
+  const steps = distances.get(start);
+  if (steps === undefined) return null;
+  if (start === target) return [start];
+
+  const buckets = getHintBuckets();
+  const scores = new Map<string, number>();
+  const nextWords = new Map<string, string>();
+  const ordered = [...distances.entries()].sort((a, b) => a[1] - b[1] || compareWords(a[0], b[0]));
+
+  for (const [word, distance] of ordered) {
+    if (distance === 0) {
+      scores.set(word, 0);
+      continue;
+    }
+
+    let bestScore = Number.NEGATIVE_INFINITY;
+    let bestNext: string | null = null;
+    for (const neighbor of getWortleiterNeighbors(word, buckets)) {
+      if (distances.get(neighbor) !== distance - 1) continue;
+      const candidateScore = (scores.get(neighbor) ?? Number.NEGATIVE_INFINITY) + getFamiliarity(word);
+      if (!bestNext || candidateScore > bestScore || (candidateScore === bestScore && compareWords(neighbor, bestNext) < 0)) {
+        bestScore = candidateScore;
+        bestNext = neighbor;
+      }
+    }
+
+    if (!bestNext) continue;
+    scores.set(word, bestScore);
+    nextWords.set(word, bestNext);
+  }
+
+  if (!nextWords.has(start)) return null;
+
+  const route = [start];
+  while (route[route.length - 1] !== target) {
+    const next = nextWords.get(route[route.length - 1]!);
+    if (!next) return null;
+    route.push(next);
+  }
+
+  return route;
 }
 
 export { isValidTransition, normalizeWortleiterWord };
@@ -73,45 +167,48 @@ export function undoWortleiterStep(state: WortleiterState): WortleiterState {
 }
 
 export function revealWortleiterSolution(puzzle: WortleiterPuzzle, state: WortleiterState): WortleiterState {
+  const path = findWortleiterRoute(puzzle, state);
+  if (!path) return state;
   return {
     ...state,
-    words: puzzle.solution.map(normalizeWortleiterWord),
+    playerWords: [...state.words],
+    words: [...state.words, ...path.slice(1)],
     status: "revealed"
   };
 }
 
-export function getWortleiterHintWord(puzzle: WortleiterPuzzle, state: WortleiterState): string | null {
+// Shortest route for a fresh puzzle, ranked by familiarity among equal lengths.
+// Exposed for the UI so it never needs a precomputed solution.
+export function getWortleiterOptimalPath(puzzle: WortleiterPuzzle): string[] | null {
+  const start = normalizeWortleiterWord(puzzle.startWord);
+  const target = normalizeWortleiterWord(puzzle.targetWord);
+  // A legacy stored solution may no longer be shortest (or even valid) in the
+  // current dictionary. Never present that fallback as an optimal route.
+  return choosePreferredRoute(start, target, new Set());
+}
+
+export function findWortleiterRoute(puzzle: WortleiterPuzzle, state: WortleiterState): string[] | null {
   if (state.status !== "playing") return null;
   const start = normalizeWortleiterWord(state.words[state.words.length - 1] ?? puzzle.startWord);
   const target = normalizeWortleiterWord(puzzle.targetWord);
-  const used = new Set(state.words.map(normalizeWortleiterWord));
-  const queue = [start];
-  const seen = new Set([start]);
-  const previous = new Map<string, string>();
+  const blocked = new Set(state.words.slice(0, -1).map(normalizeWortleiterWord));
+  blocked.delete(start);
 
-  for (let queueIndex = 0; queueIndex < queue.length; queueIndex += 1) {
-    const word = queue[queueIndex]!;
-    if (word === target) {
-      let step = target;
-      let parent = previous.get(step);
+  const route = choosePreferredRoute(start, target, blocked);
+  if (route) return route;
 
-      while (parent && parent !== start) {
-        step = parent;
-        parent = previous.get(step);
-      }
-
-      return parent === start ? step : null;
-    }
-
-    for (const neighbor of getWortleiterNeighbors(word, getHintBuckets())) {
-      if (seen.has(neighbor) || used.has(neighbor)) continue;
-      seen.add(neighbor);
-      previous.set(neighbor, word);
-      queue.push(neighbor);
-    }
+  // Old saved rounds can contain words removed from the current accepted graph.
+  // Preserve their original route if the current position is on that route.
+  if (puzzle.solution) {
+    const legacy = puzzle.solution.map(normalizeWortleiterWord);
+    const index = legacy.indexOf(start);
+    if (index >= 0 && legacy.slice(index + 1).every((word) => !blocked.has(word))) return legacy.slice(index);
   }
-
   return null;
+}
+
+export function getWortleiterHintWord(puzzle: WortleiterPuzzle, state: WortleiterState): string | null {
+  return findWortleiterRoute(puzzle, state)?.[1] ?? null;
 }
 
 export function applyWortleiterHint(puzzle: WortleiterPuzzle, state: WortleiterState): WortleiterState {
@@ -123,7 +220,11 @@ export function applyWortleiterHint(puzzle: WortleiterPuzzle, state: WortleiterS
 
 export function getWortleiterRating(puzzle: WortleiterPuzzle, state: WortleiterState): string {
   const steps = Math.max(0, state.words.length - 1);
-  if (steps <= puzzle.optimalSteps) return "★★★";
-  if (steps === puzzle.optimalSteps + 1) return "★★";
+  // Saved rounds from older content versions may have a different optimum in
+  // the current accepted dictionary. Use the displayed path as the baseline.
+  const optimalPath = puzzle.version < 7 ? getWortleiterOptimalPath(puzzle) : null;
+  const optimalSteps = optimalPath ? optimalPath.length - 1 : puzzle.optimalSteps;
+  if (steps <= optimalSteps) return "★★★";
+  if (steps === optimalSteps + 1) return "★★";
   return "★";
 }

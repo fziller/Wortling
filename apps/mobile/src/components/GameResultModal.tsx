@@ -6,6 +6,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, with
 import { captureRef } from "react-native-view-shot";
 
 import { captureEvent } from "@/analytics/events";
+import { WortleiterPathComparison, type WortleiterResultPaths } from "@/components/WortleiterPathComparison";
 import { tokens } from "@/design/tokens";
 import { markEmoji, type ShareGuessRow } from "@/games/share/grid";
 import { successHaptic, warningHaptic } from "@/haptics";
@@ -43,6 +44,7 @@ type GameResultModalProps = {
   title: string;
   visible: boolean;
   wordList?: readonly GameResultWord[];
+  wortleiterPaths?: WortleiterResultPaths;
 };
 
 const confetti = [
@@ -75,6 +77,7 @@ export function GameResultModal({
   title,
   visible,
   wordList,
+  wortleiterPaths,
 }: GameResultModalProps) {
   const posthog = usePostHog();
   const [selectedFeedback, setSelectedFeedback] = useState<GameFeedbackRating | null>(null);
@@ -205,7 +208,8 @@ export function GameResultModal({
             {outcome !== "revealed" ? <Text style={styles.title}>{title}</Text> : null}
             {solution ? <AnimatedSolution value={solution} win={showConfetti} /> : null}
             {message ? <Text style={styles.message}>{message}</Text> : null}
-            {guesses.length > 0 ? (
+            {wortleiterPaths ? <WortleiterPathComparison paths={wortleiterPaths} /> : null}
+            {guesses.length > 0 && !wortleiterPaths ? (
               <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={false} style={styles.historyScroll} contentContainerStyle={styles.history}>
                 {guesses.map((guess, index) => (
                   <View key={`${guess}-${index}`} style={styles.guessRow}>
@@ -249,7 +253,7 @@ export function GameResultModal({
             ) : null}
           </View>
         </Animated.View>
-        {shareText ? <ShareCard guesses={guesses} innerRef={shareCardRef} rows={shareRows} shareText={shareText} solution={solution} success={showConfetti} /> : null}
+        {shareText ? <ShareCard guesses={wortleiterPaths ? [] : guesses} innerRef={shareCardRef} rows={shareRows} shareText={shareText} solution={wortleiterPaths ? undefined : solution} success={showConfetti} /> : null}
       </Animated.View>
       <ReviewPromptModal onDecline={() => void respondToReviewPrompt("declined")} onRate={() => void respondToReviewPrompt("accepted")} visible={reviewPromptVisible} />
     </Modal>

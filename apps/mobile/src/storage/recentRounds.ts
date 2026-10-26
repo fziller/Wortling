@@ -40,6 +40,10 @@ export function pickFreshRound<T>(gameId: string, pick: () => T, getId: (value: 
   return fallback;
 }
 
+export function getRecentRoundIds(gameId: string): readonly string[] {
+  return recentByGame[gameId] ?? [];
+}
+
 export function rememberRecentRound(gameId: string, puzzleId: string): void {
   const previous = recentByGame[gameId] ?? [];
   recentByGame = {

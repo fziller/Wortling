@@ -27,7 +27,7 @@ describe("wortleiter abbreviations filter", () => {
 
   it("contains no blocked abbreviations in puzzles", () => {
     const leaked = wortleiterPuzzles.filter((p) =>
-      [p.startWord, p.targetWord, ...p.solution].some((w) => BLOCKED_ABBREVIATIONS.includes(w))
+      [p.startWord, p.targetWord].some((w) => BLOCKED_ABBREVIATIONS.includes(w))
     );
     expect(leaked).toEqual([]);
   });

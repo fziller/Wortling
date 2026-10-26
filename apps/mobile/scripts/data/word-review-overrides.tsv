@@ -1,4 +1,6 @@
 word	decision	note
 abandon	block	English word, not valid German gameplay vocabulary.
+bast	keep-allowed	German noun (plant fibre); accepted as a guess, not a Core target.
 hash	keep-allowed	Established German loanword; valid guess, never a Core solution.
+last	keep-allowed	German noun (burden) and verb form; accepted as a guess, not a Core target.
 need	block	English word from corpus noise; never use as a Core solution or guess.
