@@ -1,5 +1,8 @@
 export type GuessDirection = "before" | "after" | "hit";
 
+// Stable codes for local stats; the German reason stays the user-facing copy.
+export type GuessRejectCode = "round_finished" | "wrong_length" | "unknown_word" | "duplicate_word" | "outside_range";
+
 export type Guess = {
   word: string;
   direction: GuessDirection;
@@ -19,4 +22,4 @@ export type BetweenState = {
 
 export type GuessResult =
   | { ok: true; state: BetweenState; guess: Guess }
-  | { ok: false; state: BetweenState; reason: string };
+  | { ok: false; state: BetweenState; reason: string; code: GuessRejectCode };

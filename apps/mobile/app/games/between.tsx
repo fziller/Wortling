@@ -28,10 +28,11 @@ import { tokens } from "@/design/tokens";
 import { gameHelp } from "@/games/help";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
 import { games } from "@/games/registry";
-import { CONTENT_VERSION } from "@/games/between/content";
+import { CONTENT_VERSION, WORD_LENGTH } from "@/games/between/content";
 import { createNextBetweenGame } from "@/games/between/daily";
 import { applyBetweenHint, getBetweenRevealedHintLetters, getOpenAlphabetLetters, getTargetRangeMetrics, revealSolution, submitGuess } from "@/games/between/engine";
 import { displayWord } from "@/games/between/format";
+import { BETWEEN_METRICS_VERSION, getBetweenGuessMetrics, getBetweenIntervalSnapshot, getBetweenRejectMetrics } from "@/games/between/stats";
 import { BetweenState, Guess } from "@/games/between/types";
 import { getWordTileLayout } from "@/games/wordTileLayout";
 import { useActiveTimer } from "@/hooks/useActiveTimer";
@@ -125,7 +126,7 @@ export default function BetweenScreen() {
 
   function startStats() {
     trackGameStarted(puzzleId);
-    stats.start({ gameId: "between", playDate: dateKey, puzzleId, gameVersion: puzzleVersion, wordLength: 5 });
+    stats.start({ gameId: "between", playDate: dateKey, puzzleId, gameVersion: puzzleVersion, wordLength: WORD_LENGTH });
   }
 
   useEffect(() => {
@@ -239,7 +240,7 @@ export default function BetweenScreen() {
     if (!result.ok) {
       fail();
       setClearingDirection(undefined);
-      stats.recordRejectedGuess(result.reason, inputLetters.join(""));
+      stats.recordRejectedGuess(result.reason, inputLetters.join(""), getBetweenRejectMetrics(state, result.code, inputLetters.join("")));
       return;
     }
 
@@ -249,7 +250,7 @@ export default function BetweenScreen() {
 
     setState(result.state);
     setCursorIndex(0);
-    stats.recordAcceptedGuess(result.guess.word, { direction: result.guess.direction });
+    stats.recordAcceptedGuess(result.guess.word, getBetweenGuessMetrics(state, result.guess));
 
     if (result.state.status === "won") {
       stats.finish("won");
@@ -320,7 +321,20 @@ export default function BetweenScreen() {
 
     startStats();
     setState(next);
-    stats.recordHint({ source, gameId: "between", revealedCount: next.revealedHintIndices?.length });
+    const interval = getBetweenIntervalSnapshot(state);
+    const revealedCount = next.revealedHintIndices?.length ?? 0;
+    stats.recordHint({
+      metricsVersion: BETWEEN_METRICS_VERSION,
+      source,
+      gameId: "between",
+      kind: "letter",
+      wordLength: WORD_LENGTH,
+      revealedCount,
+      remainingLetters: WORD_LENGTH - revealedCount,
+      guessesSoFar: state.guesses.length,
+      candidateWords: interval.candidateWords,
+      intervalPercent: interval.intervalPercent,
+    });
     captureEvent(posthog, "hint_used", { gameId: "between", dateKey, source });
   }
 

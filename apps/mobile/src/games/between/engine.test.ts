@@ -45,7 +45,26 @@ describe("between engine", () => {
       status: "playing",
     };
 
-    expect(submitGuess(state, "ruder")).toMatchObject({ ok: false, reason: "Dieses Wort liegt außerhalb des offenen Bereichs." });
+    expect(submitGuess(state, "ruder")).toMatchObject({ ok: false, reason: "Dieses Wort liegt außerhalb des offenen Bereichs.", code: "outside_range" });
+  });
+
+  it("tags every rejection with a stable code for local stats", () => {
+    const playing: BetweenState = {
+      targetWord: "rumpf",
+      lowerBound: "aaaab",
+      upperBound: "zzzzz",
+      guesses: [],
+      status: "playing",
+    };
+
+    expect(submitGuess({ ...playing, status: "won" }, "insel")).toMatchObject({ code: "round_finished" });
+    expect(submitGuess(playing, "haus")).toMatchObject({ code: "wrong_length" });
+    expect(submitGuess(playing, "qqqqq")).toMatchObject({ code: "unknown_word" });
+    expect(submitGuess({ ...playing, guesses: [{ word: "insel", direction: "after", percent: 50 }] }, "insel")).toMatchObject({ code: "duplicate_word" });
+    expect(submitGuess(
+      { ...playing, lowerBound: allowedGuesses[0], upperBound: allowedGuesses[20] },
+      allowedGuesses[0],
+    )).toMatchObject({ code: "outside_range" });
   });
 
   it("adds random hint positions without repeating them", () => {

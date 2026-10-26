@@ -177,23 +177,23 @@ export function submitGuess(state: BetweenState, rawGuess: string): GuessResult 
   const word = normalizeWord(rawGuess);
 
   if (state.status !== "playing") {
-    return { ok: false, state, reason: "Diese Runde ist schon gelöst." };
+    return { ok: false, state, reason: "Diese Runde ist schon gelöst.", code: "round_finished" };
   }
 
   if (Array.from(word).length !== WORD_LENGTH) {
-    return { ok: false, state, reason: `Bitte genau ${WORD_LENGTH} Buchstaben eingeben.` };
+    return { ok: false, state, reason: `Bitte genau ${WORD_LENGTH} Buchstaben eingeben.`, code: "wrong_length" };
   }
 
   if (!allowedGuessSet.has(word)) {
-    return { ok: false, state, reason: "Dieses deutsche Wort kenne ich noch nicht." };
+    return { ok: false, state, reason: "Dieses deutsche Wort kenne ich noch nicht.", code: "unknown_word" };
   }
 
   if (state.guesses.some((guess) => guess.word === word)) {
-    return { ok: false, state, reason: "Das Wort hattest du schon." };
+    return { ok: false, state, reason: "Das Wort hattest du schon.", code: "duplicate_word" };
   }
 
   if (compareWords(word, state.lowerBound) <= 0 || compareWords(word, state.upperBound) >= 0) {
-    return { ok: false, state, reason: "Dieses Wort liegt außerhalb des offenen Bereichs." };
+    return { ok: false, state, reason: "Dieses Wort liegt außerhalb des offenen Bereichs.", code: "outside_range" };
   }
 
   const targetComparison = compareWords(word, state.targetWord);
