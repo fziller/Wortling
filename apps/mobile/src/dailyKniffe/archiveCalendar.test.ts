@@ -15,7 +15,7 @@ describe("Daily Kniff archive calendar", () => {
     expect(entries.map((entry) => entry.dateKey)).toEqual([...entries.map((entry) => entry.dateKey)].sort());
   });
 
-  it("only includes future days that exist in the static schedule", () => {
+  it("uses only dates that exist in the static schedule", () => {
     const entries = getDailyKniffeCalendarEntries("2026-11-10", [
       "2026-11-08",
       "2026-11-10",
@@ -27,24 +27,19 @@ describe("Daily Kniff archive calendar", () => {
       { dateKey: "2026-11-08", state: "past" },
       { dateKey: "2026-11-10", state: "today" },
       { dateKey: "2026-11-12", state: "future" },
+      { dateKey: "2026-12-20", state: "future" },
     ]);
   });
 
-  it("clamps the window at the edges of the available schedule", () => {
-    const entries = getDailyKniffeCalendarEntries("2026-10-26", dateRange("2026-10-22", "2026-10-31"));
+  it("compensates unavailable past schedule dates with upcoming preview days", () => {
+    const entries = getDailyKniffeCalendarEntries("2026-10-26", dateRange("2026-10-22", "2026-11-30"));
 
-    expect(entries).toEqual([
-      { dateKey: "2026-10-22", state: "past" },
-      { dateKey: "2026-10-23", state: "past" },
-      { dateKey: "2026-10-24", state: "past" },
-      { dateKey: "2026-10-25", state: "past" },
-      { dateKey: "2026-10-26", state: "today" },
-      { dateKey: "2026-10-27", state: "future" },
-      { dateKey: "2026-10-28", state: "future" },
-      { dateKey: "2026-10-29", state: "future" },
-      { dateKey: "2026-10-30", state: "future" },
-      { dateKey: "2026-10-31", state: "future" },
-    ]);
+    expect(entries).toHaveLength(28);
+    expect(entries[0]).toEqual({ dateKey: "2026-10-22", state: "past" });
+    expect(entries.at(-1)).toEqual({ dateKey: "2026-11-18", state: "future" });
+    expect(entries.filter((entry) => entry.state === "past")).toHaveLength(4);
+    expect(entries.filter((entry) => entry.state === "today")).toEqual([{ dateKey: "2026-10-26", state: "today" }]);
+    expect(entries.filter((entry) => entry.state === "future")).toHaveLength(23);
   });
 });
 
