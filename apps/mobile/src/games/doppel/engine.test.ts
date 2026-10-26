@@ -27,6 +27,30 @@ describe("doppel engine", () => {
     expect(second.ok).toBe(false);
   });
 
+  it("tags every rejection with a stable code for local stats", () => {
+    const puzzle = doppelPuzzles[0];
+    const playing = createDoppelState(puzzle);
+    const duplicateState = submitDoppelGuess(puzzle, playing, "haus").state;
+
+    expect(submitDoppelGuess(puzzle, { ...playing, status: "won" }, "spiel")).toMatchObject({ code: "round_finished" });
+    expect(submitDoppelGuess(puzzle, playing, "  ")).toMatchObject({ code: "empty_guess" });
+    expect(submitDoppelGuess(puzzle, duplicateState, "HAUS")).toMatchObject({ code: "duplicate_guess" });
+    expect(submitDoppelGuess(puzzle, playing, "haus")).toMatchObject({ code: "unknown_solution" });
+  });
+
+  it("reports which solution matched for future multi-solution puzzles", () => {
+    const puzzle = {
+      ...doppelPuzzles[0],
+      solutions: [
+        doppelPuzzles[0].solutions[0],
+        { answer: "Partie", leftCompound: "Kinderpartie", rightCompound: "Partieplatz" },
+      ],
+    };
+    const result = submitDoppelGuess(puzzle, createDoppelState(puzzle), "partie");
+
+    expect(result).toMatchObject({ ok: true, solutionIndex: 1, solution: { answer: "Partie" } });
+  });
+
   it("unlocks hints and reveals without winning", () => {
     const puzzle = doppelPuzzles[0];
     const hinted = unlockDoppelHint(puzzle, createDoppelState(puzzle));

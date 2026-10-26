@@ -12,24 +12,35 @@ export function submitDoppelGuess(puzzle: DoppelPuzzle, state: DoppelState, rawG
   const guess = normalizeDoppelGuess(rawGuess);
 
   if (state.status !== "playing") {
-    return { ok: false, state, reason: "Diese Runde ist schon beendet." };
+    return { ok: false, state, reason: "Diese Runde ist schon beendet.", code: "round_finished" };
   }
 
   if (!guess) {
-    return { ok: false, state, reason: "Gib ein Wort ein." };
+    return { ok: false, state, reason: "Gib ein Wort ein.", code: "empty_guess" };
   }
 
   if (state.guesses.includes(guess)) {
-    return { ok: false, state, reason: "Schon versucht." };
+    return { ok: false, state, reason: "Schon versucht.", code: "duplicate_guess" };
   }
 
-  const solution = puzzle.solutions.find((item) => normalizeDoppelGuess(item.answer) === guess);
+  const solutionIndex = puzzle.solutions.findIndex((item) => normalizeDoppelGuess(item.answer) === guess);
+  const solution = puzzle.solutions[solutionIndex];
 
   if (solution) {
-    return { ok: true, solution, state: { ...state, guesses: [...state.guesses, guess], solvedAnswer: solution.answer, status: "won" } };
+    return {
+      ok: true,
+      solution,
+      solutionIndex,
+      state: { ...state, guesses: [...state.guesses, guess], solvedAnswer: solution.answer, status: "won" },
+    };
   }
 
-  return { ok: false, state: { ...state, guesses: [...state.guesses, guess] }, reason: "Diese Verbindung haben wir nicht als Lösung." };
+  return {
+    ok: false,
+    state: { ...state, guesses: [...state.guesses, guess] },
+    reason: "Diese Verbindung haben wir nicht als Lösung.",
+    code: "unknown_solution",
+  };
 }
 
 export function unlockDoppelHint(puzzle: DoppelPuzzle, state: DoppelState): DoppelState {

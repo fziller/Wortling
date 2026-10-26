@@ -31,6 +31,9 @@ export type DoppelState = {
   solvedAnswer?: string;
 };
 
+// Stable codes for local stats; the German reason stays the user-facing copy.
+export type DoppelRejectCode = "round_finished" | "empty_guess" | "duplicate_guess" | "unknown_solution";
+
 export type DoppelGuessResult =
-  | { ok: true; state: DoppelState; solution: DoppelSolution }
-  | { ok: false; state: DoppelState; reason: string };
+  | { ok: true; state: DoppelState; solution: DoppelSolution; solutionIndex: number }
+  | { ok: false; state: DoppelState; reason: string; code: DoppelRejectCode };

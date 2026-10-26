@@ -18,6 +18,13 @@ import { useFirstGameHelp } from "@/games/useFirstGameHelp";
 import { games } from "@/games/registry";
 import { createNextDoppelGame } from "@/games/doppel/daily";
 import { revealDoppelSolution, submitDoppelGuess, unlockDoppelHint } from "@/games/doppel/engine";
+import {
+  getDoppelCanonicalAnswerLength,
+  getDoppelHintMetrics,
+  getDoppelRejectMetrics,
+  getDoppelSolutionMetrics,
+  type DoppelHintSource,
+} from "@/games/doppel/stats";
 import { DoppelHint, DoppelState } from "@/games/doppel/types";
 import { useActiveTimer } from "@/hooks/useActiveTimer";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
@@ -129,7 +136,14 @@ export default function DoppelScreen() {
 
   function startStats() {
     trackGameStarted(puzzle.id);
-    stats.start({ gameId: "doppel", playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version });
+    stats.start({
+      gameId: "doppel",
+      playDate: dateKey,
+      puzzleId: puzzle.id,
+      gameVersion: puzzle.version,
+      wordLength: getDoppelCanonicalAnswerLength(puzzle),
+      difficulty: puzzle.difficulty,
+    });
   }
 
   function submit() {
@@ -139,10 +153,10 @@ export default function DoppelScreen() {
     setState(result.state);
     setMessage(result.ok ? "Gelöst." : result.reason);
     if (result.ok) {
-      stats.recordAcceptedGuess(input);
+      stats.recordAcceptedGuess(input, getDoppelSolutionMetrics(puzzle, state, result.solutionIndex));
       setInput("");
     } else {
-      stats.recordRejectedGuess(result.reason, input);
+      stats.recordRejectedGuess(result.reason, input, getDoppelRejectMetrics(puzzle, state, result.code, input));
       setShakeTick((value) => value + 1);
     }
     if (result.ok && result.state.status !== "playing") {
@@ -171,7 +185,7 @@ export default function DoppelScreen() {
       return;
     }
 
-    let source = "earned";
+    let source: DoppelHintSource = "earned";
     if (hintPolicy === "ads") {
       const ok = await requestAdHint();
       if (!ok) {
@@ -190,7 +204,11 @@ export default function DoppelScreen() {
 
     const unlockedHint = (puzzle.hints ?? [])[nextState.unlockedHints - 1];
 
-    stats.recordHint(unlockedHint ? { source, type: unlockedHint.type } : { source });
+    if (unlockedHint) {
+      stats.recordHint(getDoppelHintMetrics(puzzle, nextState, unlockedHint, source));
+    } else {
+      stats.recordHint({ source });
+    }
     captureEvent(posthog, "hint_used", { gameId: "doppel", dateKey, source });
     setState(nextState);
     setMessage("Hinweis freigeschaltet.");
