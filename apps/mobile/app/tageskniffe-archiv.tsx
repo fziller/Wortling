@@ -8,7 +8,8 @@ import { captureEvent } from "@/analytics/events";
 import { Screen } from "@/components/Screen";
 import { getBerlinDateKey } from "@/daily/date";
 import { DAILY_KNIFFE_ARCHIVE_LOOKBACK_DAYS } from "@/dailyKniffe/archive";
-import { getPastScheduledDailyKniffDates, getScheduledDailyKniff } from "@/dailyKniffe/schedule";
+import { getDailyKniffeCalendarEntries, type DailyKniffeCalendarEntry } from "@/dailyKniffe/archiveCalendar";
+import { getPastScheduledDailyKniffDates, getScheduledDailyKniff, type ScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import { tokens } from "@/design/tokens";
 import { gameRegistry } from "@/games/registry";
 import { isDailyKniffCompleted } from "@/dailyKniffe";
@@ -21,20 +22,29 @@ type ArchiveDay = {
   progress: Record<string, StoredProgress | null>;
 };
 
+type CalendarDay = {
+  dateKey: string;
+  state: "past" | "today" | "future";
+  completed: number;
+  total: number;
+  puzzles: readonly ScheduledDailyPuzzle[];
+};
+
 export default function TageskniffeArchivScreen() {
   const router = useRouter();
   const posthog = usePostHog();
   const [days, setDays] = useState<ArchiveDay[]>([]);
-  const [calendarDays, setCalendarDays] = useState<ArchiveDay[]>([]);
+  const [calendarDays, setCalendarDays] = useState<CalendarDay[]>([]);
 
   useFocusEffect(useCallback(() => {
     let active = true;
     const today = getBerlinDateKey();
-    const dates = getPastScheduledDailyKniffDates(today).slice(-DAILY_KNIFFE_ARCHIVE_LOOKBACK_DAYS).reverse();
+    const calendarEntries = getDailyKniffeCalendarEntries(today);
+    const pastDates = getPastScheduledDailyKniffDates(today).slice(-DAILY_KNIFFE_ARCHIVE_LOOKBACK_DAYS);
 
     captureEvent(posthog, "screen_viewed", { screen: "daily_kniffe_archive" });
 
-    Promise.all(dates.map(async (dateKey): Promise<ArchiveDay | null> => {
+    Promise.all(pastDates.map(async (dateKey): Promise<ArchiveDay | null> => {
       const bundle = getScheduledDailyKniff(dateKey);
       if (!bundle) return null;
       const gameIds = bundle.puzzles.map((puzzle) => puzzle.gameId);
@@ -44,12 +54,14 @@ export default function TageskniffeArchivScreen() {
     })).then((results) => {
       if (!active) return;
       const resolved = results.filter((day): day is ArchiveDay => day !== null);
-      setCalendarDays(resolved.slice(0, 28).reverse());
-      const incomplete = resolved.filter((day) => day.completed < day.total);
+      setCalendarDays(buildCalendarDays(calendarEntries, resolved));
+      const incomplete = resolved.filter((day) => day.completed < day.total).reverse();
       setDays(incomplete);
       captureEvent(posthog, "daily_kniffe_archive_viewed", { availableDays: incomplete.length });
     }).catch(() => {
-      if (active) setDays([]);
+      if (!active) return;
+      setCalendarDays(buildCalendarDays(calendarEntries, []));
+      setDays([]);
     });
 
     return () => { active = false; };
@@ -80,19 +92,11 @@ export default function TageskniffeArchivScreen() {
 
         <View style={styles.calendar}>
           <View style={styles.calendarHeader}>
-            <Text style={styles.calendarTitle}>Rückblick</Text>
-            <Text style={styles.calendarLegend}>○ offen · ✓ erledigt</Text>
+            <Text style={styles.calendarTitle}>Vier Wochen</Text>
+            <Text style={styles.calendarLegend}>○ offen · ✓ erledigt · ● heute · 🔒 geplant</Text>
           </View>
           <View style={styles.calendarGrid}>
-            {calendarDays.map((day) => {
-              const complete = day.completed === day.total;
-              return (
-                <View key={day.dateKey} style={[styles.calendarDay, complete ? styles.calendarDayDone : styles.calendarDayOpen]}>
-                  <Text style={[styles.calendarDate, complete && styles.calendarDateDone]}>{day.dateKey.slice(-2)}</Text>
-                  <Text style={[styles.calendarStatus, complete && styles.calendarStatusDone]}>{complete ? "✓" : `${day.completed}/3`}</Text>
-                </View>
-              );
-            })}
+            {calendarDays.map((day) => <CalendarCell day={day} key={day.dateKey} />)}
           </View>
         </View>
 
@@ -131,6 +135,95 @@ export default function TageskniffeArchivScreen() {
   );
 }
 
+function buildCalendarDays(entries: readonly DailyKniffeCalendarEntry[], archiveDays: readonly ArchiveDay[]): CalendarDay[] {
+  const archiveDaysByDate = new Map(archiveDays.map((day) => [day.dateKey, day]));
+
+  return entries.flatMap((entry) => {
+    const bundle = getScheduledDailyKniff(entry.dateKey);
+    if (!bundle) return [];
+    const archiveDay = archiveDaysByDate.get(entry.dateKey);
+
+    return [{
+      dateKey: entry.dateKey,
+      state: entry.state,
+      completed: archiveDay?.completed ?? 0,
+      total: bundle.puzzles.length,
+      puzzles: bundle.puzzles,
+    }];
+  });
+}
+
+function CalendarCell({ day }: { day: CalendarDay }) {
+  const gameTitles = day.puzzles.map((puzzle) => gameRegistry[puzzle.gameId]?.title ?? puzzle.gameId);
+  const dateLabel = formatDate(day.dateKey);
+
+  if (day.state === "future") {
+    return (
+      <View
+        accessible
+        accessibilityLabel={`${dateLabel}: geplant, noch nicht verfügbar. ${gameTitles.join(", ")}`}
+        accessibilityRole="text"
+        accessibilityState={{ disabled: true }}
+        style={[styles.calendarDay, styles.calendarDayFuture]}
+      >
+        <Text style={[styles.calendarDate, styles.calendarDateFuture]}>{formatShortDate(day.dateKey)}</Text>
+        <CalendarGamePills puzzles={day.puzzles} />
+        <Text style={styles.calendarLock}>🔒</Text>
+      </View>
+    );
+  }
+
+  if (day.state === "today") {
+    return (
+      <View
+        accessible
+        accessibilityLabel={`Heute, ${dateLabel}. ${gameTitles.join(", ")}`}
+        accessibilityRole="text"
+        style={[styles.calendarDay, styles.calendarDayToday]}
+      >
+        <Text style={[styles.calendarDate, styles.calendarDateToday]}>{formatShortDate(day.dateKey)}</Text>
+        <Text style={styles.calendarToday}>HEUTE</Text>
+        <CalendarGamePills puzzles={day.puzzles} />
+      </View>
+    );
+  }
+
+  const complete = day.completed === day.total;
+  return (
+    <View
+      accessible
+      accessibilityLabel={`${dateLabel}: ${complete ? "erledigt" : "offen"}, ${day.completed} von ${day.total} erledigt`}
+      accessibilityRole="text"
+      style={[styles.calendarDay, complete ? styles.calendarDayDone : styles.calendarDayOpen]}
+    >
+      <Text style={[styles.calendarDate, complete && styles.calendarDateDone]}>{formatShortDate(day.dateKey)}</Text>
+      <Text style={[styles.calendarStatus, complete && styles.calendarStatusDone]}>{complete ? "✓" : `${day.completed}/${day.total}`}</Text>
+    </View>
+  );
+}
+
+function CalendarGamePills({ puzzles }: { puzzles: readonly ScheduledDailyPuzzle[] }) {
+  return (
+    <View style={styles.calendarGames}>
+      {puzzles.map((puzzle) => {
+        const title = gameRegistry[puzzle.gameId]?.title ?? puzzle.gameId;
+        const accent = (tokens.gameAccent as Record<string, string>)[puzzle.gameId] ?? tokens.color.primary;
+
+        return (
+          <View key={puzzle.gameId} style={[styles.calendarGamePill, { borderColor: accent }]}>
+            <Text style={[styles.calendarGameInitial, { color: accent }]}>{title.slice(0, 1).toUpperCase()}</Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+function formatShortDate(dateKey: string): string {
+  const [, month, day] = dateKey.split("-");
+  return `${day}.${month}`;
+}
+
 function formatDate(dateKey: string): string {
   return new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${dateKey}T12:00:00`));
 }
@@ -144,17 +237,26 @@ const styles = StyleSheet.create({
   notice: { backgroundColor: tokens.surface.subdued, borderRadius: tokens.radius.control, padding: tokens.space.md },
   noticeText: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: tokens.type.small, lineHeight: 18 },
   calendar: { backgroundColor: tokens.surface.raised, borderRadius: tokens.radius.surface, gap: tokens.space.md, padding: tokens.space.md },
-  calendarHeader: { alignItems: "baseline", flexDirection: "row", justifyContent: "space-between", gap: tokens.space.sm },
+  calendarHeader: { alignItems: "baseline", flexDirection: "row", flexWrap: "wrap", gap: tokens.space.xs, justifyContent: "space-between" },
   calendarTitle: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 16 },
-  calendarLegend: { color: tokens.color.muted, fontFamily: tokens.font.ui.regular, fontSize: 10 },
-  calendarGrid: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  calendarDay: { alignItems: "center", borderRadius: tokens.radius.control, gap: 1, justifyContent: "center", minHeight: 38, width: "13%" },
+  calendarLegend: { color: tokens.color.muted, flexShrink: 1, fontFamily: tokens.font.ui.regular, fontSize: 10, textAlign: "right" },
+  calendarGrid: { flexDirection: "row", flexWrap: "wrap", gap: 5 },
+  calendarDay: { alignItems: "center", borderRadius: tokens.radius.compact, gap: 2, justifyContent: "center", minHeight: 56, paddingVertical: 4, width: "12.5%" },
   calendarDayOpen: { backgroundColor: tokens.surface.subdued },
   calendarDayDone: { backgroundColor: tokens.surface.chip, opacity: 0.6 },
-  calendarDate: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 12 },
+  calendarDayToday: { backgroundColor: tokens.color.primaryLight, borderColor: tokens.color.primary, borderWidth: 2 },
+  calendarDayFuture: { backgroundColor: tokens.surface.subdued, borderColor: tokens.border.strong, borderStyle: "dashed", borderWidth: 1, opacity: 0.82 },
+  calendarDate: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 10 },
   calendarDateDone: { color: tokens.color.muted },
-  calendarStatus: { color: tokens.color.primaryDark, fontFamily: tokens.font.ui.medium, fontSize: 9 },
+  calendarDateFuture: { color: tokens.color.muted },
+  calendarDateToday: { color: tokens.color.primaryDark },
+  calendarToday: { color: tokens.color.primaryDark, fontFamily: tokens.font.ui.semibold, fontSize: 7, letterSpacing: 0.4 },
+  calendarStatus: { color: tokens.color.primaryDark, fontFamily: tokens.font.ui.medium, fontSize: 8 },
   calendarStatusDone: { color: tokens.semantic.correct },
+  calendarGames: { flexDirection: "row", gap: 2, justifyContent: "center" },
+  calendarGamePill: { alignItems: "center", backgroundColor: tokens.surface.control, borderRadius: tokens.radius.pill, borderWidth: 1, height: 9, justifyContent: "center", width: 9 },
+  calendarGameInitial: { fontFamily: tokens.font.ui.semibold, fontSize: 6, lineHeight: 8 },
+  calendarLock: { color: tokens.color.muted, fontSize: 8, lineHeight: 9 },
   list: { gap: tokens.space.sm },
   listTitle: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 18 },
   card: { backgroundColor: tokens.surface.raised, borderRadius: tokens.radius.surface, gap: tokens.space.sm, padding: tokens.space.lg, shadowColor: tokens.color.shadow, shadowOpacity: 0.06, shadowOffset: { width: 0, height: 5 }, shadowRadius: 12 },
