@@ -61,7 +61,7 @@ export type ValidGuessRow = {
   wordLength: number;
 };
 
-export type StatsEventType = "hint_used";
+export type StatsEventType = "hint_used" | "round_finished";
 export type PostLossCompletion = "solved" | "revealed";
 
 export type StatsEventInput = {

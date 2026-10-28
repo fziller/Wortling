@@ -9,7 +9,8 @@ import { summarizeWinDays } from "./engine/winDays";
 import { computeWordStats, type WordStats } from "./engine/words";
 import { computeAnagrammStats, type AnagrammStats } from "./engine/anagramm";
 import { computeSilbenmixStats, type SilbenmixStats } from "./engine/silbenmix";
-import { getAllSessions, getGameGuessData, getRecentSessions, getValidWordGuesses } from "./repository";
+import { computeWortkastenStats, type WortkastenStats } from "./engine/wortkasten";
+import { getAllSessions, getGameEventData, getGameGuessData, getRecentSessions, getValidWordGuesses } from "./repository";
 import type { GameSessionRow } from "./types";
 
 export type FreeStats = {
@@ -20,11 +21,12 @@ export type FreeStats = {
   records: PersonalRecords;
   anagramm: AnagrammStats;
   silbenmix: SilbenmixStats;
+  wortkasten: WortkastenStats;
   recent: GameSessionRow[];
 };
 
 export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<FreeStats> {
-  const [sessions, guesses, silbenmixGuesses, recent, migration] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getRecentSessions(5), migrateLegacyDailyStreak(todayKey)]);
+  const [sessions, guesses, silbenmixGuesses, wortkastenEvents, recent, migration] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getGameEventData("wortkasten"), getRecentSessions(5), migrateLegacyDailyStreak(todayKey)]);
   const exactDailyStreak = summarizeWinDays(sessions.filter((session) => session.roundScope === "daily"), todayKey, resolveDailyGameIds);
 
   return {
@@ -35,6 +37,7 @@ export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<Free
     records: computePersonalRecords(sessions),
     anagramm: computeAnagrammStats(sessions),
     silbenmix: computeSilbenmixStats(sessions, silbenmixGuesses),
+    wortkasten: computeWortkastenStats(sessions, wortkastenEvents),
     recent,
   };
 }

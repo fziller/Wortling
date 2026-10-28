@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Pressable, ScrollView } from "react-native";
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 
 import { captureEvent } from "@/analytics/events";
@@ -17,7 +17,7 @@ import { gameHelp } from "@/games/help";
 import { buildSimpleShareText } from "@/games/share/grid";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
 import { createNextWortkastenGame, restoreWortkastenPuzzle } from "@/games/wortkasten/daily";
-import { applyHint, coveredLetters, createWortkastenState, revealWortkasten, submitWortkasten } from "@/games/wortkasten/engine";
+import { applyHint, coveredLetters, createWortkastenState, revealWortkasten, submitWortkasten, sideOf } from "@/games/wortkasten/engine";
 import type { WortkastenState } from "@/games/wortkasten/types";
 import { useActiveTimer } from "@/hooks/useActiveTimer";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
@@ -58,6 +58,15 @@ export default function WortkastenScreen() {
   const hintDisabled = state.status !== "playing" || (hintPolicy !== "ads" && !hintWallet.canConsume);
   const hintLabel = hintPolicy === "ads" ? "💡 Hinweis (Werbung)" : `💡 Hinweis (${hintWallet.wallet.balance}/3)`;
 
+  const requiredStart = useMemo(() => (state.chain.length > 0 ? state.chain[state.chain.length - 1]!.slice(-1) : ""), [state.chain]);
+
+  useEffect(() => {
+    if (state.status === "playing") {
+      if (requiredStart && !input.startsWith(requiredStart)) setInput(requiredStart);
+      if (!requiredStart && input) setInput("");
+    }
+  }, [state.status, requiredStart]);
+
   useEffect(() => { captureEvent(posthog, "screen_viewed", { screen: GAME_ID, params: { dateKey } }); }, [dateKey, posthog]);
 
   useEffect(() => {
@@ -91,13 +100,35 @@ export default function WortkastenScreen() {
     stats.start({ gameId: GAME_ID, playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: 12, difficulty: puzzle.difficulty });
   }
 
+  function isTileDisabled(letter: string) {
+    if (state.status !== "playing") return true;
+    if (requiredStart && input.length === 0) return letter !== requiredStart;
+    const last = input.length > 0 ? input[input.length - 1] : (requiredStart || "");
+    if (last && sideOf(puzzle, letter) === sideOf(puzzle, last)) return true;
+    return false;
+  }
+
   function addLetter(letter: string) {
-    if (state.status === "playing") setInput((value) => value + letter);
+    if (state.status !== "playing") return;
+    if (requiredStart && input === requiredStart && letter === requiredStart) return; // already locked
+    if (isTileDisabled(letter)) return;
+    setInput((value) => value + letter);
   }
 
   function backspace() { setInput((value) => Array.from(value).slice(0, -1).join("")); }
 
   function finish(outcome: "won" | "revealed", next: WortkastenState) {
+    const finalCoverage = coveredLetters(puzzle, next.chain);
+    stats.recordEvent("round_finished", {
+      difficulty: puzzle.difficulty,
+      minimumMoves: puzzle.minimumMoves,
+      moves: next.chain.length,
+      moveIndex: next.chain.length,
+      usedLetterCount: finalCoverage,
+      hintAdditions: 0,
+      finalCoverage,
+      revealed: outcome === "revealed",
+    });
     stats.finish(outcome);
     setFinishedAt(Date.now());
     setResultVisible(true);
@@ -109,11 +140,13 @@ export default function WortkastenScreen() {
     startStats();
     const result = submitWortkasten(puzzle, state, input);
     if (!result.ok) {
-      stats.recordRejectedGuess(result.reason, input, { difficulty: puzzle.difficulty, moves: state.chain.length });
+      const meta = { difficulty: puzzle.difficulty, minimumMoves: puzzle.minimumMoves, moves: state.chain.length, moveIndex: state.chain.length, usedLetterCount: result.state ? coveredLetters(puzzle, result.state.chain) : progress, hintAdditions: 0, finalCoverage: progress, revealed: false };
+      stats.recordRejectedGuess(result.reason, input, meta);
       setMessage(result.reason);
       return;
     }
-    stats.recordAcceptedGuess(result.word, { difficulty: puzzle.difficulty, moves: result.state.chain.length, usedLetterCount: result.covered });
+    const meta = { difficulty: puzzle.difficulty, minimumMoves: puzzle.minimumMoves, moves: result.state.chain.length, moveIndex: result.state.chain.length, usedLetterCount: result.covered, hintAdditions: 0, finalCoverage: result.covered, revealed: false };
+    stats.recordAcceptedGuess(result.word, meta);
     setState(result.state); setInput(""); setMessage(`${result.covered}/12 Buchstaben genutzt.`);
     if (result.won) {
       hintWallet.onWin().then((granted) => { if (granted) setMessage("Kasten geknackt. Hinweis erhalten! 💡"); });
@@ -134,7 +167,8 @@ export default function WortkastenScreen() {
       source = "ad";
     } else if (!await hintWallet.tryConsume()) return setMessage("Keine Hinweise verfügbar.");
     const word = next.chain[next.chain.length - 1]!;
-    stats.recordHint({ source, wordLength: word.length, moves: next.chain.length });
+    const meta = { difficulty: puzzle.difficulty, minimumMoves: puzzle.minimumMoves, moves: next.chain.length, moveIndex: next.chain.length, usedLetterCount: coveredLetters(puzzle, next.chain), hintAdditions: 1, finalCoverage: coveredLetters(puzzle, next.chain), revealed: false };
+    stats.recordHint({ source, wordLength: word.length, ...meta });
     captureEvent(posthog, "hint_used", { gameId: GAME_ID, dateKey, source });
     setState(next); setMessage(`Hinweis: ${word.toLocaleUpperCase("de-DE")}`);
     if (next.status === "won") finish("won", next);
@@ -143,9 +177,9 @@ export default function WortkastenScreen() {
   function reveal() {
     startStats();
     const next = revealWortkasten(puzzle, state);
-    stats.finish("revealed");
     captureEvent(posthog, "solution_revealed", { gameId: GAME_ID, dateKey, attempts: state.chain.length });
-    setState(next); setInput(""); setRevealVisible(false); setMessage("Runde aufgedeckt."); finish("revealed", next);
+    setState(next); setInput(""); setRevealVisible(false); setMessage("Runde aufgedeckt.");
+    finish("revealed", next);
   }
 
   function nextGame() {
@@ -158,38 +192,154 @@ export default function WortkastenScreen() {
     if (router.canGoBack()) router.back(); else router.replace("/");
   }
 
-  return <GameScreenFrame
-    actions={state.status === "playing" ? <View style={styles.actionRow}><SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /><SmallGameAction label="Lösung anzeigen" onPress={() => setRevealVisible(true)} variant="reveal" /></View> : null}
-    keyboard={{ disabled: state.status !== "playing", onBackspace: backspace, onLetter: addLetter, onSubmit: submit, submitDisabled: !input }}
-    onBack={goBack}
-    onHelp={() => { captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); help.open(); }}
-    progressLabel={`${progress}/12 Buchstaben`}
-    title="Wortkasten"
-  >
-    <View style={styles.wrap}>
-      <View style={styles.board}>
-        {puzzle.sides.map((side, sideIndex) => <View key={sideIndex} style={[styles.side, sideStyles[sideIndex]]}>{side.map((letter) => <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} />)}</View>)}
-      </View>
-      <Text style={styles.rule}>Verbinde Wörter. Zwei Buchstaben derselben Kante dürfen nie direkt folgen.</Text>
-      <View style={styles.input}><Text style={[styles.inputText, !input && styles.inputPlaceholder]}>{input ? input.toLocaleUpperCase("de-DE") : "Wort eingeben"}</Text></View>
-      <Text style={styles.message}>{message || (state.chain.length ? "Das nächste Wort beginnt mit dem letzten Buchstaben davor." : "Nutze alle zwölf Buchstaben.")}</Text>
-      <View style={styles.chain}>{state.chain.length ? state.chain.map((word) => <Text key={word} style={styles.word}>{word.toLocaleUpperCase("de-DE")}</Text>) : <Text style={styles.empty}>Deine Wortkette erscheint hier.</Text>}</View>
-    </View>
-    <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde zählt nicht als geschafft." onCancel={() => setRevealVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={revealVisible} />
-    <GameResultModal actionLabel="Neuer Kasten" dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId={GAME_ID} message={state.status === "won" ? `Geschafft in ${state.chain.length} Wörtern. Optimum: ${puzzle.minimumMoves}.` : `Eine mögliche Lösung beginnt mit ${puzzle.solutionWords[0]?.toLocaleUpperCase("de-DE")}.`} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} onNext={nextGame} onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Wortkasten", dateKey, state.status, `${state.chain.length} Wörter · ${progress}/12 Buchstaben`)} stats={[{ label: "Wörter", value: state.chain.length }, { label: "Minimum", value: puzzle.minimumMoves }, { label: "Zeit", value: `${elapsedSeconds} Sek.` }]} success={state.status === "won"} title={state.status === "won" ? "Kasten geknackt!" : "Aufgedeckt."} visible={resultVisible && state.status !== "playing"} />
-    <HelpModal {...gameHelp.wortkasten} onClose={help.close} visible={help.visible} />
-  </GameScreenFrame>;
+  const sides = puzzle.sides;
+  const top = sides[0];
+  const right = sides[1];
+  const bottom = sides[2];
+  const left = sides[3];
+
+  const playerChain = state.chain.map((word) => word.toLocaleUpperCase("de-DE")).join(" → ");
+  const exampleChain = puzzle.solutionWords.map((word) => word.toLocaleUpperCase("de-DE")).join(" → ");
+  const resultMessage = state.status === "won"
+    ? `Deine Lösung · ${state.chain.length} Wörter. Optimum: ${puzzle.minimumMoves}.`
+    : `Deine Kette · ${state.chain.length} Wörter · ${progress}/12 Buchstaben.`;
+
+  return (
+    <GameScreenFrame
+      actions={state.status === "playing" ? (
+        <View style={styles.actionRow}>
+          <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} />
+          <SmallGameAction label="Lösung anzeigen" onPress={() => setRevealVisible(true)} variant="reveal" />
+        </View>
+      ) : null}
+      keyboard={{ disabled: state.status !== "playing", onBackspace: backspace, onLetter: addLetter, onSubmit: submit, showLetters: false, submitDisabled: !input }}
+      onBack={goBack}
+      onHelp={() => { captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); help.open(); }}
+      progressLabel={`${progress}/12 Buchstaben`}
+      title="Wortkasten"
+    >
+      <ScrollView style={styles.scroller} contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+        <View style={styles.wrap}>
+          {/* Ring board: 12 tiles non-overlapping */}
+          <View style={styles.boardRing}>
+            <View style={styles.rowCenter}>
+              {top.map((letter) => (
+                <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+              ))}
+            </View>
+            <View style={styles.rowBetween}>
+              <View style={styles.col}>
+                {left.map((letter) => (
+                  <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+                ))}
+              </View>
+              <View style={styles.col}>
+                {right.map((letter) => (
+                  <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+                ))}
+              </View>
+            </View>
+            <View style={styles.rowCenter}>
+              {bottom.map((letter) => (
+                <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+              ))}
+            </View>
+          </View>
+
+          {/* Compact feedback / status */}
+          <Text style={styles.statusLabel}>{state.status === "playing" ? (state.chain.length ? "Das nächste Wort beginnt mit dem letzten Buchstaben davor." : "Nutze alle zwölf Buchstaben.") : "Runde beendet."}</Text>
+
+          {/* Current input */}
+          <View style={styles.input}>
+            <Text style={[styles.inputText, !input && styles.inputPlaceholder, requiredStart && input.length === requiredStart.length && styles.inputLocked]}>
+              {input ? input.toLocaleUpperCase("de-DE") : (requiredStart ? requiredStart.toLocaleUpperCase("de-DE") : "Wort eingeben")}
+            </Text>
+          </View>
+
+          {/* Feedback message */}
+          <Text style={styles.message}>{message || ""}</Text>
+
+          {/* Chain */}
+          <View style={styles.chain}>
+            {state.chain.length ? state.chain.map((word) => <Text key={word} style={styles.word}>{word.toLocaleUpperCase("de-DE")}</Text>) : <Text style={styles.empty}>Deine Wortkette erscheint hier.</Text>}
+          </View>
+        </View>
+      </ScrollView>
+
+      <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde zählt nicht als geschafft." onCancel={() => setRevealVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={revealVisible} />
+      <GameResultModal
+        actionLabel="Neuer Kasten"
+        dateKey={dateKey}
+        durationMs={elapsedSeconds * 1000}
+        gameId={GAME_ID}
+        message={resultMessage}
+        onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })}
+        onHome={() => router.replace("/")}
+        onNext={nextGame}
+        onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })}
+        onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })}
+        outcome={state.status === "playing" ? undefined : state.status}
+        shareText={buildSimpleShareText("Wortkasten", dateKey, state.status, `${state.chain.length} Wörter · ${progress}/12 Buchstaben`)}
+        stats={[{ label: "Wörter", value: state.chain.length }, { label: "Minimum", value: puzzle.minimumMoves }, { label: "Zeit", value: `${elapsedSeconds} Sek.` }, { label: "Abdeckung", value: `${progress}/12` }]}
+        solution={state.status === "won" ? playerChain : exampleChain}
+        success={state.status === "won"}
+        title={state.status === "won" ? "Kasten geknackt!" : "Aufgedeckt."}
+        visible={resultVisible && state.status !== "playing"}
+      />
+      <HelpModal {...gameHelp.wortkasten} onClose={help.close} visible={help.visible} />
+    </GameScreenFrame>
+  );
 }
 
-function BoardLetter({ letter, used }: { letter: string; used: boolean }) {
+function BoardLetter({ letter, used, disabled, locked, onPress }: { letter: string; used: boolean; disabled: boolean; locked: boolean; onPress: () => void }) {
   const progress = useSharedValue(used ? 1 : 0);
-  useEffect(() => { progress.value = withSpring(used ? 1 : 0, { damping: 18, stiffness: 220 }); }, [progress, used]);
-  const style = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(progress.value, [0, 1], [tokens.surface.tile, tokens.color.success]), transform: [{ scale: 1 + progress.value * 0.06 }] }));
-  return <Animated.View style={[styles.letter, style]}><Text style={styles.letterText}>{letter.toLocaleUpperCase("de-DE")}</Text></Animated.View>;
+  const disabledProgress = useSharedValue(disabled ? 1 : 0);
+  const lockedProgress = useSharedValue(locked ? 1 : 0);
+
+  useEffect(() => { progress.value = withSpring(used ? 1 : 0, { damping: 18, stiffness: 220 }); }, [used, progress]);
+  useEffect(() => { disabledProgress.value = withTiming(disabled ? 1 : 0, { duration: 200 }); }, [disabled, disabledProgress]);
+  useEffect(() => { lockedProgress.value = withSpring(locked ? 1 : 0, { damping: 18, stiffness: 220 }); }, [locked, lockedProgress]);
+
+  const style = useAnimatedStyle(() => {
+    const bg = disabledProgress.value > 0.5 ? tokens.surface.subdued : (lockedProgress.value > 0.5 ? tokens.color.secondary : interpolateColor(progress.value, [0, 1], [tokens.surface.tile, tokens.color.success]));
+    return {
+      backgroundColor: bg,
+      opacity: 0.4 + 0.6 * (1 - disabledProgress.value),
+      transform: [{ scale: 1 + progress.value * 0.06 + lockedProgress.value * 0.08 }],
+    };
+  });
+
+  return (
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={letter}>
+      <Animated.View style={[styles.letter, style, disabled && styles.letterDisabled, locked && styles.letterLocked]}>
+        <Text style={[styles.letterText, disabled && styles.letterTextMuted, locked && styles.letterTextLocked]}>{letter.toLocaleUpperCase("de-DE")}</Text>
+      </Animated.View>
+    </Pressable>
+  );
 }
 
 const styles = StyleSheet.create({
-  wrap: { flex: 1, gap: tokens.space.sm }, actionRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm, justifyContent: "center" }, board: { alignSelf: "center", height: 226, marginTop: tokens.space.xs, width: 260 }, side: { flexDirection: "row", gap: 8, position: "absolute" }, top: { left: 39, top: 0 }, right: { flexDirection: "column", right: 0, top: 39 }, bottom: { bottom: 0, flexDirection: "row-reverse", left: 39 }, left: { flexDirection: "column-reverse", left: 0, top: 39 }, letter: { alignItems: "center", borderRadius: tokens.radius.tile, height: 54, justifyContent: "center", width: 54 }, letterText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 25 }, rule: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, lineHeight: 18, textAlign: "center" }, input: { alignItems: "center", minHeight: 40, justifyContent: "center" }, inputText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 24, letterSpacing: 2 }, inputPlaceholder: { color: tokens.color.muted, fontSize: 18, letterSpacing: 0 }, message: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, minHeight: 18, textAlign: "center" }, chain: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: 7, justifyContent: "center", paddingTop: tokens.space.xs }, word: { backgroundColor: tokens.surface.control, borderRadius: tokens.radius.control, color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, paddingHorizontal: 9, paddingVertical: 6 }, empty: { color: tokens.color.muted, fontFamily: tokens.font.ui.regular, paddingTop: tokens.space.sm },
+  scroller: { flex: 1 },
+  scrollContent: { flexGrow: 1, paddingBottom: tokens.space.md },
+  wrap: { flex: 1, gap: tokens.space.sm, paddingHorizontal: tokens.space.md },
+   boardRing: { alignSelf: "center", width: 246, height: 240, marginTop: tokens.space.sm },
+   rowCenter: { flexDirection: "row", justifyContent: "center", gap: 6, height: 46 },
+   rowBetween: { flexDirection: "row", justifyContent: "space-between", height: 148 },
+   col: { flexDirection: "column", gap: 4, height: 146 },
+  actionRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm, justifyContent: "center" },
+   letter: { alignItems: "center", borderRadius: tokens.radius.tile, height: 46, justifyContent: "center", width: 46 },
+  letterDisabled: { borderWidth: 1, borderColor: tokens.color.muted },
+  letterLocked: { borderWidth: 2, borderColor: tokens.color.secondary },
+  letterText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 25 },
+  letterTextMuted: { color: tokens.color.muted },
+  letterTextLocked: { color: tokens.color.secondary, fontFamily: tokens.font.ui.semibold },
+  statusLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, lineHeight: 18, textAlign: "center", minHeight: 36, paddingTop: 4 },
+  input: { alignItems: "center", minHeight: 40, justifyContent: "center" },
+  inputText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 24, letterSpacing: 2 },
+  inputPlaceholder: { color: tokens.color.muted, fontSize: 18, letterSpacing: 0 },
+  inputLocked: { color: tokens.color.secondary },
+  message: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, lineHeight: 18, textAlign: "center", minHeight: 20 },
+  chain: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: 7, justifyContent: "center", paddingTop: tokens.space.xs },
+  word: { backgroundColor: tokens.surface.control, borderRadius: tokens.radius.control, color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, paddingHorizontal: 9, paddingVertical: 6 },
+  empty: { color: tokens.color.muted, fontFamily: tokens.font.ui.regular, paddingTop: tokens.space.sm },
 });
-
-const sideStyles = [styles.top, styles.right, styles.bottom, styles.left] as const;

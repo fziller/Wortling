@@ -261,6 +261,13 @@ export type GameGuessDataRow = {
   gameData: Record<string, unknown>;
 };
 
+export type GameEventDataRow = {
+  sessionId: string;
+  type: string;
+  timestamp: string;
+  metadata: Record<string, unknown>;
+};
+
 // Raw per-game metrics stay local. Engines receive an ordered, parsed view so
 // they never need SQLite access or ad-hoc JSON handling.
 export async function getGameGuessData(gameId: string): Promise<GameGuessDataRow[]> {
@@ -300,6 +307,28 @@ export async function getGameGuessData(gameId: string): Promise<GameGuessDataRow
           gameData: gameData as Record<string, unknown>,
         },
       ];
+    } catch {
+      return [];
+    }
+  });
+}
+
+export async function getGameEventData(gameId: string): Promise<GameEventDataRow[]> {
+  const db = await initStats();
+  const rows = await db.getAllAsync<{ sessionId: string; type: string; timestamp: string; metadata: string | null }>(
+    `SELECT game_events.session_id AS sessionId, game_events.type AS type, game_events.timestamp AS timestamp, game_events.metadata AS metadata
+       FROM game_events
+       INNER JOIN game_sessions ON game_sessions.id = game_events.session_id
+      WHERE game_sessions.game_id = ? AND game_events.metadata IS NOT NULL
+      ORDER BY game_sessions.play_date ASC, game_sessions.started_at ASC, game_events.timestamp ASC, game_events.id ASC`,
+    [gameId],
+  );
+
+  return rows.flatMap((row) => {
+    try {
+      const metadata = row.metadata ? JSON.parse(row.metadata) : null;
+      if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) return [];
+      return [{ sessionId: row.sessionId, type: row.type, timestamp: row.timestamp, metadata: metadata as Record<string, unknown> }];
     } catch {
       return [];
     }

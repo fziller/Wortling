@@ -11,7 +11,7 @@ import {
   markContinuedAfterLoss,
   updateSessionProgress,
 } from "./repository";
-import type { GameOutcome, GameSessionRow, SessionStartInput } from "./types";
+import type { GameOutcome, GameSessionRow, SessionStartInput, StatsEventType } from "./types";
 import type { GameStatus } from "@/games/types";
 
 export function isFinishedGameStatus(status: GameStatus): status is Exclude<GameOutcome, "abandoned"> {
@@ -25,6 +25,7 @@ export type GameRecorder = {
   recordAcceptedGuess: (word?: string, gameData?: Record<string, unknown>) => void;
   recordRejectedGuess: (reason: string, word?: string, gameData?: Record<string, unknown>) => void;
   recordHint: (metadata?: Record<string, unknown>) => void;
+  recordEvent: (type: StatsEventType, metadata?: Record<string, unknown>) => void;
   finish: (outcome: GameOutcome) => void;
   continueAfterLoss: (officialLossAttemptCount: number) => void;
   finishAfterLoss: (completion: "solved" | "revealed") => void;
@@ -208,6 +209,16 @@ export function useGameRecorder(): GameRecorder {
     });
   };
 
+  const recordEvent = (type: StatsEventType, metadata?: Record<string, unknown>) => {
+    const state = stateRef.current;
+    if (!state.input || state.finished) return;
+
+    enqueue(async () => {
+      const sessionId = state.session?.id;
+      if (sessionId) await addEvent({ sessionId, type, timestamp: new Date().toISOString(), metadata });
+    });
+  };
+
   const finish = (outcome: GameOutcome) => {
     const state = stateRef.current;
     if (!state.input || state.finished) return;
@@ -285,5 +296,5 @@ export function useGameRecorder(): GameRecorder {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { start, recordAcceptedGuess, recordRejectedGuess, recordHint, finish, continueAfterLoss, finishAfterLoss };
+  return { start, recordAcceptedGuess, recordRejectedGuess, recordHint, recordEvent, finish, continueAfterLoss, finishAfterLoss };
 }

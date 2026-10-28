@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { applyHint, coveredLetters, createWortkastenState, submitWortkasten } from "./engine";
+import { applyHint, coveredLetters, createWortkastenState, submitWortkasten, sideOf } from "./engine";
 import type { WortkastenPuzzle } from "./types";
 
 const puzzle: WortkastenPuzzle = {
@@ -68,5 +68,23 @@ describe("Wortkasten engine", () => {
       expect(new Set(p.solutionWords.join("")).size).toBe(12);
       expect(p.minimumMoves).toBeLessThanOrEqual(6);
     }
+  });
+});
+
+describe("Wortkasten side / input constraints", () => {
+  it("sideOf maps letters to sides", () => {
+    expect(sideOf(puzzle, "a")).toBe(0);
+    expect(sideOf(puzzle, "d")).toBe(1);
+    expect(sideOf(puzzle, "g")).toBe(2);
+    expect(sideOf(puzzle, "j")).toBe(3);
+  });
+  it("valid word must start with previous last letter", () => {
+    const s = { ...createWortkastenState(puzzle), chain: ["adg"] };
+    expect(submitWortkasten(puzzle, s, "ebk").ok).toBe(false);
+    expect(submitWortkasten(puzzle, s, "gje").ok).toBe(true);
+  });
+  it("coveredLetters counts unique letters from chain", () => {
+    expect(coveredLetters(puzzle, ["adg"])).toBe(3);
+    expect(coveredLetters(puzzle, ["adg", "gje"])).toBe(5);
   });
 });

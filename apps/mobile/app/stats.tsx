@@ -187,7 +187,21 @@ export default function StatsScreen() {
               </TapeSection>
             ) : null}
 
-            <TapeSection delay={330}>
+            {stats.wortkasten.rounds > 0 ? (
+              <TapeSection delay={325}>
+                <Text style={styles.cardTitle}>Wortkasten</Text>
+                <View style={styles.metricsGrid}>
+                  <Metric label="Runden" value={String(stats.wortkasten.rounds)} />
+                  <Metric label="Lösungsquote" value={formatPercent(stats.wortkasten.solvedRate)} />
+                  <Metric label="Ø Züge bei Sieg" value={formatNumber(stats.wortkasten.averageMovesOnWin ?? 0)} />
+                  <Metric label="Ø über Optimum" value={stats.wortkasten.averageOverOptimal === null ? "–" : `+${formatNumber(stats.wortkasten.averageOverOptimal)}`} />
+                  <Metric label="Ø Aufdeckung" value={stats.wortkasten.averageRevealCoverage === null ? "–" : `${formatNumber(stats.wortkasten.averageRevealCoverage)}/12`} />
+                  <Metric label="Ø Hinweise" value={formatNumber(stats.wortkasten.averageHints ?? 0)} />
+                </View>
+              </TapeSection>
+            ) : null}
+
+            <TapeSection delay={350}>
               <Text style={styles.cardTitle}>Letzte Runden</Text>
               {stats.recent.length === 0 ? (
                 <Text style={styles.body}>Noch keine Runden.</Text>
