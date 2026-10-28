@@ -74,15 +74,17 @@ export function submitWortkasten(puzzle: WortkastenPuzzle, state: WortkastenStat
   return { ok: true, state: { ...state, chain, status: won ? "won" : "playing", completedAt: won ? new Date().toISOString() : state.completedAt }, word, covered: coveredLetters(puzzle, chain), won };
 }
 
-export function applyHint(puzzle: WortkastenPuzzle, state: WortkastenState): WortkastenState {
+export function applyHint(puzzle: WortkastenPuzzle, state: WortkastenState, allowedWords: readonly string[]): WortkastenState {
   if (state.status !== "playing") return state;
   const covered = new Set(state.chain.flatMap((word) => Array.from(word)));
-  const canonicalWords = new Set(puzzle.solutionWords);
-  const candidate = puzzle.solutionWords.find((word) =>
-    isValidWordInChain(puzzle, state.chain, word, canonicalWords) && Array.from(word).some((letter) => !covered.has(letter)),
+  // A player may legitimately depart from the canonical example chain. Find a
+  // valid continuation from the complete build-time dictionary instead of
+  // assuming the next example word still connects to their last letter.
+  const candidate = allowedWords.find((word) =>
+    isValidWordInChain(puzzle, state.chain, word, allowedWords) && Array.from(word).some((letter) => !covered.has(letter)),
   );
   if (!candidate) return state;
-  const result = submitWortkasten(puzzle, state, candidate, canonicalWords);
+  const result = submitWortkasten(puzzle, state, candidate, allowedWords);
   return result.ok ? result.state : state;
 }
 

@@ -27,7 +27,6 @@ import { isStartedProgress, loadProgress, mergeCompletedStatus, saveProgress, ty
 import { useGameRecorder } from "@/stats/recorder";
 
 const GAME_ID = "wortkasten";
-const SIDE_COLORS = [tokens.gameAccent.worttreffer, tokens.gameAccent.wortkasten, tokens.gameAccent.wortcode, tokens.gameAccent.formwort] as const;
 type WortkastenGame = ReturnType<typeof createNextWortkastenGame>;
 
 export default function WortkastenScreen() {
@@ -101,7 +100,7 @@ export default function WortkastenScreen() {
     const completedStatus = mergeCompletedStatus(completedStatusRef.current, state.status !== "playing" ? state.status : undefined);
     completedAtRef.current = completedAt;
     completedStatusRef.current = completedStatus;
-    saveProgress({ gameId: GAME_ID, dateKey, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, completedStatus, completedAt, state: { ...state, input, completedAt } });
+    saveProgress({ gameId: GAME_ID, dateKey, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, completedStatus, completedAt, draft: input, state: { ...state, input, completedAt } });
   }, [dateKey, input, progressLoaded, puzzle, state]);
 
   function startStats() {
@@ -164,7 +163,7 @@ export default function WortkastenScreen() {
   }
 
   async function useHint() {
-    const next = applyHint(puzzle, state);
+    const next = applyHint(puzzle, state, wortkastenAllowedWords);
     if (next === state) return setMessage("Für diese Kette ist gerade kein Hinweis verfügbar.");
     startStats();
     let source = "earned";
@@ -234,27 +233,27 @@ export default function WortkastenScreen() {
             <View style={styles.boardRow}>
               <View style={styles.boardGap} />
               {top.map((letter) => (
-                <BoardLetter key={letter} letter={letter} sideIndex={0} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+                <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
               ))}
               <View style={styles.boardGap} />
             </View>
             <View style={styles.boardRow}>
               <View style={styles.boardCol}>
                 {left.map((letter) => (
-                  <BoardLetter key={letter} letter={letter} sideIndex={3} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+                  <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
                 ))}
               </View>
               <View style={styles.boardGap} />
               <View style={styles.boardCol}>
                 {right.map((letter) => (
-                  <BoardLetter key={letter} letter={letter} sideIndex={1} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+                  <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
                 ))}
               </View>
             </View>
             <View style={styles.boardRow}>
               <View style={styles.boardGap} />
               {bottom.map((letter) => (
-                <BoardLetter key={letter} letter={letter} sideIndex={2} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
+                <BoardLetter key={letter} letter={letter} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
               ))}
               <View style={styles.boardGap} />
             </View>
@@ -269,7 +268,7 @@ export default function WortkastenScreen() {
 
           {/* Current input */}
           <View style={styles.input}>
-            {input ? <View style={styles.inputLetters}>{Array.from(input).map((letter, index) => <View key={`${letter}-${index}`} style={[styles.inputLetter, { borderBottomColor: SIDE_COLORS[sideOf(puzzle, letter)] }]}><Text style={styles.inputText}>{letter.toLocaleUpperCase("de-DE")}</Text></View>)}</View> : <Text style={styles.inputPlaceholder}>Wort antippen</Text>}
+            {input ? <View style={styles.inputLetters}>{Array.from(input).map((letter, index) => <View key={`${letter}-${index}`} style={styles.inputLetter}><Text style={styles.inputText}>{letter.toLocaleUpperCase("de-DE")}</Text></View>)}</View> : <Text style={styles.inputPlaceholder}>Wort antippen</Text>}
           </View>
 
           {/* Feedback message */}
@@ -307,7 +306,7 @@ export default function WortkastenScreen() {
   );
 }
 
-function BoardLetter({ letter, sideIndex, used, disabled, locked, onPress }: { letter: string; sideIndex: number; used: boolean; disabled: boolean; locked: boolean; onPress: () => void }) {
+function BoardLetter({ letter, used, disabled, locked, onPress }: { letter: string; used: boolean; disabled: boolean; locked: boolean; onPress: () => void }) {
   const progress = useSharedValue(used ? 1 : 0);
   const disabledProgress = useSharedValue(disabled ? 1 : 0);
   const lockedProgress = useSharedValue(locked ? 1 : 0);
@@ -327,7 +326,7 @@ function BoardLetter({ letter, sideIndex, used, disabled, locked, onPress }: { l
 
   return (
     <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={letter}>
-      <Animated.View style={[styles.letter, style, disabled && styles.letterDisabled, locked && styles.letterLocked, { borderBottomColor: SIDE_COLORS[sideIndex] }]}>
+      <Animated.View style={[styles.letter, style, disabled && styles.letterDisabled, locked && styles.letterLocked]}>
         <Text style={[styles.letterText, disabled && styles.letterTextMuted, locked && styles.letterTextLocked]}>{letter.toLocaleUpperCase("de-DE")}</Text>
       </Animated.View>
     </Pressable>
@@ -344,17 +343,17 @@ const styles = StyleSheet.create({
   boardGap: { flex: 1 },
   actionRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm, justifyContent: "center" },
    letter: { alignItems: "center", borderRadius: tokens.radius.tile, height: 46, justifyContent: "center", width: 46 },
-  letterDisabled: { borderWidth: 1, borderColor: tokens.color.muted },
-  letterLocked: { borderWidth: 2, borderColor: tokens.color.secondary },
+   letterDisabled: { borderWidth: 1, borderColor: tokens.border.subtle },
+   letterLocked: { borderWidth: 2, borderColor: tokens.color.primary },
   letterText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 25 },
   letterTextMuted: { color: tokens.color.muted },
-  letterTextLocked: { color: tokens.color.secondary, fontFamily: tokens.font.ui.semibold },
+   letterTextLocked: { color: tokens.color.primary, fontFamily: tokens.font.ui.semibold },
    ruleRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.xs, justifyContent: "center" },
    ruleChip: { backgroundColor: tokens.surface.control, borderRadius: tokens.radius.badge, color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 12, paddingHorizontal: tokens.space.sm, paddingVertical: 4 },
    statusLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, lineHeight: 18, textAlign: "center", minHeight: 20, paddingTop: 2 },
    input: { alignItems: "center", minHeight: 44, justifyContent: "center" },
    inputLetters: { flexDirection: "row", gap: 5 },
-   inputLetter: { borderBottomWidth: 4, minWidth: 30, paddingBottom: 2 },
+   inputLetter: { borderBottomWidth: 4, borderBottomColor: tokens.color.primary, minWidth: 30, paddingBottom: 2 },
    inputText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 24, letterSpacing: 1, textAlign: "center" },
    inputPlaceholder: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 18 },
   inputLocked: { color: tokens.color.secondary },
