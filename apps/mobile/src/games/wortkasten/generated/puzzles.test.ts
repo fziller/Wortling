@@ -38,4 +38,11 @@ describe("Wortkasten generator invariants", () => {
       expect(puzzle.solutionWords.length).toBeLessThanOrEqual(5);
     }
   });
+  it("spreads boards across many distinct 12-letter sets", () => {
+    // Boards that share a letter set read as "the same board again", so the
+    // pool must stay diverse beyond side layouts.
+    const letterSets = new Set(generatedWortkastenPuzzles.map((puzzle) => [...puzzle.sides.flat()].sort().join("")));
+    expect(letterSets.size).toBeGreaterThanOrEqual(300);
+    expect(letterSets.size).toBe(generatedWortkastenPuzzles.length);
+  });
 });

@@ -66,7 +66,7 @@ export const gameHelp = {
   wortkasten: {
     title: "So geht Wortkasten",
     paragraphs: [
-      "Bilde eine Kette aus gültigen Wörtern und nutze dabei alle zwölf Buchstaben am Rand.",
+      "Bilde eine Kette aus gültigen deutschen Wörtern mit mindestens vier Buchstaben und nutze dabei alle zwölf Buchstaben am Rand.",
       "Zwei Buchstaben von derselben Kante dürfen innerhalb eines Wortes nie direkt aufeinander folgen.",
       "Jedes neue Wort beginnt mit dem letzten Buchstaben des vorherigen Worts.",
       "Ein Hinweis fügt ein gültiges nächstes Wort ein. Erreiche alle zwölf Buchstaben, damit die Runde zählt."
