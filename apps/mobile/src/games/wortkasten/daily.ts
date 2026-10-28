@@ -4,13 +4,15 @@ import { WORTKASTEN_CONTENT_VERSION, pickFreshWortkastenPuzzle } from "./content
 import { createWortkastenState } from "./engine";
 import type { WortkastenPuzzle } from "./types";
 
-function createPuzzle(item: WortkastenPuzzle, id: string): WortkastenPuzzle {
-  return { ...item, id, version: WORTKASTEN_CONTENT_VERSION, sides: item.sides.map((side) => [...side]) as unknown as WortkastenPuzzle["sides"], solutionWords: [...item.solutionWords] };
+// Keep the generated pool id intact: it is the identity used for freshness
+// filtering, stats puzzle ids, and restore validation. Round identity comes
+// from the surrounding game state, not from the puzzle id.
+function createPuzzle(item: WortkastenPuzzle): WortkastenPuzzle {
+  return { ...item, version: WORTKASTEN_CONTENT_VERSION, sides: item.sides.map((side) => [...side]) as unknown as WortkastenPuzzle["sides"], solutionWords: [...item.solutionWords] };
 }
 
 export function createNextWortkastenGame(previousPuzzleId?: string, dateKey = "Freies Spiel") {
-  const item = pickFreshWortkastenPuzzle(previousPuzzleId);
-  const puzzle = createPuzzle(item, `wortkasten-next-${Date.now()}`);
+  const puzzle = createPuzzle(pickFreshWortkastenPuzzle(previousPuzzleId));
   return { dateKey, puzzle, state: createWortkastenState(puzzle) };
 }
 

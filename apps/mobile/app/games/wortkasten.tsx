@@ -76,13 +76,20 @@ export default function WortkastenScreen() {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       const restoredPuzzle = restoreWortkastenPuzzle(progress?.puzzle);
-      if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
+      // Only a still-running round is resumed. Completed free-play rounds draw
+      // a fresh board instead of reopening the old result.
+      if (progress?.status === "playing" && isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
         const restoredState = progress.state as WortkastenState & { input?: string };
         setGame({ dateKey: progress.dateKey, puzzle: restoredPuzzle, state: restoredState });
         setState(restoredState);
         setInput(restoredState.input ?? "");
         setFinishedAt(progress.completedAt ? Date.parse(progress.completedAt) : null);
-        setResultVisible(progress.status !== "playing");
+      } else {
+        // Fresh board for this visit: do not carry the previous round's
+        // completion metadata into the new round.
+        completedAtRef.current = undefined;
+        completedStatusRef.current = undefined;
+        setFinishedAt(null);
       }
       setProgressLoaded(true);
     });
@@ -222,29 +229,34 @@ export default function WortkastenScreen() {
     >
       <ScrollView style={styles.scroller} contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
         <View style={styles.wrap}>
-          {/* Ring board: 12 tiles non-overlapping */}
+          {/* Ring board: outer sides left/right, top/bottom centered — corners stay empty */}
           <View style={styles.boardRing}>
-            <View style={styles.rowCenter}>
+            <View style={styles.boardRow}>
+              <View style={styles.boardGap} />
               {top.map((letter) => (
                 <BoardLetter key={letter} letter={letter} sideIndex={0} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
               ))}
+              <View style={styles.boardGap} />
             </View>
-            <View style={styles.rowBetween}>
-              <View style={styles.col}>
+            <View style={styles.boardRow}>
+              <View style={styles.boardCol}>
                 {left.map((letter) => (
                   <BoardLetter key={letter} letter={letter} sideIndex={3} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
                 ))}
               </View>
-              <View style={styles.col}>
+              <View style={styles.boardGap} />
+              <View style={styles.boardCol}>
                 {right.map((letter) => (
                   <BoardLetter key={letter} letter={letter} sideIndex={1} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
                 ))}
               </View>
             </View>
-            <View style={styles.rowCenter}>
+            <View style={styles.boardRow}>
+              <View style={styles.boardGap} />
               {bottom.map((letter) => (
                 <BoardLetter key={letter} letter={letter} sideIndex={2} used={usedLetters.has(letter)} disabled={isTileDisabled(letter)} locked={requiredStart === letter && input === requiredStart} onPress={() => addLetter(letter)} />
               ))}
+              <View style={styles.boardGap} />
             </View>
           </View>
 
@@ -326,10 +338,10 @@ const styles = StyleSheet.create({
   scroller: { flex: 1 },
   scrollContent: { flexGrow: 1, paddingBottom: tokens.space.md },
   wrap: { flex: 1, gap: tokens.space.sm, paddingHorizontal: tokens.space.md },
-   boardRing: { alignSelf: "center", width: 246, height: 240, marginTop: tokens.space.sm },
-   rowCenter: { flexDirection: "row", justifyContent: "center", gap: 6, height: 46 },
-   rowBetween: { flexDirection: "row", justifyContent: "space-between", height: 148 },
-   col: { flexDirection: "column", gap: 4, height: 146 },
+  boardRing: { alignSelf: "center", gap: 6, marginTop: tokens.space.sm, width: 252 },
+  boardRow: { alignItems: "center", flexDirection: "row", gap: 6, minHeight: 46, width: "100%" },
+  boardCol: { flexDirection: "column", gap: 6 },
+  boardGap: { flex: 1 },
   actionRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm, justifyContent: "center" },
    letter: { alignItems: "center", borderRadius: tokens.radius.tile, height: 46, justifyContent: "center", width: 46 },
   letterDisabled: { borderWidth: 1, borderColor: tokens.color.muted },
