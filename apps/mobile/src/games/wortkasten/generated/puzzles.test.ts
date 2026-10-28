@@ -37,6 +37,12 @@ describe("Wortkasten generator invariants", () => {
     }
   });
   it("contains a useful puzzle pool", () => {
-    expect(generatedWortkastenPuzzles.length).toBeGreaterThanOrEqual(30);
+    expect(generatedWortkastenPuzzles.length).toBeGreaterThanOrEqual(360);
+    expect(new Set(generatedWortkastenPuzzles.map((puzzle) => puzzle.id)).size).toBe(generatedWortkastenPuzzles.length);
+    for (const puzzle of generatedWortkastenPuzzles) {
+      expect(new Set(puzzle.solutionWords).size).toBe(puzzle.solutionWords.length);
+      expect(puzzle.solutionWords.length).toBeGreaterThanOrEqual(3);
+      expect(puzzle.solutionWords.length).toBeLessThanOrEqual(5);
+    }
   });
 });

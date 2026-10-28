@@ -11,6 +11,9 @@ const sources = [
   ["src/games/between/generated/allowedGuesses.ts", "src/games/between/generated/targetWords.ts"],
   ["src/games/wortcode/generated/allowedGuesses.ts", "src/games/wortcode/generated/targetWords.ts"],
   ["src/games/shared/generated/allowedGuesses7.ts", "src/games/shared/generated/targetWords7.ts"],
+  ["src/games/wabenwort/generated/8/allowedGuesses.ts", "src/games/wabenwort/generated/8/targetWords.ts"],
+  ["src/games/wabenwort/generated/9/allowedGuesses.ts", "src/games/wabenwort/generated/9/targetWords.ts"],
+  ["src/games/wabenwort/generated/10/allowedGuesses.ts", "src/games/wabenwort/generated/10/targetWords.ts"],
 ];
 
 function parseArray(source) {
@@ -23,29 +26,39 @@ function uniqueLetters(word) { return [...new Set(Array.from(word))]; }
 function isUsable(word) { return /^[a-zäöüß]{3,8}$/u.test(word) && uniqueLetters(word).length >= 3; }
 function isTargetUsable(word) { return /^[a-zäöüß]{4,10}$/u.test(word) && uniqueLetters(word).length >= 3; }
 
-function colorSides(words, alphabet) {
+function colorSideLayouts(words, alphabet, maximum = 4) {
   const neighbours = new Map(alphabet.map((letter) => [letter, new Set()]));
   for (const word of words) for (let index = 1; index < word.length; index += 1) {
     const left = word[index - 1]; const right = word[index];
-    if (left === right) return null;
+    if (left === right) return [];
     neighbours.get(left)?.add(right); neighbours.get(right)?.add(left);
   }
   const ordered = [...alphabet].sort((left, right) => (neighbours.get(right)?.size ?? 0) - (neighbours.get(left)?.size ?? 0));
   const colors = new Map(); const capacity = [0, 0, 0, 0];
+  const layouts = [];
+  const layoutKeys = new Set();
   function assign(index) {
-    if (index === ordered.length) return true;
+    if (layouts.length >= maximum) return;
+    if (index === ordered.length) {
+      const layout = [0, 1, 2, 3].map((color) => alphabet.filter((letter) => colors.get(letter) === color).sort());
+      const key = boardKey(layout);
+      if (!layoutKeys.has(key)) {
+        layoutKeys.add(key);
+        layouts.push(layout);
+      }
+      return;
+    }
     const letter = ordered[index];
     const blocked = new Set([...neighbours.get(letter) ?? []].map((neighbor) => colors.get(neighbor)));
     for (let color = 0; color < 4; color += 1) {
       if (capacity[color] >= 3 || blocked.has(color)) continue;
       colors.set(letter, color); capacity[color] += 1;
-      if (assign(index + 1)) return true;
+      assign(index + 1);
       colors.delete(letter); capacity[color] -= 1;
     }
-    return false;
   }
-  if (!assign(0)) return null;
-  return [0, 1, 2, 3].map((color) => alphabet.filter((letter) => colors.get(letter) === color).sort());
+  assign(0);
+  return layouts;
 }
 
 function validOnSides(word, sideByLetter) {
@@ -84,9 +97,9 @@ const targets4_10 = [...new Set(imported.flatMap(({ targets: words }) => words.f
 // Precompute adjacency for target chains (4-10 words)
 const adj = new Map();
 for (const w of targets4_10) {
-  const last = w[w.length - 1];
-  if (!adj.has(last)) adj.set(last, []);
-  adj.get(last).push(w);
+  const first = w[0];
+  if (!adj.has(first)) adj.set(first, []);
+  adj.get(first).push(w);
 }
 for (const [k, arr] of adj) arr.sort((a,b)=>a.localeCompare(b,"de"));
 
@@ -108,8 +121,10 @@ for (const first of targets4_10) {
     const depth = curr.depth;
     if (depth >= 3 && depth <= 5 && uniqueSet.size === 12) {
       const alphabet = [...uniqueSet].sort();
-      const sides = colorSides(chain, alphabet);
-      if (sides && sides.every((side) => side.length === 3)) {
+      const prefixLetters = new Set(chain.slice(0, -1).flatMap((word) => Array.from(word)));
+      if (prefixLetters.size === 12) continue;
+      for (const sides of colorSideLayouts(chain, alphabet)) {
+        if (!sides.every((side) => side.length === 3)) continue;
         const key = boardKey(sides);
         if (!usedBoards.has(key)) {
           const sideByLetter = new Map(sides.flatMap((side, index) => side.map((letter) => [letter, index])));
@@ -132,6 +147,7 @@ for (const first of targets4_10) {
           }
         }
       }
+      if (puzzles.length >= 360) break;
     }
     if (depth >= 5) continue;
     const lastChar = chain[chain.length - 1][chain[chain.length - 1].length - 1];
