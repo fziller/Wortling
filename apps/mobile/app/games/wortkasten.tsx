@@ -16,7 +16,7 @@ import { tokens } from "@/design/tokens";
 import { gameHelp } from "@/games/help";
 import { buildSimpleShareText } from "@/games/share/grid";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
-import { wortkastenAllowedWords } from "@/games/wortkasten/content";
+import { wortkastenAllowedWords, wortkastenHintWordRanges } from "@/games/wortkasten/content";
 import { createNextWortkastenGame, restoreWortkastenPuzzle } from "@/games/wortkasten/daily";
 import { applyHint, coveredLetters, createWortkastenState, revealWortkasten, submitWortkasten, sideOf } from "@/games/wortkasten/engine";
 import type { WortkastenState } from "@/games/wortkasten/types";
@@ -163,7 +163,7 @@ export default function WortkastenScreen() {
   }
 
   async function useHint() {
-    const next = applyHint(puzzle, state, wortkastenAllowedWords);
+    const next = applyHint(puzzle, state, wortkastenAllowedWords, wortkastenHintWordRanges);
     if (next === state) return setMessage("Für diese Kette ist gerade kein Hinweis verfügbar.");
     startStats();
     let source = "earned";

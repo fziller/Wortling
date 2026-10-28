@@ -1,6 +1,7 @@
 import type { WortkastenPuzzle, WortkastenState, WortkastenSubmitResult } from "./types";
 
 type AllowedWords = ReadonlySet<string> | readonly string[];
+type HintWordRanges = Readonly<Record<string, readonly [number, number]>>;
 
 function hasAllowedWord(allowedWords: AllowedWords, word: string): boolean {
   if ("has" in allowedWords) return allowedWords.has(word);
@@ -30,8 +31,12 @@ export function sideOf(puzzle: WortkastenPuzzle, ch: string): number {
 
 export function isValidWordInChain(puzzle: WortkastenPuzzle, chain: readonly string[], rawWord: string, allowedWords: AllowedWords = new Set(puzzle.solutionWords)): boolean {
   const word = normalize(rawWord);
-  if (word.length < 4) return false;
   if (!hasAllowedWord(allowedWords, word)) return false;
+  return followsChainRules(puzzle, chain, word);
+}
+
+function followsChainRules(puzzle: WortkastenPuzzle, chain: readonly string[], word: string): boolean {
+  if (word.length < 4) return false;
   if (chain.includes(word)) return false;
   if (chain.length > 0) {
     const previous = chain[chain.length - 1]!;
@@ -74,15 +79,23 @@ export function submitWortkasten(puzzle: WortkastenPuzzle, state: WortkastenStat
   return { ok: true, state: { ...state, chain, status: won ? "won" : "playing", completedAt: won ? new Date().toISOString() : state.completedAt }, word, covered: coveredLetters(puzzle, chain), won };
 }
 
-export function applyHint(puzzle: WortkastenPuzzle, state: WortkastenState, allowedWords: readonly string[]): WortkastenState {
+export function applyHint(puzzle: WortkastenPuzzle, state: WortkastenState, allowedWords: readonly string[], hintWordRanges: HintWordRanges): WortkastenState {
   if (state.status !== "playing") return state;
   const covered = new Set(state.chain.flatMap((word) => Array.from(word)));
   // A player may legitimately depart from the canonical example chain. Find a
   // valid continuation from the complete build-time dictionary instead of
   // assuming the next example word still connects to their last letter.
-  const candidate = allowedWords.find((word) =>
-    isValidWordInChain(puzzle, state.chain, word, allowedWords) && Array.from(word).some((letter) => !covered.has(letter)),
-  );
+  const requiredStart = state.chain.at(-1)?.at(-1);
+  const [start, end] = requiredStart ? (hintWordRanges[requiredStart] ?? [0, 0]) : [0, 0];
+  const candidate = requiredStart
+    ? (() => {
+      for (let index = start; index < end; index += 1) {
+        const word = allowedWords[index]!;
+        if (followsChainRules(puzzle, state.chain, word) && Array.from(word).some((letter) => !covered.has(letter))) return word;
+      }
+      return undefined;
+    })()
+    : puzzle.solutionWords.find((word) => followsChainRules(puzzle, state.chain, word) && Array.from(word).some((letter) => !covered.has(letter)));
   if (!candidate) return state;
   const result = submitWortkasten(puzzle, state, candidate, allowedWords);
   return result.ok ? result.state : state;

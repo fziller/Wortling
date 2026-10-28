@@ -58,12 +58,12 @@ describe("Wortkasten engine", () => {
     expect(submitWortkasten(bachPuzzle, createWortkastenState(bachPuzzle), "bach", wortkastenAllowedWords).ok).toBe(true);
   });
   it("adds an extending word as hint", () => {
-    const result = applyHint(puzzle, createWortkastenState(puzzle), puzzle.solutionWords);
+    const result = applyHint(puzzle, createWortkastenState(puzzle), puzzle.solutionWords, {});
     expect(result.chain).toEqual(["adgj"]);
   });
   it("uses a non-canonical continuation when the player left the example chain", () => {
     const state = { ...createWortkastenState(puzzle), chain: ["adgj"] };
-    const result = applyHint(puzzle, state, ["jbeh", ...puzzle.solutionWords]);
+    const result = applyHint(puzzle, state, ["jbeh", ...puzzle.solutionWords], { j: [0, 1] });
     expect(result.chain).toEqual(["adgj", "jbeh"]);
   });
   it("canonical chain covers 12 unique letters and wins", () => {

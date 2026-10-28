@@ -99,7 +99,7 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hades"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -167,8 +167,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hafen"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 5,
+    "difficulty": "hard"
   },
   {
     "id": "wortkasten-abcdefghlnst-a,l,t|b,h,s|c,d,e|f,g,n",
@@ -269,7 +269,7 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hafen"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -505,7 +505,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "haftbefehl"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -539,7 +539,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hafen"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -573,7 +573,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hafen"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -607,8 +607,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hafen"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdefhinorv-a,e,v|b,d,h|c,i,n|f,o,r",
@@ -1074,8 +1074,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "handicap"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcdeghilnrs-a,g,i|b,c,d|e,h,r|l,n,s",
@@ -1141,8 +1141,8 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nach"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 2,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdeghilnst-a,i,l|b,s,t|c,e,g|d,h,n",
@@ -1209,8 +1209,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "halblang"
     ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcdeghilnsw-a,e,s|b,h,n|c,d,g|i,l,w",
@@ -1515,8 +1515,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hades"
     ],
-    "minimumMoves": 5,
-    "difficulty": "hard"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcdeghlnstä-a,d,h|b,l,t|c,e,ä|g,n,s",
@@ -1583,8 +1583,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hades"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdeghlnsuw-a,b,l|c,e,g|d,h,u|n,s,w",
@@ -1986,7 +1986,7 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nach"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2020,8 +2020,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hackbraten"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcdehiknruä-a,e,r|b,c,d|h,n,u|i,k,ä",
@@ -2122,7 +2122,7 @@ export const generatedWortkastenPuzzles = [
       "labil",
       "lächerlich"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2156,7 +2156,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hämisch"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2224,7 +2224,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "ranch"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2258,7 +2258,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "halstuch"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2292,7 +2292,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "halb"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2495,7 +2495,7 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nachdruck"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2528,7 +2528,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hackbraten"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2696,7 +2696,7 @@ export const generatedWortkastenPuzzles = [
       "kacke",
       "eben"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2796,8 +2796,8 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nanu"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 2,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdghiklnos-a,i,o|b,h,s|c,l,n|d,g,k",
@@ -2862,7 +2862,7 @@ export const generatedWortkastenPuzzles = [
       "obdachlos",
       "sachlich"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -3065,8 +3065,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hafer"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcefghilnru-a,b,l|c,e,g|f,h,n|i,r,u",
@@ -3099,8 +3099,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "haferbrei"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcefghilnst-a,i,l|b,s,t|c,e,g|f,h,n",
@@ -3133,8 +3133,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hafen"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcefghilntä-a,f,l|b,i,ä|c,n,t|e,g,h",
@@ -3269,8 +3269,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hafen"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcefghklnrt-a,e,t|b,c,n|f,h,r|g,k,l",
@@ -3403,8 +3403,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hafen"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcefghlnort-a,b,o|c,e,t|f,l,n|g,h,r",
@@ -3703,7 +3703,7 @@ export const generatedWortkastenPuzzles = [
       "gackern",
       "nackt"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -3871,8 +3871,8 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "ranfahren"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcefhklmnpt-a,e,p|b,f,k|c,h,m|l,n,t",
@@ -4171,7 +4171,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "rack"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -4304,7 +4304,7 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nachtklub"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -4338,8 +4338,8 @@ export const generatedWortkastenPuzzles = [
       "eagle",
       "echtheit"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abceghikmnrt-a,e,t|b,g,m|c,i,r|h,k,n",
@@ -4642,8 +4642,8 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nach"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abceghilnrtü-a,c,ü|b,l,n|e,g,i|h,r,t",
@@ -4710,8 +4710,8 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nach"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 5,
+    "difficulty": "hard"
   },
   {
     "id": "wortkasten-abceghilnstä-a,l,t|b,h,ä|c,i,n|e,g,s",
@@ -4876,7 +4876,7 @@ export const generatedWortkastenPuzzles = [
       "kacke",
       "eagle"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -4978,8 +4978,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hackbraten"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abceghklnpst-a,l,p|b,c,t|e,g,h|k,n,s",
@@ -5113,8 +5113,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hackbraten"
     ],
-    "minimumMoves": 5,
-    "difficulty": "hard"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abceghklnrtü-a,h,r|b,g,k|c,e,t|l,n,ü",
@@ -5147,8 +5147,8 @@ export const generatedWortkastenPuzzles = [
       "eagle",
       "eben"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abceghklnstö-a,h,l|b,k,s|c,e,g|n,t,ö",
@@ -5181,8 +5181,8 @@ export const generatedWortkastenPuzzles = [
       "eagle",
       "eben"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 5,
+    "difficulty": "hard"
   },
   {
     "id": "wortkasten-abceghklnstu-a,k,s|b,h,l|c,e,t|g,n,u",
@@ -5215,8 +5215,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "halstuch"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abceghklntuw-a,b,t|c,e,g|h,u,w|k,l,n",
@@ -5789,8 +5789,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "halstuch"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 2,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abceghlmnstw-a,b,t|c,g,m|e,h,s|l,n,w",
@@ -5923,8 +5923,8 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "halbwegs"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abceghlnpstw-a,b,p|c,e,s|g,t,w|h,l,n",
@@ -6157,8 +6157,8 @@ export const generatedWortkastenPuzzles = [
       "tabak",
       "kacke"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcegiklnrst-a,i,k|b,s,t|c,e,n|g,l,r",
@@ -6223,8 +6223,8 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nackt"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcegiklnrtv-a,e,v|b,g,t|c,l,n|i,k,r",
@@ -6257,7 +6257,7 @@ export const generatedWortkastenPuzzles = [
       "nackt",
       "tablet"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -6521,8 +6521,8 @@ export const generatedWortkastenPuzzles = [
       "gackern",
       "nackt"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcehijkoruw-a,j,r|b,u,w|c,e,o|h,i,k",
@@ -6586,8 +6586,8 @@ export const generatedWortkastenPuzzles = [
       "kacke",
       "echt"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcehiklmnor-a,e,h|b,c,l|i,m,o|k,n,r",
@@ -6654,7 +6654,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "rambo"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -6754,8 +6754,8 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nach"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 5,
+    "difficulty": "hard"
   },
   {
     "id": "wortkasten-abcehiknrtwz-a,e,h|b,c,t|i,k,z|n,r,w",
@@ -6954,7 +6954,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "ranch"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -6987,7 +6987,7 @@ export const generatedWortkastenPuzzles = [
       "labil",
       "lächerlich"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -7121,8 +7121,8 @@ export const generatedWortkastenPuzzles = [
       "kacke",
       "echo"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abceijknrstu-a,e,i|b,k,r|c,s,u|j,n,t",
@@ -7289,8 +7289,8 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "rack"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abceiklorstu-a,e,i|b,c,l|k,r,s|o,t,u",
@@ -7323,8 +7323,8 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "rack"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcghiklnstö-a,c,i|b,h,n|g,l,t|k,s,ö",
@@ -7355,7 +7355,7 @@ export const generatedWortkastenPuzzles = [
       "galant",
       "tabak"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -7419,7 +7419,7 @@ export const generatedWortkastenPuzzles = [
       "galant",
       "tabu"
     ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -7485,8 +7485,8 @@ export const generatedWortkastenPuzzles = [
       "nagel",
       "ladegerät"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abdefhilnort-a,e,o|b,l,r|d,f,t|h,i,n",
@@ -7621,7 +7621,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "radar"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -7989,7 +7989,7 @@ export const generatedWortkastenPuzzles = [
       "nagel",
       "labor"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -8189,7 +8189,7 @@ export const generatedWortkastenPuzzles = [
       "labil",
       "labyrinth"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -8255,7 +8255,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "radikal"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -8391,8 +8391,8 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "radikal"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 2,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abdeiklorstv-a,i,s|b,l,t|d,e,o|k,r,v",
@@ -8425,7 +8425,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "radioaktiv"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -8824,7 +8824,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "rathaus"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -8924,7 +8924,7 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nahkampf"
     ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -8958,7 +8958,7 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "rambo"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -9489,8 +9489,8 @@ export const generatedWortkastenPuzzles = [
       "labor",
       "ratsam"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abehilnorstu-a,e,i|b,h,l|n,r,s|o,t,u",
@@ -9722,7 +9722,7 @@ export const generatedWortkastenPuzzles = [
       "tabak",
       "kahn"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -10027,7 +10027,7 @@ export const generatedWortkastenPuzzles = [
       "hades",
       "safe"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -10197,8 +10197,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "händchen"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-acdeghiklnrs-a,e,i|c,d,g|h,k,n|l,r,s",
@@ -10231,8 +10231,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hades"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 2,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-acdeghiknrst-a,d,e|c,n,t|g,h,r|i,k,s",
@@ -10333,8 +10333,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hades"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-acdeghiknrsz-a,e,z|c,i,r|d,g,h|k,n,s",
@@ -10367,8 +10367,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hades"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-acdeghiknruä-a,k,r|c,e,n|d,g,h|i,u,ä",
@@ -10669,8 +10669,8 @@ export const generatedWortkastenPuzzles = [
       "hades",
       "sadist"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-acdehilmnpst-a,e,p|c,d,s|h,i,n|l,m,t",
@@ -10737,7 +10737,7 @@ export const generatedWortkastenPuzzles = [
       "hades",
       "sachlich"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -10770,7 +10770,7 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hades"
     ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -11075,8 +11075,8 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hafen"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-acefghknruvw-a,e,u|c,f,n|g,k,r|h,v,w",
@@ -11239,7 +11239,7 @@ export const generatedWortkastenPuzzles = [
       "gackern",
       "nach"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -11760,7 +11760,7 @@ export const generatedWortkastenPuzzles = [
       "gackern",
       "nackt"
     ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -11793,7 +11793,7 @@ export const generatedWortkastenPuzzles = [
       "kacke",
       "echo"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -11859,7 +11859,7 @@ export const generatedWortkastenPuzzles = [
       "galant",
       "taft"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {

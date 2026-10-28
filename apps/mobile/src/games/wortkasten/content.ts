@@ -1,15 +1,16 @@
 import { pickFreshRound as pickRecentRound } from "@/storage/recentRounds";
 
 import type { WortkastenPuzzle } from "./types";
-import { generatedWortkastenAllowedWords } from "./generated/allowedWords";
+import { generatedWortkastenAllowedWords, generatedWortkastenHintWordRanges } from "./generated/allowedWords";
 import { generatedWortkastenPuzzles } from "./generated/puzzles";
 
-export const WORTKASTEN_CONTENT_VERSION = 1;
+export const WORTKASTEN_CONTENT_VERSION = 2;
 
 // Build-time filtered from the complete 4–12-letter dictionary. It contains
 // every dictionary word that fits at least one shipped board, avoiding a 5 MB
 // runtime import and expensive Set/sort work when opening the game.
 export const wortkastenAllowedWords = generatedWortkastenAllowedWords;
+export const wortkastenHintWordRanges = generatedWortkastenHintWordRanges;
 
 export function getPuzzleById(id: string): WortkastenPuzzle | undefined {
   return generatedWortkastenPuzzles.find((p) => p.id === id) as WortkastenPuzzle | undefined;
