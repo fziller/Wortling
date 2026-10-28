@@ -21,6 +21,7 @@ function parseArray(source) {
 
 function uniqueLetters(word) { return [...new Set(Array.from(word))]; }
 function isUsable(word) { return /^[a-zäöüß]{3,8}$/u.test(word) && uniqueLetters(word).length >= 3; }
+function isTargetUsable(word) { return /^[a-zäöüß]{4,10}$/u.test(word) && uniqueLetters(word).length >= 3; }
 
 function colorSides(words, alphabet) {
   const neighbours = new Map(alphabet.map((letter) => [letter, new Set()]));
@@ -78,33 +79,80 @@ const imported = await Promise.all(sources.map(async ([allowedPath, targetsPath]
   targets: parseArray(await readFile(path.join(appDir, targetsPath), "utf8")),
 })));
 const allowed = [...new Set(imported.flatMap(({ allowed: words }) => words.filter(isUsable)))].sort();
-const targets = [...new Set(imported.flatMap(({ targets: words }) => words.filter(isUsable)))].sort((left, right) => left.length - right.length || left.localeCompare(right, "de"));
-const starts = new Map();
-for (const word of targets) starts.set(word[0], [...(starts.get(word[0]) ?? []), word]);
-const puzzles = []; const usedBoards = new Set();
+const targets4_10 = [...new Set(imported.flatMap(({ targets: words }) => words.filter(isTargetUsable)))].sort((a,b)=>a.localeCompare(b,"de"));
 
-for (const first of targets) {
-  if (puzzles.length >= 120) break;
-  for (const second of starts.get(first[first.length - 1]) ?? []) {
-    if (new Set([...first, ...second]).size >= 12) continue;
-    for (const third of starts.get(second[second.length - 1]) ?? []) {
-      const alphabet = [...new Set([...first, ...second, ...third])].sort();
-      const boardKey = alphabet.join("");
-      if (alphabet.length !== 12 || usedBoards.has(boardKey)) continue;
-      const sides = colorSides([first, second, third], alphabet);
-      if (!sides?.every((side) => side.length === 3)) continue;
-      const sideByLetter = new Map(sides.flatMap((side, index) => side.map((letter) => [letter, index])));
-      const candidates = allowed.filter((word) => validOnSides(word, sideByLetter));
-      const boardWords = [...new Set([first, second, third, ...candidates])].slice(0, 180);
-      if (boardWords.length < 8) continue;
-      const moves = minimumMoves(boardWords, alphabet);
-      if (!moves || moves > 6) continue;
-      puzzles.push({ id: `wortkasten-${boardKey}`, sides, allowedWords: boardWords, solutionWords: [first, second, third], minimumMoves: moves, difficulty: moves <= 3 ? "easy" : moves <= 4 ? "medium" : "hard" });
-      usedBoards.add(boardKey); break;
+// Precompute adjacency for target chains (4-10 words)
+const adj = new Map();
+for (const w of targets4_10) {
+  const last = w[w.length - 1];
+  if (!adj.has(last)) adj.set(last, []);
+  adj.get(last).push(w);
+}
+for (const [k, arr] of adj) arr.sort((a,b)=>a.localeCompare(b,"de"));
+
+function boardKey(sides) {
+  return sides.map((s) => [...s].sort()).sort((a,b) => a.join(",").localeCompare(b.join(","),"de")).map((s) => s.join(",")).join("|");
+}
+
+const puzzles = [];
+const usedBoards = new Set();
+
+// Fast deterministic search: for each first word, DFS up to 5 words, prune at >12 unique or depth>5
+for (const first of targets4_10) {
+  if (puzzles.length >= 360) break;
+  const stack = [{ chain: [first], uniqueSet: new Set(first), depth: 1 }];
+  while (stack.length > 0) {
+    const curr = stack.pop();
+    const chain = curr.chain;
+    const uniqueSet = curr.uniqueSet;
+    const depth = curr.depth;
+    if (depth >= 3 && depth <= 5 && uniqueSet.size === 12) {
+      const alphabet = [...uniqueSet].sort();
+      const sides = colorSides(chain, alphabet);
+      if (sides && sides.every((side) => side.length === 3)) {
+        const key = boardKey(sides);
+        if (!usedBoards.has(key)) {
+          const sideByLetter = new Map(sides.flatMap((side, index) => side.map((letter) => [letter, index])));
+          const candidates = allowed.filter((word) => validOnSides(word, sideByLetter));
+          const boardWords = [...new Set([...chain, ...candidates])].slice(0, 180);
+          if (boardWords.length >= 8) {
+            const moves = minimumMoves(boardWords, alphabet);
+            if (moves && moves <= 6) {
+              puzzles.push({
+                id: `wortkasten-${alphabet.join("")}-${boardKey(sides)}`,
+                sides,
+                allowedWords: boardWords.sort((a,b) => a.localeCompare(b,"de")),
+                solutionWords: [...chain],
+                minimumMoves: moves,
+                difficulty: moves <= 3 ? "easy" : moves <= 4 ? "medium" : "hard",
+              });
+              usedBoards.add(key);
+              if (puzzles.length >= 360) { stack.length = 0; break; }
+            }
+          }
+        }
+      }
+    }
+    if (depth >= 5) continue;
+    const lastChar = chain[chain.length - 1][chain[chain.length - 1].length - 1];
+    const nextWords = adj.get(lastChar) ?? [];
+    // Iterate reversed so stack pop gives sorted order (deterministic)
+    for (let i = nextWords.length - 1; i >= 0; i--) {
+      const next = nextWords[i];
+      const combined = new Set(uniqueSet);
+      for (const ch of next) combined.add(ch);
+      if (combined.size > 12) continue;
+      // Prevent duplicate words in canonical chain
+      if (chain.includes(next)) continue;
+      const newChain = [...chain, next];
+      stack.push({ chain: newChain, uniqueSet: combined, depth: depth + 1 });
     }
   }
 }
-if (puzzles.length < 30) throw new Error(`Only ${puzzles.length} Wortkasten puzzles passed validation.`);
+
+if (puzzles.length < 360) throw new Error(`Only ${puzzles.length} Wortkasten puzzles passed validation (minimum 360).`);
+puzzles.sort((a,b) => a.id.localeCompare(b.id,"de"));
+const output = puzzles.slice(0, Math.max(360, puzzles.length));
 await mkdir(path.dirname(outputPath), { recursive: true });
-await writeFile(outputPath, `// Generated by scripts/generate-wortkasten-puzzles.mjs. Do not edit by hand.\nexport const generatedWortkastenPuzzles = ${JSON.stringify(puzzles, null, 2)} as const;\n`, "utf8");
-console.log(`Generated ${puzzles.length} Wortkasten puzzles.`);
+await writeFile(outputPath, `// Generated by scripts/generate-wortkasten-puzzles.mjs. Do not edit by hand.\nexport const generatedWortkastenPuzzles = ${JSON.stringify(output, null, 2)} as const;\n`, "utf8");
+console.log(`Generated ${output.length} Wortkasten puzzles.`);

@@ -48,4 +48,25 @@ describe("Wortkasten engine", () => {
     const result = applyHint(puzzle, createWortkastenState(puzzle));
     expect(result.chain).toEqual(["adg"]);
   });
+  it("canonical chain covers 12 unique letters and wins", () => {
+    const s = createWortkastenState(puzzle);
+    let state = s;
+    for (const word of puzzle.solutionWords) {
+      const result = submitWortkasten(puzzle, state, word);
+      expect(result.ok).toBe(true);
+      if (result.ok) state = result.state;
+    }
+    expect(coveredLetters(puzzle, state.chain)).toBe(12);
+    expect(state.status).toBe("won");
+  });
+  it("generated pool meets minimum 360 and all puzzles have 3-5 word canonical chains covering 12 letters", async () => {
+    const { generatedWortkastenPuzzles } = await import("./generated/puzzles");
+    expect(generatedWortkastenPuzzles.length).toBeGreaterThanOrEqual(360);
+    for (const p of generatedWortkastenPuzzles) {
+      expect(p.solutionWords.length).toBeGreaterThanOrEqual(3);
+      expect(p.solutionWords.length).toBeLessThanOrEqual(5);
+      expect(new Set(p.solutionWords.join("")).size).toBe(12);
+      expect(p.minimumMoves).toBeLessThanOrEqual(6);
+    }
+  });
 });
