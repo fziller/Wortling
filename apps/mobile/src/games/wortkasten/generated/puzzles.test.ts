@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+
+import { createWortkastenState, submitWortkasten } from "../engine";
+import type { WortkastenPuzzle } from "../types";
+import { generatedWortkastenPuzzles } from "./puzzles";
+
+describe("Wortkasten generator invariants", () => {
+  it("each puzzle has 12 unique letters across 4 sides", () => {
+    for (const p of generatedWortkastenPuzzles) {
+      const all = p.sides.flat();
+      expect(all.length).toBe(12);
+      expect(new Set(all).size).toBe(12);
+    }
+  });
+  it("solution words exist in allowed words", () => {
+    for (const p of generatedWortkastenPuzzles) {
+      for (const w of p.solutionWords) {
+        expect(p.allowedWords).toContain(w);
+      }
+    }
+  });
+  it("stores a valid winning canonical chain", () => {
+    for (const source of generatedWortkastenPuzzles) {
+      const puzzle = { ...source, version: 1 } as unknown as WortkastenPuzzle;
+      let state = createWortkastenState(puzzle);
+      for (const word of puzzle.solutionWords) {
+        const result = submitWortkasten(puzzle, state, word);
+        expect(result.ok).toBe(true);
+        if (result.ok) state = result.state;
+      }
+      expect(state.status).toBe("won");
+    }
+  });
+  it("stores a positive minimum move count", () => {
+    for (const p of generatedWortkastenPuzzles) {
+      expect(p.minimumMoves).toBeGreaterThanOrEqual(1);
+    }
+  });
+  it("contains a useful puzzle pool", () => {
+    expect(generatedWortkastenPuzzles.length).toBeGreaterThanOrEqual(30);
+  });
+});

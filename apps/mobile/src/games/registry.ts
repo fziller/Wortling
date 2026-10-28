@@ -74,6 +74,15 @@ export const games = [
     dailyKniffEligible: true
   },
   {
+    id: "wortkasten",
+    title: "Wortkasten",
+    shortDescription: "Bilde eine Wortkette aus vier Kanten. Alle 12 Buchstaben nutzen.",
+    route: "/games/wortkasten",
+    estimatedMinutes: 3,
+    badge: "12 Buchstaben",
+    dailyKniffEligible: false
+  },
+  {
     id: "silbenmix",
     title: "Silbenmix",
     shortDescription: "Setze gemischte Silben zu mehreren Wörtern zusammen.",

@@ -27,6 +27,7 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 
 ## Current Features
 
+- Wortkasten: freies Letter-Boxed-ähnliches Spiel (12 Kantenbuchstaben, Wortkette mit Kanten- und Anschlussregel). Keine Tageskniff-Zuordnung zum Launch; Generator liefert immutable Boards und kanonische Lösungen.
 - Random puzzle selection when opening a game without saved in-progress input; Anagramm chooses curated 5- to 8-letter words automatically (5%, 40%, 35%, 20% by length), Worttreffer chooses 4- to 7-letter words automatically, while Formwort and Wortcode choose 5-, 6-, or 7-letter words.
 - Tageskniffe: each Berlin day presents the same three immutable curated puzzles to every player. The first schedule covers three years and is generated at build time from reviewed target words; published days are never remapped when ordinary target pools change. From 26 October 2026 onward, Worttreffer, Formwort, Wortcode, Anagramm, and Galgenwort rotate through the bundles; prior three-game bundles remain unchanged.
 - Tageskniffe-Archiv: incomplete past bundles from the last 90 days can be resumed from Home, while a four-week calendar previews recent past, today, and locked upcoming scheduled days. Archive wins contribute to personal stats but never repair or extend the active daily streak.
