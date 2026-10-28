@@ -1,6 +1,21 @@
 import type { WortkastenPuzzle, WortkastenState, WortkastenSubmitResult } from "./types";
 
-type AllowedWords = ReadonlySet<string>;
+type AllowedWords = ReadonlySet<string> | readonly string[];
+
+function hasAllowedWord(allowedWords: AllowedWords, word: string): boolean {
+  if ("has" in allowedWords) return allowedWords.has(word);
+
+  let lower = 0;
+  let upper = allowedWords.length - 1;
+  while (lower <= upper) {
+    const middle = Math.floor((lower + upper) / 2);
+    const comparison = allowedWords[middle]!.localeCompare(word, "de");
+    if (comparison === 0) return true;
+    if (comparison < 0) lower = middle + 1;
+    else upper = middle - 1;
+  }
+  return false;
+}
 
 function normalize(value: string): string {
   return value.normalize("NFC").trim().toLocaleLowerCase("de-DE");
@@ -16,7 +31,7 @@ export function sideOf(puzzle: WortkastenPuzzle, ch: string): number {
 export function isValidWordInChain(puzzle: WortkastenPuzzle, chain: readonly string[], rawWord: string, allowedWords: AllowedWords = new Set(puzzle.solutionWords)): boolean {
   const word = normalize(rawWord);
   if (word.length < 4) return false;
-  if (!allowedWords.has(word)) return false;
+  if (!hasAllowedWord(allowedWords, word)) return false;
   if (chain.includes(word)) return false;
   if (chain.length > 0) {
     const previous = chain[chain.length - 1]!;
@@ -51,7 +66,7 @@ export function submitWortkasten(puzzle: WortkastenPuzzle, state: WortkastenStat
   const word = normalize(rawWord);
   if (word.length < 4) return { ok: false, state, reason: "Wörter brauchen mindestens 4 Buchstaben." };
   if (state.chain.includes(word)) return { ok: false, state, reason: "Dieses Wort hast du schon benutzt." };
-  if (!allowedWords.has(word)) return { ok: false, state, reason: "Dieses Wort ist nicht im Wörterbuch." };
+  if (!hasAllowedWord(allowedWords, word)) return { ok: false, state, reason: "Dieses Wort ist nicht im Wörterbuch." };
   if (state.chain.length > 0 && word[0] !== state.chain[state.chain.length - 1]![state.chain[state.chain.length - 1]!.length - 1]) return { ok: false, state, reason: "Das Wort muss mit dem letzten Buchstaben davor beginnen." };
   if (!isValidWordInChain(puzzle, state.chain, word, allowedWords)) return { ok: false, state, reason: "Zwei aufeinanderfolgende Buchstaben dürfen nicht auf derselben Kante liegen." };
   const chain = [...state.chain, word];
@@ -59,15 +74,15 @@ export function submitWortkasten(puzzle: WortkastenPuzzle, state: WortkastenStat
   return { ok: true, state: { ...state, chain, status: won ? "won" : "playing", completedAt: won ? new Date().toISOString() : state.completedAt }, word, covered: coveredLetters(puzzle, chain), won };
 }
 
-export function applyHint(puzzle: WortkastenPuzzle, state: WortkastenState, allowedWords: readonly string[] = puzzle.solutionWords): WortkastenState {
+export function applyHint(puzzle: WortkastenPuzzle, state: WortkastenState): WortkastenState {
   if (state.status !== "playing") return state;
   const covered = new Set(state.chain.flatMap((word) => Array.from(word)));
-  const allowedWordSet = new Set(allowedWords);
-  const candidate = allowedWords.find((word) =>
-    isValidWordInChain(puzzle, state.chain, word, allowedWordSet) && Array.from(word).some((letter) => !covered.has(letter)),
+  const canonicalWords = new Set(puzzle.solutionWords);
+  const candidate = puzzle.solutionWords.find((word) =>
+    isValidWordInChain(puzzle, state.chain, word, canonicalWords) && Array.from(word).some((letter) => !covered.has(letter)),
   );
   if (!candidate) return state;
-  const result = submitWortkasten(puzzle, state, candidate, allowedWordSet);
+  const result = submitWortkasten(puzzle, state, candidate, canonicalWords);
   return result.ok ? result.state : state;
 }
 

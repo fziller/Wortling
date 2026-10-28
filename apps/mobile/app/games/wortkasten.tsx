@@ -16,7 +16,7 @@ import { tokens } from "@/design/tokens";
 import { gameHelp } from "@/games/help";
 import { buildSimpleShareText } from "@/games/share/grid";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
-import { wortkastenAllowedWords, wortkastenAllowedWordSet } from "@/games/wortkasten/content";
+import { wortkastenAllowedWords } from "@/games/wortkasten/content";
 import { createNextWortkastenGame, restoreWortkastenPuzzle } from "@/games/wortkasten/daily";
 import { applyHint, coveredLetters, createWortkastenState, revealWortkasten, submitWortkasten, sideOf } from "@/games/wortkasten/engine";
 import type { WortkastenState } from "@/games/wortkasten/types";
@@ -147,7 +147,7 @@ export default function WortkastenScreen() {
   function submit() {
     if (!input) return;
     startStats();
-    const result = submitWortkasten(puzzle, state, input, wortkastenAllowedWordSet);
+    const result = submitWortkasten(puzzle, state, input, wortkastenAllowedWords);
     if (!result.ok) {
       const meta = { difficulty: puzzle.difficulty, minimumMoves: puzzle.minimumMoves, moves: state.chain.length, moveIndex: state.chain.length, usedLetterCount: result.state ? coveredLetters(puzzle, result.state.chain) : progress, hintAdditions: 0, finalCoverage: progress, revealed: false };
       stats.recordRejectedGuess(result.reason, input, meta);
@@ -164,7 +164,7 @@ export default function WortkastenScreen() {
   }
 
   async function useHint() {
-    const next = applyHint(puzzle, state, wortkastenAllowedWords);
+    const next = applyHint(puzzle, state);
     if (next === state) return setMessage("Für diese Kette ist gerade kein Hinweis verfügbar.");
     startStats();
     let source = "earned";

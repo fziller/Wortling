@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { applyHint, coveredLetters, createWortkastenState, submitWortkasten, sideOf } from "./engine";
-import { wortkastenAllowedWordSet } from "./content";
+import { wortkastenAllowedWords } from "./content";
 import type { WortkastenPuzzle } from "./types";
 
 const puzzle: WortkastenPuzzle = {
@@ -54,11 +54,11 @@ describe("Wortkasten engine", () => {
       sides: [["a", "e", "i"], ["c", "g", "r"], ["b", "n", "t"], ["f", "h", "k"]],
       solutionWords: ["abartig", "gackern", "nach", "hangar", "referat"], minimumMoves: 3, difficulty: "medium",
     };
-    expect(wortkastenAllowedWordSet.has("bach")).toBe(true);
-    expect(submitWortkasten(bachPuzzle, createWortkastenState(bachPuzzle), "bach", wortkastenAllowedWordSet).ok).toBe(true);
+    expect(wortkastenAllowedWords).toContain("bach");
+    expect(submitWortkasten(bachPuzzle, createWortkastenState(bachPuzzle), "bach", wortkastenAllowedWords).ok).toBe(true);
   });
   it("adds an extending word as hint", () => {
-    const result = applyHint(puzzle, createWortkastenState(puzzle), puzzle.solutionWords);
+    const result = applyHint(puzzle, createWortkastenState(puzzle));
     expect(result.chain).toEqual(["adgj"]);
   });
   it("canonical chain covers 12 unique letters and wins", () => {
