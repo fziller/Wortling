@@ -12,19 +12,12 @@ describe("Wortkasten generator invariants", () => {
       expect(new Set(all).size).toBe(12);
     }
   });
-  it("solution words exist in allowed words", () => {
-    for (const p of generatedWortkastenPuzzles) {
-      for (const w of p.solutionWords) {
-        expect(p.allowedWords).toContain(w);
-      }
-    }
-  });
   it("stores a valid winning canonical chain", () => {
     for (const source of generatedWortkastenPuzzles) {
       const puzzle = { ...source, version: 1 } as unknown as WortkastenPuzzle;
       let state = createWortkastenState(puzzle);
       for (const word of puzzle.solutionWords) {
-        const result = submitWortkasten(puzzle, state, word);
+        const result = submitWortkasten(puzzle, state, word, new Set(puzzle.solutionWords));
         expect(result.ok).toBe(true);
         if (result.ok) state = result.state;
       }

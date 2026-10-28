@@ -8,7 +8,6 @@ export type WortkastenPuzzle = {
   id: string;
   version: number;
   sides: WortkastenSides;
-  allowedWords: readonly string[];
   solutionWords: readonly string[];
   minimumMoves: number;
   difficulty: WortkastenDifficulty;

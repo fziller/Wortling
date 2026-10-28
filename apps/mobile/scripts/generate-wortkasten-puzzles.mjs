@@ -129,14 +129,13 @@ for (const first of targets4_10) {
         if (!usedBoards.has(key)) {
           const sideByLetter = new Map(sides.flatMap((side, index) => side.map((letter) => [letter, index])));
           const candidates = allowed.filter((word) => validOnSides(word, sideByLetter));
-          const boardWords = [...new Set([...chain, ...candidates])].slice(0, 180);
-          if (boardWords.length >= 8) {
-            const moves = minimumMoves(boardWords, alphabet);
+          const solverWords = [...new Set([...chain, ...candidates.slice(0, 180)])];
+          if (solverWords.length >= 8) {
+            const moves = minimumMoves(solverWords, alphabet);
             if (moves && moves <= 6) {
               puzzles.push({
                 id: `wortkasten-${alphabet.join("")}-${boardKey(sides)}`,
                 sides,
-                allowedWords: boardWords.sort((a,b) => a.localeCompare(b,"de")),
                 solutionWords: [...chain],
                 minimumMoves: moves,
                 difficulty: moves <= 3 ? "easy" : moves <= 4 ? "medium" : "hard",
