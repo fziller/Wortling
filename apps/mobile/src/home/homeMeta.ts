@@ -8,6 +8,7 @@ export const homeOrder = [
   "galgenwort",
   "wortcode",
   "formwort",
+  "wortkasten",
   "wabenwort",
   "silbenmix",
   "wortleiter",
@@ -23,6 +24,7 @@ export const previewWords = {
   wortschmelzeTop: ["W", "A", "L", "Z", "E"],
   wortschmelzeBottom: ["Z", "E", "B", "R", "A"],
   wabenwort: ["A", "E", "M", "N", "R", "S", "T"],
+  wortkasten: ["W", "O", "R", "T"],
   silbenmix: ["BA", "NA", "NE"],
 } as const;
 
@@ -96,6 +98,13 @@ export const gameMeta = {
     description: "Sieben Buchstaben, viele Wörter.",
     rotate: "-1deg",
     tape: "topCenter",
+  },
+  wortkasten: {
+    color: tokens.gameAccent.wortkasten,
+    dot: tokens.gameAccent.wortkasten,
+    description: "Baue eine Wortkette um den Kasten.",
+    rotate: "1deg",
+    tape: "bottomRight",
   },
   silbenmix: {
     color: tokens.gameAccent.silbenmix,

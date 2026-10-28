@@ -141,6 +141,14 @@ export function GamePreview({ color, gameId }: GamePreviewProps) {
     );
   }
 
+  if (gameId === "wortkasten") {
+    return (
+      <View style={[styles.kastenPreview, { borderColor: color }]}>
+        {previewWords.wortkasten.map((letter, index) => <MiniTile active={index === 2} color={color} key={letter} label={letter} />)}
+      </View>
+    );
+  }
+
   return (
     <View style={styles.leiterPreview}>
       <View style={styles.leiterRow}>{previewWords.wortleiterTop.map((letter) => <MiniTile key={letter} label={letter} />)}</View>
@@ -328,6 +336,17 @@ const styles = StyleSheet.create({
     height: 40,
     position: "absolute",
     width: 36,
+  },
+  kastenPreview: {
+    alignItems: "center",
+    borderRadius: 14,
+    borderWidth: 2,
+    flexDirection: "row",
+    gap: 8,
+    justifyContent: "center",
+    marginTop: 24,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
   shapeTile: {
     alignItems: "center",
