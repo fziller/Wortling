@@ -5,7 +5,7 @@ import path from "node:path";
 import readline from "node:readline";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
-import { classifyWord, isTargetApproved, loadEnglishWords, loadReviewOverrides } from "./pipeline/word-review.mjs";
+import { classifyWord, isTargetApproved, loadEnglishWords, loadReviewOverrides, loadWordBlocklist } from "./pipeline/word-review.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -70,6 +70,7 @@ const germanInfoPath = path.join(germanPosDir, "org/languagetool/resource/de/ger
 const posDumpPath = path.join(cacheDir, "german-pos-dump.txt");
 const englishFrequencyPath = path.join(cacheDir, "english-50k.txt");
 const reviewOverridesPath = path.resolve(scriptDir, "data/word-review-overrides.tsv");
+const blocklistPath = path.resolve(scriptDir, "data/word-blocklist.tsv");
 const reviewReportDir = path.resolve(scriptDir, "reports/word-review");
 const args = new Map(
   process.argv.slice(2).map((arg) => {
@@ -348,16 +349,17 @@ const initialSortedWords = Array.from(words).sort(collator.compare);
 // Build tiered targets from frequency data (SUBTLEX-DE via FrequencyWords) + morphology buckets.
 // "Better have than need": store zipf/tier/bucket for all words. Genitive already dropped in isAllowedPosTag.
 const { zipfMap, rankMap } = await loadZipfData();
-const [englishWords, reviewOverrides] = await Promise.all([
+const [englishWords, reviewOverrides, wordBlocklist] = await Promise.all([
   loadEnglishWords(englishFrequencyPath),
   loadReviewOverrides(reviewOverridesPath),
+  loadWordBlocklist(blocklistPath),
 ]);
 const reviewedWordMeta = initialSortedWords.map((word) => {
   const zipf = zipfMap.get(word) ?? 1.0;
   const tags = wordTags.get(word) ?? new Set();
   const bucket = classifyBucket(word, tags);
   const roundedZipf = Math.round(zipf * 100) / 100;
-  const review = classifyWord({ word, zipf: roundedZipf, germanRank: rankMap.get(word), englishWords, overrides: reviewOverrides });
+  const review = classifyWord({ word, zipf: roundedZipf, germanRank: rankMap.get(word), englishWords, overrides: reviewOverrides, blocklist: wordBlocklist });
   return { word, zipf: roundedZipf, germanRank: rankMap.get(word) ?? null, tier: getTier(zipf), bucket, review };
 });
 const allowedReviewedWordMeta = reviewedWordMeta.filter((item) => item.review.status !== "blocked");

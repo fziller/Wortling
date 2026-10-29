@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { classifyBucket } from "./pipeline/shared.mjs";
 import { fetchBioWords } from "./sources/bio.mjs";
+import { loadWordBlocklist, matchWordBlocklist } from "./pipeline/word-review.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const appDir = path.resolve(scriptDir, "..");
@@ -19,6 +20,10 @@ const collator = new Intl.Collator("de-DE", { sensitivity: "base" });
 const byLength = { 4: [], 5: [], 6: [], 7: [] };
 const allowedByLength = { 4: [], 5: [], 6: [], 7: [] };
 
+// Content-policy blocklist applies to the bio pack too (defensive: science words rarely
+// collide with insults, but the same gate keeps the pack consistent with the core lists).
+const bioBlocklist = await loadWordBlocklist(path.resolve(scriptDir, "data/word-blocklist.tsv"));
+
 for (const len of supportedLengths) {
   const raws = await fetchBioWords(len);
   const words = new Set();
@@ -30,10 +35,13 @@ for (const len of supportedLengths) {
     wordTags.get(w).add(r.tag);
   }
   // Filter genitive (shouldn't happen for BIO:BASE, but keep pipeline consistent)
+  // and drop anything the content policy blocks.
   const filtered = [...words].filter((w) => {
     const tags = wordTags.get(w);
     const bucket = classifyBucket(w, tags);
-    return bucket !== "genitive";
+    if (bucket === "genitive") return false;
+    if (matchWordBlocklist(w, bioBlocklist)) return false;
+    return true;
   });
   filtered.sort(collator.compare);
   byLength[len] = filtered;

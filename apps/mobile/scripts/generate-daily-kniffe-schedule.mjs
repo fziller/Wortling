@@ -70,6 +70,17 @@ const rows = process.env.DAILY_KNIFFE_REBUILD === "1" ? {} : readPublishedSchedu
 for (const [key, row] of Object.entries(rows)) {
   if (key > publishedThrough && row.scheduleVersion === 1) delete rows[key];
 }
+
+// Future rows whose answer is no longer in the current pool (e.g. removed by the
+// content-policy blocklist) must be re-drawn. Published dates stay immutable.
+const poolSets = new Map(Object.entries(pools).map(([length, words]) => [Number(length), new Set(words)]));
+for (const key of Object.keys(rows)) {
+  if (key <= publishedThrough) continue;
+  const row = rows[key];
+  const stale = row.puzzles.some((puzzle) => !poolSets.get(puzzle.wordLength)?.has(puzzle.answer));
+  if (stale) delete rows[key];
+}
+
 const recentAnswersByGame = new Map();
 
 for (const dateKey of Object.keys(rows).sort()) {
@@ -107,7 +118,7 @@ for (let cursor = new Date(start), day = 0; cursor <= end; cursor.setUTCDate(cur
       answer,
       wordLength,
       difficulty: difficulties[wordLength],
-      contentVersion: gameId === "worttreffer" ? 7 : gameId === "anagramm" ? 5 : 6,
+      contentVersion: gameId === "worttreffer" ? 8 : gameId === "anagramm" ? 6 : 7,
     };
   });
   rows[key] = { dateKey: key, scheduleVersion: key <= publishedThrough ? 1 : 2, puzzles };

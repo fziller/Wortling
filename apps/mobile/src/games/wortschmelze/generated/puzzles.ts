@@ -123,12 +123,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "altarsch",
-      "left": "altar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "altarsen",
       "left": "altar",
       "right": "arsen",
@@ -291,42 +285,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ma"
     },
     {
-      "answer": "arschamp",
-      "left": "arsch",
-      "right": "champ",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschase",
-      "left": "arsch",
-      "right": "chase",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschemo",
-      "left": "arsch",
-      "right": "chemo",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschief",
-      "left": "arsch",
-      "right": "chief",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschili",
-      "left": "arsch",
-      "right": "chili",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschuck",
-      "left": "arsch",
-      "right": "chuck",
-      "overlap": "ch"
-    },
-    {
       "answer": "arsenorm",
       "left": "arsen",
       "right": "enorm",
@@ -450,12 +408,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "basaroma",
       "left": "basar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "basarsch",
-      "left": "basar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -876,12 +828,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "chemonat",
       "left": "chemo",
       "right": "monat",
-      "overlap": "mo"
-    },
-    {
-      "answer": "chemongo",
-      "left": "chemo",
-      "right": "mongo",
       "overlap": "mo"
     },
     {
@@ -3021,18 +2967,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "el"
     },
     {
-      "answer": "kackebab",
-      "left": "kacke",
-      "right": "kebab",
-      "overlap": "ke"
-    },
-    {
-      "answer": "kackelch",
-      "left": "kacke",
-      "right": "kelch",
-      "overlap": "ke"
-    },
-    {
       "answer": "käfigitt",
       "left": "käfig",
       "right": "igitt",
@@ -3342,12 +3276,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "kleideal",
       "left": "kleid",
       "right": "ideal",
-      "overlap": "id"
-    },
-    {
-      "answer": "kleidiot",
-      "left": "kleid",
-      "right": "idiot",
       "overlap": "id"
     },
     {
@@ -4269,12 +4197,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "st"
     },
     {
-      "answer": "mekkacke",
-      "left": "mekka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "mekkakao",
       "left": "mekka",
       "right": "kakao",
@@ -4425,12 +4347,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ul"
     },
     {
-      "answer": "mokkacke",
-      "left": "mokka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "mokkakao",
       "left": "mokka",
       "right": "kakao",
@@ -4513,12 +4429,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "mönch",
       "right": "chuck",
       "overlap": "ch"
-    },
-    {
-      "answer": "mongolem",
-      "left": "mongo",
-      "right": "golem",
-      "overlap": "go"
     },
     {
       "answer": "mosessay",
@@ -4686,12 +4596,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "notaroma",
       "left": "notar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "notarsch",
-      "left": "notar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -5163,12 +5067,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "pilarsch",
-      "left": "pilar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "pilarsen",
       "left": "pilar",
       "right": "arsen",
@@ -5610,12 +5508,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "radaroma",
       "left": "radar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "radarsch",
-      "left": "radar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -6414,12 +6306,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "sogaroma",
       "left": "sogar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "sogarsch",
-      "left": "sogar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -7479,12 +7365,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "vikarsch",
-      "left": "vikar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "vikarsen",
       "left": "vikar",
       "right": "arsen",
@@ -7689,12 +7569,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "le"
     },
     {
-      "answer": "wodkacke",
-      "left": "wodka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "wodkakao",
       "left": "wodka",
       "right": "kakao",
@@ -7789,12 +7663,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "zebra",
       "right": "raven",
       "overlap": "ra"
-    },
-    {
-      "answer": "zirkacke",
-      "left": "zirka",
-      "right": "kacke",
-      "overlap": "ka"
     },
     {
       "answer": "zirkakao",
@@ -8213,12 +8081,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "altarsch",
-      "left": "altar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "altarsen",
       "left": "altar",
       "right": "arsen",
@@ -8477,42 +8339,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ma"
     },
     {
-      "answer": "arschamp",
-      "left": "arsch",
-      "right": "champ",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschase",
-      "left": "arsch",
-      "right": "chase",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschemo",
-      "left": "arsch",
-      "right": "chemo",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschief",
-      "left": "arsch",
-      "right": "chief",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschili",
-      "left": "arsch",
-      "right": "chili",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschuck",
-      "left": "arsch",
-      "right": "chuck",
-      "overlap": "ch"
-    },
-    {
       "answer": "arsenorm",
       "left": "arsen",
       "right": "enorm",
@@ -8666,12 +8492,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "basaroma",
       "left": "basar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "basarsch",
-      "left": "basar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -9542,12 +9362,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "chemonat",
       "left": "chemo",
       "right": "monat",
-      "overlap": "mo"
-    },
-    {
-      "answer": "chemongo",
-      "left": "chemo",
-      "right": "mongo",
       "overlap": "mo"
     },
     {
@@ -14033,18 +13847,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "el"
     },
     {
-      "answer": "kackebab",
-      "left": "kacke",
-      "right": "kebab",
-      "overlap": "ke"
-    },
-    {
-      "answer": "kackelch",
-      "left": "kacke",
-      "right": "kelch",
-      "overlap": "ke"
-    },
-    {
       "answer": "käfigitt",
       "left": "käfig",
       "right": "igitt",
@@ -14528,12 +14330,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "kleideal",
       "left": "kleid",
       "right": "ideal",
-      "overlap": "id"
-    },
-    {
-      "answer": "kleidiot",
-      "left": "kleid",
-      "right": "idiot",
       "overlap": "id"
     },
     {
@@ -17027,12 +16823,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "st"
     },
     {
-      "answer": "mekkacke",
-      "left": "mekka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "mekkakao",
       "left": "mekka",
       "right": "kakao",
@@ -17201,12 +16991,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ul"
     },
     {
-      "answer": "mokkacke",
-      "left": "mokka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "mokkakao",
       "left": "mokka",
       "right": "kakao",
@@ -17295,12 +17079,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "mönch",
       "right": "chuck",
       "overlap": "ch"
-    },
-    {
-      "answer": "mongolem",
-      "left": "mongo",
-      "right": "golem",
-      "overlap": "go"
     },
     {
       "answer": "mosessay",
@@ -17486,12 +17264,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "notaroma",
       "left": "notar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "notarsch",
-      "left": "notar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -18149,12 +17921,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "pilarsch",
-      "left": "pilar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "pilarsen",
       "left": "pilar",
       "right": "arsen",
@@ -18698,12 +18464,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "radaroma",
       "left": "radar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "radarsch",
-      "left": "radar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -20549,12 +20309,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "sogarsch",
-      "left": "sogar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "sogarsen",
       "left": "sogar",
       "right": "arsen",
@@ -21929,12 +21683,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "vikarsch",
-      "left": "vikar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "vikarsen",
       "left": "vikar",
       "right": "arsen",
@@ -22715,12 +22463,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "st"
     },
     {
-      "answer": "wodkacke",
-      "left": "wodka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "wodkakao",
       "left": "wodka",
       "right": "kakao",
@@ -22899,12 +22641,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "zebra",
       "right": "raven",
       "overlap": "ra"
-    },
-    {
-      "answer": "zirkacke",
-      "left": "zirka",
-      "right": "kacke",
-      "overlap": "ka"
     },
     {
       "answer": "zirkakao",
@@ -23875,12 +23611,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "altarsch",
-      "left": "altar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "altarsen",
       "left": "altar",
       "right": "arsen",
@@ -24637,66 +24367,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ma"
     },
     {
-      "answer": "arschamp",
-      "left": "arsch",
-      "right": "champ",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschase",
-      "left": "arsch",
-      "right": "chase",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschemo",
-      "left": "arsch",
-      "right": "chemo",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschief",
-      "left": "arsch",
-      "right": "chief",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschili",
-      "left": "arsch",
-      "right": "chili",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschill",
-      "left": "arsch",
-      "right": "chill",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschlor",
-      "left": "arsch",
-      "right": "chlor",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschrom",
-      "left": "arsch",
-      "right": "chrom",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschuck",
-      "left": "arsch",
-      "right": "chuck",
-      "overlap": "ch"
-    },
-    {
-      "answer": "arschunk",
-      "left": "arsch",
-      "right": "chunk",
-      "overlap": "ch"
-    },
-    {
       "answer": "arsendet",
       "left": "arsen",
       "right": "endet",
@@ -25216,12 +24886,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "basaroma",
       "left": "basar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "basarsch",
-      "left": "basar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -29839,12 +29503,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "mo"
     },
     {
-      "answer": "chemongo",
-      "left": "chemo",
-      "right": "mongo",
-      "overlap": "mo"
-    },
-    {
       "answer": "chemoped",
       "left": "chemo",
       "right": "moped",
@@ -31150,12 +30808,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "dinaroma",
       "left": "dinar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "dinarsch",
-      "left": "dinar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -40510,12 +40162,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "gebaroma",
       "left": "gebar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "gebarsch",
-      "left": "gebar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -51745,144 +51391,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "el"
     },
     {
-      "answer": "kackacke",
-      "left": "kacka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackahle",
-      "left": "kacka",
-      "right": "kahle",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackajak",
-      "left": "kacka",
-      "right": "kajak",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackakao",
-      "left": "kacka",
-      "right": "kakao",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackalte",
-      "left": "kacka",
-      "right": "kalte",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackamel",
-      "left": "kacka",
-      "right": "kamel",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackamin",
-      "left": "kacka",
-      "right": "kamin",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackampf",
-      "left": "kacka",
-      "right": "kampf",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackamst",
-      "left": "kacka",
-      "right": "kamst",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackanal",
-      "left": "kacka",
-      "right": "kanal",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackappa",
-      "left": "kacka",
-      "right": "kappa",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackappt",
-      "left": "kacka",
-      "right": "kappt",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackarat",
-      "left": "kacka",
-      "right": "karat",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackarma",
-      "left": "kacka",
-      "right": "karma",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackauen",
-      "left": "kacka",
-      "right": "kauen",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackaufe",
-      "left": "kacka",
-      "right": "kaufe",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackauft",
-      "left": "kacka",
-      "right": "kauft",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackaust",
-      "left": "kacka",
-      "right": "kaust",
-      "overlap": "ka"
-    },
-    {
-      "answer": "kackebab",
-      "left": "kacke",
-      "right": "kebab",
-      "overlap": "ke"
-    },
-    {
-      "answer": "kackehrt",
-      "left": "kacke",
-      "right": "kehrt",
-      "overlap": "ke"
-    },
-    {
-      "answer": "kackelch",
-      "left": "kacke",
-      "right": "kelch",
-      "overlap": "ke"
-    },
-    {
-      "answer": "kackenne",
-      "left": "kacke",
-      "right": "kenne",
-      "overlap": "ke"
-    },
-    {
-      "answer": "kackennt",
-      "left": "kacke",
-      "right": "kennt",
-      "overlap": "ke"
-    },
-    {
       "answer": "käfigitt",
       "left": "käfig",
       "right": "igitt",
@@ -54202,12 +53710,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "kleideal",
       "left": "kleid",
       "right": "ideal",
-      "overlap": "id"
-    },
-    {
-      "answer": "kleidiot",
-      "left": "kleid",
-      "right": "idiot",
       "overlap": "id"
     },
     {
@@ -62083,12 +61585,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "lunarsch",
-      "left": "lunar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "lunarsen",
       "left": "lunar",
       "right": "arsen",
@@ -64009,18 +63505,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "st"
     },
     {
-      "answer": "mekkacka",
-      "left": "mekka",
-      "right": "kacka",
-      "overlap": "ka"
-    },
-    {
-      "answer": "mekkacke",
-      "left": "mekka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "mekkahle",
       "left": "mekka",
       "right": "kahle",
@@ -65251,18 +64735,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "et"
     },
     {
-      "answer": "mokkacka",
-      "left": "mokka",
-      "right": "kacka",
-      "overlap": "ka"
-    },
-    {
-      "answer": "mokkacke",
-      "left": "mokka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "mokkahle",
       "left": "mokka",
       "right": "kahle",
@@ -65495,18 +64967,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "mönch",
       "right": "chunk",
       "overlap": "ch"
-    },
-    {
-      "answer": "mongolem",
-      "left": "mongo",
-      "right": "golem",
-      "overlap": "go"
-    },
-    {
-      "answer": "mongouda",
-      "left": "mongo",
-      "right": "gouda",
-      "overlap": "go"
     },
     {
       "answer": "mopedles",
@@ -67513,12 +66973,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "notarsch",
-      "left": "notar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "notarsen",
       "left": "notar",
       "right": "arsen",
@@ -67567,21 +67021,15 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ig"
     },
     {
-      "answer": "nützebra",
-      "left": "nütze",
-      "right": "zebra",
-      "overlap": "ze"
-    },
-    {
       "answer": "nutzebra",
       "left": "nutze",
       "right": "zebra",
       "overlap": "ze"
     },
     {
-      "answer": "nützehrt",
+      "answer": "nützebra",
       "left": "nütze",
-      "right": "zehrt",
+      "right": "zebra",
       "overlap": "ze"
     },
     {
@@ -67591,9 +67039,9 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ze"
     },
     {
-      "answer": "nützeige",
+      "answer": "nützehrt",
       "left": "nütze",
-      "right": "zeige",
+      "right": "zehrt",
       "overlap": "ze"
     },
     {
@@ -67603,9 +67051,9 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ze"
     },
     {
-      "answer": "nützeigt",
+      "answer": "nützeige",
       "left": "nütze",
-      "right": "zeigt",
+      "right": "zeige",
       "overlap": "ze"
     },
     {
@@ -67615,9 +67063,9 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ze"
     },
     {
-      "answer": "nützerrt",
+      "answer": "nützeigt",
       "left": "nütze",
-      "right": "zerrt",
+      "right": "zeigt",
       "overlap": "ze"
     },
     {
@@ -67627,14 +67075,20 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ze"
     },
     {
-      "answer": "nützeugt",
+      "answer": "nützerrt",
       "left": "nütze",
-      "right": "zeugt",
+      "right": "zerrt",
       "overlap": "ze"
     },
     {
       "answer": "nutzeugt",
       "left": "nutze",
+      "right": "zeugt",
+      "overlap": "ze"
+    },
+    {
+      "answer": "nützeugt",
+      "left": "nütze",
       "right": "zeugt",
       "overlap": "ze"
     },
@@ -69475,12 +68929,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "pilarsch",
-      "left": "pilar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "pilarsen",
       "left": "pilar",
       "right": "arsen",
@@ -69503,336 +68951,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "pirat",
       "right": "atmet",
       "overlap": "at"
-    },
-    {
-      "answer": "pisstaat",
-      "left": "pisst",
-      "right": "staat",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstach",
-      "left": "pisst",
-      "right": "stach",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstahl",
-      "left": "pisst",
-      "right": "stahl",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstall",
-      "left": "pisst",
-      "right": "stall",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstamm",
-      "left": "pisst",
-      "right": "stamm",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstand",
-      "left": "pisst",
-      "right": "stand",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstank",
-      "left": "pisst",
-      "right": "stank",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstarb",
-      "left": "pisst",
-      "right": "starb",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstark",
-      "left": "pisst",
-      "right": "stark",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstarr",
-      "left": "pisst",
-      "right": "starr",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstatt",
-      "left": "pisst",
-      "right": "statt",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstaub",
-      "left": "pisst",
-      "right": "staub",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstaut",
-      "left": "pisst",
-      "right": "staut",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissteak",
-      "left": "pisst",
-      "right": "steak",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissteck",
-      "left": "pisst",
-      "right": "steck",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstehe",
-      "left": "pisst",
-      "right": "stehe",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissteht",
-      "left": "pisst",
-      "right": "steht",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissteif",
-      "left": "pisst",
-      "right": "steif",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissteig",
-      "left": "pisst",
-      "right": "steig",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissteil",
-      "left": "pisst",
-      "right": "steil",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstein",
-      "left": "pisst",
-      "right": "stein",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstell",
-      "left": "pisst",
-      "right": "stell",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstern",
-      "left": "pisst",
-      "right": "stern",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstets",
-      "left": "pisst",
-      "right": "stets",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstich",
-      "left": "pisst",
-      "right": "stich",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstieg",
-      "left": "pisst",
-      "right": "stieg",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstiel",
-      "left": "pisst",
-      "right": "stiel",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstier",
-      "left": "pisst",
-      "right": "stier",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstift",
-      "left": "pisst",
-      "right": "stift",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstill",
-      "left": "pisst",
-      "right": "still",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstimm",
-      "left": "pisst",
-      "right": "stimm",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstirb",
-      "left": "pisst",
-      "right": "stirb",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstock",
-      "left": "pisst",
-      "right": "stock",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstoff",
-      "left": "pisst",
-      "right": "stoff",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstolz",
-      "left": "pisst",
-      "right": "stolz",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstopf",
-      "left": "pisst",
-      "right": "stopf",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstopp",
-      "left": "pisst",
-      "right": "stopp",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstöre",
-      "left": "pisst",
-      "right": "störe",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstört",
-      "left": "pisst",
-      "right": "stört",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstoss",
-      "left": "pisst",
-      "right": "stoss",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstout",
-      "left": "pisst",
-      "right": "stout",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstrip",
-      "left": "pisst",
-      "right": "strip",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstroh",
-      "left": "pisst",
-      "right": "stroh",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstrom",
-      "left": "pisst",
-      "right": "strom",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstück",
-      "left": "pisst",
-      "right": "stück",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstuhl",
-      "left": "pisst",
-      "right": "stuhl",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstumm",
-      "left": "pisst",
-      "right": "stumm",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstunk",
-      "left": "pisst",
-      "right": "stunk",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstunt",
-      "left": "pisst",
-      "right": "stunt",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissture",
-      "left": "pisst",
-      "right": "sture",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissturm",
-      "left": "pisst",
-      "right": "sturm",
-      "overlap": "st"
-    },
-    {
-      "answer": "pissturz",
-      "left": "pisst",
-      "right": "sturz",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstürz",
-      "left": "pisst",
-      "right": "stürz",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstuss",
-      "left": "pisst",
-      "right": "stuss",
-      "overlap": "st"
-    },
-    {
-      "answer": "pisstütz",
-      "left": "pisst",
-      "right": "stütz",
-      "overlap": "st"
     },
     {
       "answer": "pokalarm",
@@ -70319,12 +69437,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "prior",
       "right": "orten",
       "overlap": "or"
-    },
-    {
-      "answer": "profickt",
-      "left": "profi",
-      "right": "fickt",
-      "overlap": "fi"
     },
     {
       "answer": "profiele",
@@ -71752,12 +70864,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "radaroma",
       "left": "radar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "radarsch",
-      "left": "radar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -76729,21 +75835,15 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "te"
     },
     {
-      "answer": "sähendet",
-      "left": "sähen",
-      "right": "endet",
-      "overlap": "en"
-    },
-    {
       "answer": "sahendet",
       "left": "sahen",
       "right": "endet",
       "overlap": "en"
     },
     {
-      "answer": "sähengem",
+      "answer": "sähendet",
       "left": "sähen",
-      "right": "engem",
+      "right": "endet",
       "overlap": "en"
     },
     {
@@ -76753,9 +75853,9 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "en"
     },
     {
-      "answer": "sähenges",
+      "answer": "sähengem",
       "left": "sähen",
-      "right": "enges",
+      "right": "engem",
       "overlap": "en"
     },
     {
@@ -76765,9 +75865,9 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "en"
     },
     {
-      "answer": "sähenorm",
+      "answer": "sähenges",
       "left": "sähen",
-      "right": "enorm",
+      "right": "enges",
       "overlap": "en"
     },
     {
@@ -76777,14 +75877,20 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "en"
     },
     {
-      "answer": "sähenzym",
+      "answer": "sähenorm",
       "left": "sähen",
-      "right": "enzym",
+      "right": "enorm",
       "overlap": "en"
     },
     {
       "answer": "sahenzym",
       "left": "sahen",
+      "right": "enzym",
+      "overlap": "en"
+    },
+    {
+      "answer": "sähenzym",
+      "left": "sähen",
       "right": "enzym",
       "overlap": "en"
     },
@@ -81073,12 +80179,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "sogarsch",
-      "left": "sogar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "sogarsen",
       "left": "sogar",
       "right": "arsen",
@@ -81767,336 +80867,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "spare",
       "right": "rette",
       "overlap": "re"
-    },
-    {
-      "answer": "spastaat",
-      "left": "spast",
-      "right": "staat",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastach",
-      "left": "spast",
-      "right": "stach",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastahl",
-      "left": "spast",
-      "right": "stahl",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastall",
-      "left": "spast",
-      "right": "stall",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastamm",
-      "left": "spast",
-      "right": "stamm",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastand",
-      "left": "spast",
-      "right": "stand",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastank",
-      "left": "spast",
-      "right": "stank",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastarb",
-      "left": "spast",
-      "right": "starb",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastark",
-      "left": "spast",
-      "right": "stark",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastarr",
-      "left": "spast",
-      "right": "starr",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastatt",
-      "left": "spast",
-      "right": "statt",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastaub",
-      "left": "spast",
-      "right": "staub",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastaut",
-      "left": "spast",
-      "right": "staut",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasteak",
-      "left": "spast",
-      "right": "steak",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasteck",
-      "left": "spast",
-      "right": "steck",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastehe",
-      "left": "spast",
-      "right": "stehe",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasteht",
-      "left": "spast",
-      "right": "steht",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasteif",
-      "left": "spast",
-      "right": "steif",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasteig",
-      "left": "spast",
-      "right": "steig",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasteil",
-      "left": "spast",
-      "right": "steil",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastein",
-      "left": "spast",
-      "right": "stein",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastell",
-      "left": "spast",
-      "right": "stell",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastern",
-      "left": "spast",
-      "right": "stern",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastets",
-      "left": "spast",
-      "right": "stets",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastich",
-      "left": "spast",
-      "right": "stich",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastieg",
-      "left": "spast",
-      "right": "stieg",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastiel",
-      "left": "spast",
-      "right": "stiel",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastier",
-      "left": "spast",
-      "right": "stier",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastift",
-      "left": "spast",
-      "right": "stift",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastill",
-      "left": "spast",
-      "right": "still",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastimm",
-      "left": "spast",
-      "right": "stimm",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastirb",
-      "left": "spast",
-      "right": "stirb",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastock",
-      "left": "spast",
-      "right": "stock",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastoff",
-      "left": "spast",
-      "right": "stoff",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastolz",
-      "left": "spast",
-      "right": "stolz",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastopf",
-      "left": "spast",
-      "right": "stopf",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastopp",
-      "left": "spast",
-      "right": "stopp",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastöre",
-      "left": "spast",
-      "right": "störe",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastört",
-      "left": "spast",
-      "right": "stört",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastoss",
-      "left": "spast",
-      "right": "stoss",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastout",
-      "left": "spast",
-      "right": "stout",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastrip",
-      "left": "spast",
-      "right": "strip",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastroh",
-      "left": "spast",
-      "right": "stroh",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastrom",
-      "left": "spast",
-      "right": "strom",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastück",
-      "left": "spast",
-      "right": "stück",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastuhl",
-      "left": "spast",
-      "right": "stuhl",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastumm",
-      "left": "spast",
-      "right": "stumm",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastunk",
-      "left": "spast",
-      "right": "stunk",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastunt",
-      "left": "spast",
-      "right": "stunt",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasture",
-      "left": "spast",
-      "right": "sture",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasturm",
-      "left": "spast",
-      "right": "sturm",
-      "overlap": "st"
-    },
-    {
-      "answer": "spasturz",
-      "left": "spast",
-      "right": "sturz",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastürz",
-      "left": "spast",
-      "right": "stürz",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastuss",
-      "left": "spast",
-      "right": "stuss",
-      "overlap": "st"
-    },
-    {
-      "answer": "spastütz",
-      "left": "spast",
-      "right": "stütz",
-      "overlap": "st"
     },
     {
       "answer": "speedles",
@@ -88033,12 +86803,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ar"
     },
     {
-      "answer": "ungarsch",
-      "left": "ungar",
-      "right": "arsch",
-      "overlap": "ar"
-    },
-    {
       "answer": "ungarsen",
       "left": "ungar",
       "right": "arsen",
@@ -88624,12 +87388,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "vikaroma",
       "left": "vikar",
       "right": "aroma",
-      "overlap": "ar"
-    },
-    {
-      "answer": "vikarsch",
-      "left": "vikar",
-      "right": "arsch",
       "overlap": "ar"
     },
     {
@@ -93187,18 +91945,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "st"
     },
     {
-      "answer": "wodkacka",
-      "left": "wodka",
-      "right": "kacka",
-      "overlap": "ka"
-    },
-    {
-      "answer": "wodkacke",
-      "left": "wodka",
-      "right": "kacke",
-      "overlap": "ka"
-    },
-    {
       "answer": "wodkahle",
       "left": "wodka",
       "right": "kahle",
@@ -94709,18 +93455,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "ziehe",
       "right": "hexer",
       "overlap": "he"
-    },
-    {
-      "answer": "zirkacka",
-      "left": "zirka",
-      "right": "kacka",
-      "overlap": "ka"
-    },
-    {
-      "answer": "zirkacke",
-      "left": "zirka",
-      "right": "kacke",
-      "overlap": "ka"
     },
     {
       "answer": "zirkahle",

@@ -74,7 +74,50 @@ export async function loadReviewOverrides(filePath) {
   return decisions;
 }
 
-export function classifyWord({ word, zipf, germanRank, englishWords, overrides }) {
+// Content-policy blocklist: insults, slurs, vulgarity. Loaded from word-blocklist.tsv.
+// Terms are normalized with the same normalizeWord as gameplay words, so a natural-German
+// term like "miststück" matches the stored "miststuck" (ß->ss) and vice versa.
+// Returns null when the word is clean, else { scope, term, category } for the report.
+export async function loadWordBlocklist(filePath) {
+  const substrings = []; // [{ term, category }] — substring terms, checked with .includes()
+  const exact = new Map(); // normalized term -> category
+  if (!(await exists(filePath))) return { substrings, exact };
+
+  const lines = (await readFile(filePath, "utf8")).split("\n");
+  for (const line of lines) {
+    if (!line.trim() || line.startsWith("#") || line.startsWith("term\t")) continue;
+    const [rawTerm, scope, category = "", note = ""] = line.split("\t");
+    const term = normalizeWord(rawTerm);
+    if (!term || !["substring", "exact"].includes(scope)) {
+      throw new Error(`Invalid word-blocklist entry in ${filePath}. Expected term<TAB>substring|exact<TAB>category<TAB>note, got: ${line}`);
+    }
+    if (scope === "exact") {
+      exact.set(term, category || "content policy");
+    } else {
+      substrings.push({ term, category: category || "content policy" });
+    }
+  }
+  return { substrings, exact };
+}
+
+// Match a normalized gameplay word against the content-policy blocklist.
+// Returns null (clean) or { scope, term, category }.
+export function matchWordBlocklist(word, blocklist) {
+  if (!blocklist) return null;
+  const w = normalizeWord(word);
+  const exactCategory = blocklist.exact.get(w);
+  if (exactCategory) return { scope: "exact", term: w, category: exactCategory };
+  for (const { term, category } of blocklist.substrings) {
+    if (w.includes(term)) return { scope: "substring", term, category };
+  }
+  return null;
+}
+
+export function classifyWord({ word, zipf, germanRank, englishWords, overrides, blocklist }) {
+  // Content policy wins over manual overrides: a blocked word is never gameplay vocabulary.
+  const blocked = matchWordBlocklist(word, blocklist);
+  if (blocked) return { status: "blocked", reason: `content policy (${blocked.category}: ${blocked.term})` };
+
   const override = overrides.get(word)?.decision ?? null;
   if (override === "block") return { status: "blocked", reason: "manual block" };
   if (override === "keep-target") return { status: "keep-target", reason: "manual keep-target" };

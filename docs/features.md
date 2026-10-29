@@ -14,6 +14,7 @@ Wortkniff is an offline-first German word-game app. It provides short daily puzz
   - **Erweitert:** Klassisch plus plurals and conjugated verbs.
   - **Hart:** Erweitert plus participles, subjunctive forms, imperatives, and inflected adjectives. Genitive-only forms are never targets.
 - Core targets use static German word lists and SUBTLEX-DE frequency tiers. English-only and ambiguous German/English matches are blocked unless a developer explicitly restores them; this also applies to Wabenwort's curated words and hints. The classic pool uses a Zipf-frequency threshold of 2.9 for five- to eight-letter words and 2.2 for four-letter words so Wortleiter stays connected.
+- Insults, racial and ableist slurs, and crass vulgarism are removed from every game's word data by a central content-policy blocklist (`apps/mobile/scripts/data/word-blocklist.tsv`), applied at import time across targets and allowed guesses. Identity terms (e.g. schwul, lesbe, trans) and legitimate everyday vocabulary are intentionally kept.
 - The current Biologie word pack exists in the content pipeline, but is not yet presented as an active player option.
 
 ## Game modes

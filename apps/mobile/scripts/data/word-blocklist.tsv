@@ -1,0 +1,96 @@
+term	scope	category	note
+# Content policy — remove insults, slurs and vulgarity from all gameplay word data.
+#
+# scope=substring  matches any word CONTAINING the term (catches inflections + compounds).
+# scope=exact      matches only the whole word. Used where substring would hit innocent words:
+#                    "spast" -> nusspaste/epispastikum, "arsch" -> barsch/marsche,
+#                    "hur"   -> joghurt/hurra,           "piss"  -> spissen/tapisserie,
+#                    "schlampe" -> tischlampe,           "mohr"  -> mohrrübe/mohrenfalter,
+#                    "mistst" -> miststapel,             "debil" -> ardebil/debilität.
+# Terms are normalized on load (lowercase, ß->ss), so write natural German here.
+#
+# Intentionally NOT blocked:
+#   - identity terms (schwul, lesbe, trans) — identities, not insults
+#   - legit everyday/animal words (esel, kamel, affe, lauch, zecke, schwein, nase,
+#     krank, sinnlos, dumm/dumme, opfer, klotz) — several are also mild insults
+#     in context but are valid German vocabulary.
+#
+# Accepted rare false positives (substring collateral, documented on purpose):
+#   "neger"  -> sühnegericht (act of atonement)
+#   "idiot"  -> idiotikon (Schweizer Idiotikon, a dictionary)
+#   "krüppel"-> verkrüppeln (to deform; still ableist, so blocking is fine)
+#
+# --- Disability-based insults ---
+spast	exact	disability	Spast — ableist insult
+spasti	exact	disability	Spasti — ableist insult
+spasten	exact	disability	Spasten — ableist insult (plural)
+spastik	exact	disability	Spastik — ableist insult
+spastiker	exact	disability	Spastiker — ableist insult
+spastikerin	exact	disability	Spastikerin — ableist insult
+spastisch	exact	disability	Spastisch — ableist insult
+missgeburt	substring	disability	Missgeburt/Missgeburten — insult implying birth defect
+mongo	substring	disability	Mongo/Mongole/Mongolen/Mongoloid — Down-syndrom slur
+krüppel	substring	disability	Krüppel/Krüppelhaft — ableist insult
+debil	exact	disability	Debil — ableist insult (keeps legit "debilität", city "ardebil")
+debile	exact	disability	Debile — ableist insult
+grenzdebil	exact	disability	Grenzdebil — ableist insult
+imbezill	exact	disability	Imbezill — ableist insult
+imbecill	exact	disability	Imbecill — ableist insult (alt spelling)
+schwachkopf	substring	insult	Schwachkopf — insult
+schwachsinn	substring	insult	Schwachsinn — insult
+# --- Ethnic / racial slurs ---
+neger	substring	slur	Neger/Negerkuss/Negerkind — racial slur (rare false positive: sühnegericht)
+mohr	exact	slur	Mohr — racial slur (keeps "mohrrübe"=Möhre, "mohrenfalter")
+mohren	exact	slur	Mohren — racial slur (plural of Mohr)
+mohrin	exact	slur	Mohrin — racial slur
+mohrenkopf	exact	slur	Mohrenkopf — racial slur (chocolate treat)
+kanake	substring	slur	Kanake — ethnic slur
+schwuchtel	substring	slur	Schwuchtel/Schwuchtelig — homophobic slur
+# --- Sexual / gendered insults ---
+fick	substring	vulgar	Fick/Ficken/Fickt — vulgar
+fotze	substring	vulgar	Fotze/Fotzen — vulgar
+nutte	substring	vulgar	Nutte/Nutten — insult
+schlampe	exact	sexual	Schlampe — insult (substring would hit "tischlampe"/"verschlampen")
+schlampen	exact	sexual	Schlampe(n) — insult
+schlampig	exact	sexual	Schlampig — insult
+schlampige	exact	sexual	Schlampige — insult
+hure	exact	sexual	Hure — insult (substring would hit "joghurt"/"hurra"/"schurke")
+huren	exact	sexual	Hure(n) — insult
+hurensohn	substring	sexual	Hurensohn — insult
+hurenkind	substring	sexual	Hurenkind — insult
+arsch	exact	vulgar	Arsch — vulgar (substring would hit "barsch"/"marsche"/"harsch")
+arschloch	substring	vulgar	Arschloch — insult
+arschgeige	substring	vulgar	Arschgeige — insult
+arschbombe	substring	vulgar	Arschbombe — vulgar
+arschkarte	substring	vulgar	Arschkarte — vulgar
+arschtritt	exact	vulgar	Arschtritt — vulgar (substring would hit "marschtritt")
+arschbacke	substring	vulgar	Arschbacke — vulgar
+arschwisch	substring	vulgar	Arschwisch — vulgar
+arschkalte	substring	vulgar	Arschkalte — vulgar
+arschleder	substring	vulgar	Arschleder — vulgar
+wichser	substring	vulgar	Wichser — vulgar insult
+tramp	exact	sexual	Tramp — insult (keeps "trampolin")
+piesacken	substring	insult	Piesacken — to harass/bully
+# --- Feces / bathroom vulgarity ---
+kack	substring	vulgar	Kacke/Kacken/Kackwurst — vulgar
+scheiss	substring	vulgar	Scheiß(e)/Scheiße — vulgar
+pisse	exact	vulgar	Pisse — vulgar (substring would hit "spissen"/"tapisserie")
+pissen	exact	vulgar	Pissen — vulgar
+pisser	exact	vulgar	Pisser — vulgar
+pisst	exact	vulgar	Pisst — vulgar
+verpiss	substring	vulgar	Verpiss(dich) — vulgar
+drecksau	exact	insult	Drecksau — insult
+miststück	exact	insult	Miststück — insult (keeps "miststapel"/"miststock")
+mistkerl	exact	insult	Mistkerl — insult
+mistvieh	exact	insult	Mistvieh — insult
+mistdreck	exact	insult	Mistdreck — insult
+# --- General insults ---
+idiot	substring	insult	Idiot/Vollidiot/Fachidiot — insult (rare false positive: idiotikon)
+trottel	substring	insult	Trottel/Trottelig — insult
+dummkopf	substring	insult	Dummkopf — insult
+vollpfosten	substring	insult	Vollpfosten — insult
+bastard	exact	insult	Bastard — insult (keeps botanic "bastardieren")
+bastarde	exact	insult	Bastard(e) — insult
+bastarden	exact	insult	Bastard(en) — insult
+versager	substring	insult	Versager/Versagerin — insult
+penner	substring	insult	Penner/Pennerin — insult

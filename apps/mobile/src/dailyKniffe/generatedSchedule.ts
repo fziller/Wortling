@@ -2252,36 +2252,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2027-01-05": {
-    "dateKey": "2027-01-05",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2027-01-05:worttreffer",
-        "answer": "kacke",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2027-01-05:formwort",
-        "answer": "charme",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2027-01-05:wortcode",
-        "answer": "monopol",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2027-01-06": {
     "dateKey": "2027-01-06",
     "scheduleVersion": 2,
@@ -2788,36 +2758,6 @@ export const dailyKniffSchedule = {
         "answer": "fossil",
         "wordLength": 6,
         "difficulty": "medium",
-        "contentVersion": 6
-      }
-    ]
-  },
-  "2027-01-23": {
-    "dateKey": "2027-01-23",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2027-01-23:galgenwort",
-        "answer": "dixie",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2027-01-23:worttreffer",
-        "answer": "kacken",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2027-01-23:formwort",
-        "answer": "gedicht",
-        "wordLength": 7,
-        "difficulty": "hard",
         "contentVersion": 6
       }
     ]
@@ -7622,36 +7562,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2027-07-03": {
-    "dateKey": "2027-07-03",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2027-07-03:wortcode",
-        "answer": "bastard",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2027-07-03:galgenwort",
-        "answer": "basar",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2027-07-03:anagramm",
-        "answer": "abflug",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 5
-      }
-    ]
-  },
   "2027-07-04": {
     "dateKey": "2027-07-04",
     "scheduleVersion": 2,
@@ -8912,36 +8822,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2027-08-15": {
-    "dateKey": "2027-08-15",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2027-08-15:formwort",
-        "answer": "kacke",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2027-08-15:anagramm",
-        "answer": "unfair",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 5
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2027-08-15:wortcode",
-        "answer": "logisch",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2027-08-16": {
     "dateKey": "2027-08-16",
     "scheduleVersion": 2,
@@ -10199,36 +10079,6 @@ export const dailyKniffSchedule = {
         "wordLength": 7,
         "difficulty": "hard",
         "contentVersion": 5
-      }
-    ]
-  },
-  "2027-09-27": {
-    "dateKey": "2027-09-27",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2027-09-27:worttreffer",
-        "answer": "spasti",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2027-09-27:formwort",
-        "answer": "appetit",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2027-09-27:wortcode",
-        "answer": "pilar",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
       }
     ]
   },
@@ -13412,36 +13262,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2028-01-12": {
-    "dateKey": "2028-01-12",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2028-01-12:formwort",
-        "answer": "legal",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2028-01-12:anagramm",
-        "answer": "kaviar",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 5
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2028-01-12:wortcode",
-        "answer": "trottel",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2028-01-13": {
     "dateKey": "2028-01-13",
     "scheduleVersion": 2,
@@ -15688,36 +15508,6 @@ export const dailyKniffSchedule = {
         "answer": "beisein",
         "wordLength": 7,
         "difficulty": "hard",
-        "contentVersion": 6
-      }
-    ]
-  },
-  "2028-03-28": {
-    "dateKey": "2028-03-28",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2028-03-28:galgenwort",
-        "answer": "umfang",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2028-03-28:worttreffer",
-        "answer": "oftmals",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2028-03-28:formwort",
-        "answer": "mongo",
-        "wordLength": 5,
-        "difficulty": "easy",
         "contentVersion": 6
       }
     ]
@@ -18842,36 +18632,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2028-07-11": {
-    "dateKey": "2028-07-11",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2028-07-11:galgenwort",
-        "answer": "porter",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2028-07-11:worttreffer",
-        "answer": "merkmal",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2028-07-11:formwort",
-        "answer": "mongo",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2028-07-12": {
     "dateKey": "2028-07-12",
     "scheduleVersion": 2,
@@ -19292,36 +19052,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2028-07-26": {
-    "dateKey": "2028-07-26",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2028-07-26:galgenwort",
-        "answer": "kacken",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2028-07-26:worttreffer",
-        "answer": "militär",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2028-07-26:formwort",
-        "answer": "klima",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2028-07-27": {
     "dateKey": "2028-07-27",
     "scheduleVersion": 2,
@@ -19468,66 +19198,6 @@ export const dailyKniffSchedule = {
         "answer": "unschön",
         "wordLength": 7,
         "difficulty": "hard",
-        "contentVersion": 6
-      }
-    ]
-  },
-  "2028-08-01": {
-    "dateKey": "2028-08-01",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2028-08-01:wortcode",
-        "answer": "matsch",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2028-08-01:galgenwort",
-        "answer": "schmutz",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2028-08-01:anagramm",
-        "answer": "mongo",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 5
-      }
-    ]
-  },
-  "2028-08-02": {
-    "dateKey": "2028-08-02",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2028-08-02:worttreffer",
-        "answer": "allzeit",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2028-08-02:formwort",
-        "answer": "arsch",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2028-08-02:wortcode",
-        "answer": "helium",
-        "wordLength": 6,
-        "difficulty": "medium",
         "contentVersion": 6
       }
     ]
@@ -22502,36 +22172,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2028-11-10": {
-    "dateKey": "2028-11-10",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2028-11-10:worttreffer",
-        "answer": "basar",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2028-11-10:formwort",
-        "answer": "puzzle",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2028-11-10:wortcode",
-        "answer": "wichser",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2028-11-11": {
     "dateKey": "2028-11-11",
     "scheduleVersion": 2,
@@ -22888,36 +22528,6 @@ export const dailyKniffSchedule = {
         "answer": "süchtig",
         "wordLength": 7,
         "difficulty": "hard",
-        "contentVersion": 6
-      }
-    ]
-  },
-  "2028-11-23": {
-    "dateKey": "2028-11-23",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2028-11-23:galgenwort",
-        "answer": "sketch",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2028-11-23:worttreffer",
-        "answer": "gefährt",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2028-11-23:formwort",
-        "answer": "mongo",
-        "wordLength": 5,
-        "difficulty": "easy",
         "contentVersion": 6
       }
     ]
@@ -23969,36 +23579,6 @@ export const dailyKniffSchedule = {
         "wordLength": 7,
         "difficulty": "hard",
         "contentVersion": 6
-      }
-    ]
-  },
-  "2028-12-29": {
-    "dateKey": "2028-12-29",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2028-12-29:wortcode",
-        "answer": "unklar",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2028-12-29:galgenwort",
-        "answer": "bastard",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2028-12-29:anagramm",
-        "answer": "frack",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 5
       }
     ]
   },
@@ -25109,36 +24689,6 @@ export const dailyKniffSchedule = {
         "wordLength": 6,
         "difficulty": "medium",
         "contentVersion": 7
-      }
-    ]
-  },
-  "2029-02-05": {
-    "dateKey": "2029-02-05",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2029-02-05:formwort",
-        "answer": "arsch",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2029-02-05:anagramm",
-        "answer": "sander",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 5
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2029-02-05:wortcode",
-        "answer": "fetisch",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
       }
     ]
   },
@@ -29462,66 +29012,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2029-06-30": {
-    "dateKey": "2029-06-30",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2029-06-30:formwort",
-        "answer": "castor",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2029-06-30:anagramm",
-        "answer": "ordinär",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 5
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2029-06-30:wortcode",
-        "answer": "kacke",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      }
-    ]
-  },
-  "2029-07-01": {
-    "dateKey": "2029-07-01",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2029-07-01:galgenwort",
-        "answer": "papagei",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2029-07-01:worttreffer",
-        "answer": "trost",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2029-07-01:formwort",
-        "answer": "kacken",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2029-07-02": {
     "dateKey": "2029-07-02",
     "scheduleVersion": 2,
@@ -29609,36 +29099,6 @@ export const dailyKniffSchedule = {
         "wordLength": 6,
         "difficulty": "medium",
         "contentVersion": 7
-      }
-    ]
-  },
-  "2029-07-05": {
-    "dateKey": "2029-07-05",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2029-07-05:formwort",
-        "answer": "kacke",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2029-07-05:anagramm",
-        "answer": "benzin",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 5
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2029-07-05:wortcode",
-        "answer": "stinkig",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
       }
     ]
   },
@@ -30569,36 +30029,6 @@ export const dailyKniffSchedule = {
         "wordLength": 5,
         "difficulty": "easy",
         "contentVersion": 6
-      }
-    ]
-  },
-  "2029-08-06": {
-    "dateKey": "2029-08-06",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2029-08-06:wortcode",
-        "answer": "masseur",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2029-08-06:galgenwort",
-        "answer": "mongo",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2029-08-06:anagramm",
-        "answer": "muslim",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 5
       }
     ]
   },
@@ -32878,6 +32308,576 @@ export const dailyKniffSchedule = {
         "answer": "haustür",
         "wordLength": 7,
         "difficulty": "hard",
+        "contentVersion": 6
+      }
+    ]
+  },
+  "2027-01-05": {
+    "dateKey": "2027-01-05",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2027-01-05:worttreffer",
+        "answer": "alibi",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2027-01-05:formwort",
+        "answer": "spital",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2027-01-05:wortcode",
+        "answer": "gestein",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2027-01-23": {
+    "dateKey": "2027-01-23",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2027-01-23:galgenwort",
+        "answer": "spatz",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2027-01-23:worttreffer",
+        "answer": "wermut",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2027-01-23:formwort",
+        "answer": "wütende",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2027-07-03": {
+    "dateKey": "2027-07-03",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2027-07-03:wortcode",
+        "answer": "vorüber",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2027-07-03:galgenwort",
+        "answer": "krake",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2027-07-03:anagramm",
+        "answer": "gewand",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 6
+      }
+    ]
+  },
+  "2027-08-15": {
+    "dateKey": "2027-08-15",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2027-08-15:formwort",
+        "answer": "kleid",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2027-08-15:anagramm",
+        "answer": "yankee",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 6
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2027-08-15:wortcode",
+        "answer": "joghurt",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2027-09-27": {
+    "dateKey": "2027-09-27",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2027-09-27:worttreffer",
+        "answer": "weekly",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2027-09-27:formwort",
+        "answer": "stamper",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2027-09-27:wortcode",
+        "answer": "caddy",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-01-12": {
+    "dateKey": "2028-01-12",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2028-01-12:formwort",
+        "answer": "janus",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2028-01-12:anagramm",
+        "answer": "mörser",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 6
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2028-01-12:wortcode",
+        "answer": "konzert",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-03-28": {
+    "dateKey": "2028-03-28",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2028-03-28:galgenwort",
+        "answer": "eifrig",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2028-03-28:worttreffer",
+        "answer": "torpedo",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2028-03-28:formwort",
+        "answer": "loyal",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-07-11": {
+    "dateKey": "2028-07-11",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2028-07-11:galgenwort",
+        "answer": "delfin",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2028-07-11:worttreffer",
+        "answer": "falltür",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2028-07-11:formwort",
+        "answer": "retro",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-07-26": {
+    "dateKey": "2028-07-26",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2028-07-26:galgenwort",
+        "answer": "cookie",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2028-07-26:worttreffer",
+        "answer": "diskret",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2028-07-26:formwort",
+        "answer": "blatt",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-08-01": {
+    "dateKey": "2028-08-01",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2028-08-01:wortcode",
+        "answer": "klapse",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2028-08-01:galgenwort",
+        "answer": "korsett",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2028-08-01:anagramm",
+        "answer": "zirka",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 6
+      }
+    ]
+  },
+  "2028-08-02": {
+    "dateKey": "2028-08-02",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2028-08-02:worttreffer",
+        "answer": "tonfall",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2028-08-02:formwort",
+        "answer": "kraut",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2028-08-02:wortcode",
+        "answer": "iraner",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-11-10": {
+    "dateKey": "2028-11-10",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2028-11-10:worttreffer",
+        "answer": "jeher",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2028-11-10:formwort",
+        "answer": "fieber",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2028-11-10:wortcode",
+        "answer": "stickig",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-11-23": {
+    "dateKey": "2028-11-23",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2028-11-23:galgenwort",
+        "answer": "sprech",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2028-11-23:worttreffer",
+        "answer": "ehepaar",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2028-11-23:formwort",
+        "answer": "markt",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-12-29": {
+    "dateKey": "2028-12-29",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2028-12-29:wortcode",
+        "answer": "gratis",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2028-12-29:galgenwort",
+        "answer": "phalanx",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2028-12-29:anagramm",
+        "answer": "massa",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 6
+      }
+    ]
+  },
+  "2029-02-05": {
+    "dateKey": "2029-02-05",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2029-02-05:formwort",
+        "answer": "radon",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2029-02-05:anagramm",
+        "answer": "cowboy",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 6
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2029-02-05:wortcode",
+        "answer": "kapitol",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2029-06-30": {
+    "dateKey": "2029-06-30",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2029-06-30:formwort",
+        "answer": "zünder",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2029-06-30:anagramm",
+        "answer": "kränken",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 6
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2029-06-30:wortcode",
+        "answer": "uralt",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2029-07-01": {
+    "dateKey": "2029-07-01",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2029-07-01:galgenwort",
+        "answer": "prophet",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2029-07-01:worttreffer",
+        "answer": "stroh",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2029-07-01:formwort",
+        "answer": "gesang",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2029-07-05": {
+    "dateKey": "2029-07-05",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2029-07-05:formwort",
+        "answer": "fuhre",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2029-07-05:anagramm",
+        "answer": "newton",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 6
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2029-07-05:wortcode",
+        "answer": "einfall",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2029-08-06": {
+    "dateKey": "2029-08-06",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2029-08-06:wortcode",
+        "answer": "minivan",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2029-08-06:galgenwort",
+        "answer": "exakt",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2029-08-06:anagramm",
+        "answer": "prärie",
+        "wordLength": 6,
+        "difficulty": "medium",
         "contentVersion": 6
       }
     ]

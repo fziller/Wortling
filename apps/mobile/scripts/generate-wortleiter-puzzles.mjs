@@ -8,7 +8,7 @@ const args = new Map(process.argv.slice(2).map((arg) => {
   return [key, value];
 }));
 const generatedDir = path.resolve(appDir, "src/games/wortleiter/generated");
-const version = Number(args.get("version") ?? 7);
+const version = Number(args.get("version") ?? 8);
 const WORD_LENGTH = 4;
 
 // Familiar words players recognise as start/end points. The graph itself is the

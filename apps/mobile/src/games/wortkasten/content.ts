@@ -4,7 +4,7 @@ import type { WortkastenPuzzle } from "./types";
 import { generatedWortkastenAllowedWords, generatedWortkastenHintWordRanges } from "./generated/allowedWords";
 import { generatedWortkastenPuzzles } from "./generated/puzzles";
 
-export const WORTKASTEN_CONTENT_VERSION = 2;
+export const WORTKASTEN_CONTENT_VERSION = 3;
 
 // Build-time filtered from the complete 4–12-letter dictionary. It contains
 // every dictionary word that fits at least one shipped board, avoiding a 5 MB

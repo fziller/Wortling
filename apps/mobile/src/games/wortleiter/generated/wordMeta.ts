@@ -855,15 +855,15 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "bäbe",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "babe",
     "zipf": 4.14,
     "tier": "easy",
+    "bucket": "base"
+  },
+  {
+    "word": "bäbe",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "base"
   },
   {
@@ -1557,15 +1557,21 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "brat",
+    "zipf": 2.81,
+    "tier": "hard",
+    "bucket": "imperativ"
+  },
+  {
     "word": "brät",
     "zipf": 2.8,
     "tier": "hard",
     "bucket": "verb-finite"
   },
   {
-    "word": "brat",
-    "zipf": 2.81,
-    "tier": "hard",
+    "word": "brau",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "imperativ"
   },
   {
@@ -1573,12 +1579,6 @@ export const generatedWordMeta = [
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
-  },
-  {
-    "word": "brau",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "imperativ"
   },
   {
     "word": "brav",
@@ -1677,16 +1677,16 @@ export const generatedWordMeta = [
     "bucket": "konjunktiv"
   },
   {
-    "word": "bühl",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "buhl",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "imperativ"
+  },
+  {
+    "word": "bühl",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
   },
   {
     "word": "buht",
@@ -1743,15 +1743,15 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "bünt",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "bunt",
     "zipf": 3.27,
     "tier": "medium",
+    "bucket": "base"
+  },
+  {
+    "word": "bünt",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "base"
   },
   {
@@ -2547,16 +2547,16 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "düne",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "genitive"
-  },
-  {
     "word": "dune",
     "zipf": 2.82,
     "tier": "hard",
     "bucket": "base"
+  },
+  {
+    "word": "düne",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "genitive"
   },
   {
     "word": "dung",
@@ -3415,12 +3415,6 @@ export const generatedWordMeta = [
     "zipf": 2.86,
     "tier": "hard",
     "bucket": "base"
-  },
-  {
-    "word": "fick",
-    "zipf": 4.59,
-    "tier": "easy",
-    "bucket": "imperativ"
   },
   {
     "word": "fiel",
@@ -4509,16 +4503,16 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "güte",
-    "zipf": 4.83,
-    "tier": "easy",
-    "bucket": "genitive"
-  },
-  {
     "word": "gute",
     "zipf": 5.74,
     "tier": "easy",
     "bucket": "adj-flex"
+  },
+  {
+    "word": "güte",
+    "zipf": 4.83,
+    "tier": "easy",
+    "bucket": "genitive"
   },
   {
     "word": "gymi",
@@ -5115,16 +5109,16 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "höhe",
-    "zipf": 4.23,
-    "tier": "easy",
-    "bucket": "genitive"
-  },
-  {
     "word": "hohe",
     "zipf": 4.27,
     "tier": "easy",
     "bucket": "adj-flex"
+  },
+  {
+    "word": "höhe",
+    "zipf": 4.23,
+    "tier": "easy",
+    "bucket": "genitive"
   },
   {
     "word": "hohl",
@@ -5359,12 +5353,6 @@ export const generatedWordMeta = [
     "zipf": 3.66,
     "tier": "medium",
     "bucket": "imperativ"
-  },
-  {
-    "word": "hure",
-    "zipf": 4.49,
-    "tier": "easy",
-    "bucket": "genitive"
   },
   {
     "word": "hüst",
@@ -6399,15 +6387,15 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "klön",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "imperativ"
-  },
-  {
     "word": "klon",
     "zipf": 3.5,
     "tier": "medium",
+    "bucket": "imperativ"
+  },
+  {
+    "word": "klön",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "imperativ"
   },
   {
@@ -6435,13 +6423,13 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "knän",
+    "word": "knan",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
   },
   {
-    "word": "knan",
+    "word": "knän",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -6639,16 +6627,16 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "köte",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "kote",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "genitive"
+  },
+  {
+    "word": "köte",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
   },
   {
     "word": "kots",
@@ -7539,16 +7527,16 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "lüge",
-    "zipf": 4.67,
-    "tier": "easy",
-    "bucket": "genitive"
-  },
-  {
     "word": "luge",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "konjunktiv"
+  },
+  {
+    "word": "lüge",
+    "zipf": 4.67,
+    "tier": "easy",
+    "bucket": "genitive"
   },
   {
     "word": "lugt",
@@ -8121,12 +8109,6 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "mohr",
-    "zipf": 2.76,
-    "tier": "hard",
-    "bucket": "base"
-  },
-  {
     "word": "moin",
     "zipf": 3.34,
     "tier": "medium",
@@ -8169,19 +8151,13 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "möpp",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "mopp",
     "zipf": 3.05,
     "tier": "medium",
     "bucket": "imperativ"
   },
   {
-    "word": "möps",
+    "word": "möpp",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -8191,6 +8167,12 @@ export const generatedWordMeta = [
     "zipf": 2.74,
     "tier": "hard",
     "bucket": "imperativ"
+  },
+  {
+    "word": "möps",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
   },
   {
     "word": "mord",
@@ -8895,15 +8877,15 @@ export const generatedWordMeta = [
     "bucket": "adj-flex"
   },
   {
-    "word": "öden",
-    "zipf": 3.02,
-    "tier": "medium",
-    "bucket": "genitive"
-  },
-  {
     "word": "oden",
     "zipf": 1,
     "tier": "unknown",
+    "bucket": "genitive"
+  },
+  {
+    "word": "öden",
+    "zipf": 3.02,
+    "tier": "medium",
     "bucket": "genitive"
   },
   {
@@ -9855,15 +9837,15 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "pütt",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "putt",
     "zipf": 2.75,
     "tier": "hard",
+    "bucket": "base"
+  },
+  {
+    "word": "pütt",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "base"
   },
   {
@@ -9927,15 +9909,15 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "räbe",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "rabe",
     "zipf": 3.39,
     "tier": "medium",
+    "bucket": "base"
+  },
+  {
+    "word": "räbe",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "base"
   },
   {
@@ -10917,16 +10899,16 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "säue",
-    "zipf": 2.92,
-    "tier": "medium",
-    "bucket": "genitive"
-  },
-  {
     "word": "saue",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "konjunktiv"
+  },
+  {
+    "word": "säue",
+    "zipf": 2.92,
+    "tier": "medium",
+    "bucket": "genitive"
   },
   {
     "word": "sauf",
@@ -11493,15 +11475,15 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
-    "word": "spät",
-    "zipf": 5.39,
-    "tier": "easy",
-    "bucket": "base"
-  },
-  {
     "word": "spat",
     "zipf": 2.8,
     "tier": "hard",
+    "bucket": "base"
+  },
+  {
+    "word": "spät",
+    "zipf": 5.39,
+    "tier": "easy",
     "bucket": "base"
   },
   {
@@ -12105,13 +12087,13 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "töff",
+    "word": "toff",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
   },
   {
-    "word": "toff",
+    "word": "töff",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -12279,19 +12261,13 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
-    "word": "träf",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "traf",
     "zipf": 4.65,
     "tier": "easy",
     "bucket": "verb-finite"
   },
   {
-    "word": "träg",
+    "word": "träf",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -12301,6 +12277,12 @@ export const generatedWordMeta = [
     "zipf": 3.9,
     "tier": "easy",
     "bucket": "imperativ"
+  },
+  {
+    "word": "träg",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
   },
   {
     "word": "tran",
@@ -12489,15 +12471,15 @@ export const generatedWordMeta = [
     "bucket": "verb-finite"
   },
   {
-    "word": "tüte",
-    "zipf": 4.01,
-    "tier": "easy",
-    "bucket": "genitive"
-  },
-  {
     "word": "tute",
     "zipf": 1,
     "tier": "unknown",
+    "bucket": "genitive"
+  },
+  {
+    "word": "tüte",
+    "zipf": 4.01,
+    "tier": "easy",
     "bucket": "genitive"
   },
   {
@@ -13659,15 +13641,15 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
-    "word": "wüst",
-    "zipf": 2.69,
-    "tier": "hard",
-    "bucket": "base"
-  },
-  {
     "word": "wust",
     "zipf": 1,
     "tier": "unknown",
+    "bucket": "base"
+  },
+  {
+    "word": "wüst",
+    "zipf": 2.69,
+    "tier": "hard",
     "bucket": "base"
   },
   {

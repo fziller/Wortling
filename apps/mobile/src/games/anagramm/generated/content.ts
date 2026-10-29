@@ -354,7 +354,6 @@ export const generatedAnagrammTargetsByLength = {
     "mist",
     "mofa",
     "mohn",
-    "mohr",
     "moin",
     "mond",
     "moor",
@@ -482,8 +481,8 @@ export const generatedAnagrammTargetsByLength = {
     "soso",
     "sour",
     "spam",
-    "spät",
     "spat",
+    "spät",
     "stab",
     "star",
     "steg",
@@ -612,7 +611,6 @@ export const generatedAnagrammTargetsByLength = {
     "ärger",
     "ärmer",
     "aroma",
-    "arsch",
     "arsen",
     "artig",
     "audio",
@@ -804,7 +802,6 @@ export const generatedAnagrammTargetsByLength = {
     "hyäne",
     "hydra",
     "ideal",
-    "idiot",
     "igitt",
     "immer",
     "immun",
@@ -821,7 +818,6 @@ export const generatedAnagrammTargetsByLength = {
     "juice",
     "jumbo",
     "juwel",
-    "kacke",
     "käfig",
     "kakao",
     "kamel",
@@ -895,7 +891,6 @@ export const generatedAnagrammTargetsByLength = {
     "mokka",
     "monat",
     "mönch",
-    "mongo",
     "moped",
     "moses",
     "motel",
@@ -1276,7 +1271,6 @@ export const generatedAnagrammTargetsByLength = {
     "fettig",
     "feucht",
     "fiasko",
-    "ficker",
     "fieber",
     "fleiss",
     "format",
@@ -1419,7 +1413,6 @@ export const generatedAnagrammTargetsByLength = {
     "junior",
     "junkie",
     "jurist",
-    "kacken",
     "kadett",
     "kaffee",
     "kälter",
@@ -1531,8 +1524,8 @@ export const generatedAnagrammTargetsByLength = {
     "palast",
     "papier",
     "pardon",
-    "parfüm",
     "parfum",
+    "parfüm",
     "pascha",
     "passiv",
     "pastor",
@@ -1639,7 +1632,6 @@ export const generatedAnagrammTargetsByLength = {
     "soldat",
     "sonnig",
     "sozial",
-    "spasti",
     "specht",
     "sperma",
     "spinat",
@@ -1842,7 +1834,6 @@ export const generatedAnagrammTargetsByLength = {
     "barfuss",
     "bargeld",
     "barmann",
-    "bastard",
     "baujahr",
     "bauteil",
     "beamter",
@@ -2391,7 +2382,6 @@ export const generatedAnagrammTargetsByLength = {
     "travers",
     "triumph",
     "trocken",
-    "trottel",
     "tschüss",
     "tüchtig",
     "turnier",
@@ -2457,7 +2447,6 @@ export const generatedAnagrammTargetsByLength = {
     "weshalb",
     "western",
     "whiskey",
-    "wichser",
     "wichtig",
     "wieviel",
     "wirksam",
@@ -2628,13 +2617,11 @@ export const generatedAnagrammTargetsByLength = {
     "download",
     "dramatik",
     "draussen",
-    "drecksau",
     "drehbuch",
     "dreifach",
     "dreizack",
     "dreizehn",
     "drittens",
-    "dummkopf",
     "duplikat",
     "durchaus",
     "ebenbild",
@@ -2954,8 +2941,6 @@ export const generatedAnagrammTargetsByLength = {
     "mikrofon",
     "mindeste",
     "minigolf",
-    "mistkerl",
-    "mistvieh",
     "mitgehen",
     "mitglied",
     "mittwoch",
@@ -3193,7 +3178,6 @@ export const generatedAnagrammTargetsByLength = {
     "unwürdig",
     "ursprung",
     "vagabund",
-    "verfickt",
     "verflixt",
     "verlogen",
     "verwegen",
@@ -3627,7 +3611,6 @@ export const generatedAnagrammTargetsByPreset = {
       "mist",
       "mofa",
       "mohn",
-      "mohr",
       "moin",
       "mond",
       "moor",
@@ -3755,8 +3738,8 @@ export const generatedAnagrammTargetsByPreset = {
       "soso",
       "sour",
       "spam",
-      "spät",
       "spat",
+      "spät",
       "stab",
       "star",
       "steg",
@@ -3885,7 +3868,6 @@ export const generatedAnagrammTargetsByPreset = {
       "ärger",
       "ärmer",
       "aroma",
-      "arsch",
       "arsen",
       "artig",
       "audio",
@@ -4077,7 +4059,6 @@ export const generatedAnagrammTargetsByPreset = {
       "hyäne",
       "hydra",
       "ideal",
-      "idiot",
       "igitt",
       "immer",
       "immun",
@@ -4094,7 +4075,6 @@ export const generatedAnagrammTargetsByPreset = {
       "juice",
       "jumbo",
       "juwel",
-      "kacke",
       "käfig",
       "kakao",
       "kamel",
@@ -4168,7 +4148,6 @@ export const generatedAnagrammTargetsByPreset = {
       "mokka",
       "monat",
       "mönch",
-      "mongo",
       "moped",
       "moses",
       "motel",
@@ -4549,7 +4528,6 @@ export const generatedAnagrammTargetsByPreset = {
       "fettig",
       "feucht",
       "fiasko",
-      "ficker",
       "fieber",
       "fleiss",
       "format",
@@ -4692,7 +4670,6 @@ export const generatedAnagrammTargetsByPreset = {
       "junior",
       "junkie",
       "jurist",
-      "kacken",
       "kadett",
       "kaffee",
       "kälter",
@@ -4804,8 +4781,8 @@ export const generatedAnagrammTargetsByPreset = {
       "palast",
       "papier",
       "pardon",
-      "parfüm",
       "parfum",
+      "parfüm",
       "pascha",
       "passiv",
       "pastor",
@@ -4912,7 +4889,6 @@ export const generatedAnagrammTargetsByPreset = {
       "soldat",
       "sonnig",
       "sozial",
-      "spasti",
       "specht",
       "sperma",
       "spinat",
@@ -5115,7 +5091,6 @@ export const generatedAnagrammTargetsByPreset = {
       "barfuss",
       "bargeld",
       "barmann",
-      "bastard",
       "baujahr",
       "bauteil",
       "beamter",
@@ -5664,7 +5639,6 @@ export const generatedAnagrammTargetsByPreset = {
       "travers",
       "triumph",
       "trocken",
-      "trottel",
       "tschüss",
       "tüchtig",
       "turnier",
@@ -5730,7 +5704,6 @@ export const generatedAnagrammTargetsByPreset = {
       "weshalb",
       "western",
       "whiskey",
-      "wichser",
       "wichtig",
       "wieviel",
       "wirksam",
@@ -5901,13 +5874,11 @@ export const generatedAnagrammTargetsByPreset = {
       "download",
       "dramatik",
       "draussen",
-      "drecksau",
       "drehbuch",
       "dreifach",
       "dreizack",
       "dreizehn",
       "drittens",
-      "dummkopf",
       "duplikat",
       "durchaus",
       "ebenbild",
@@ -6227,8 +6198,6 @@ export const generatedAnagrammTargetsByPreset = {
       "mikrofon",
       "mindeste",
       "minigolf",
-      "mistkerl",
-      "mistvieh",
       "mitgehen",
       "mitglied",
       "mittwoch",
@@ -6466,7 +6435,6 @@ export const generatedAnagrammTargetsByPreset = {
       "unwürdig",
       "ursprung",
       "vagabund",
-      "verfickt",
       "verflixt",
       "verlogen",
       "verwegen",
@@ -6924,7 +6892,6 @@ export const generatedAnagrammTargetsByPreset = {
       "mist",
       "mofa",
       "mohn",
-      "mohr",
       "moin",
       "mond",
       "moor",
@@ -7066,8 +7033,8 @@ export const generatedAnagrammTargetsByPreset = {
       "soso",
       "sour",
       "spam",
-      "spät",
       "spat",
+      "spät",
       "stab",
       "star",
       "steg",
@@ -7216,7 +7183,6 @@ export const generatedAnagrammTargetsByPreset = {
       "ärger",
       "ärmer",
       "aroma",
-      "arsch",
       "arsen",
       "artig",
       "assen",
@@ -7446,7 +7412,6 @@ export const generatedAnagrammTargetsByPreset = {
       "hyäne",
       "hydra",
       "ideal",
-      "idiot",
       "igitt",
       "immer",
       "immun",
@@ -7465,7 +7430,6 @@ export const generatedAnagrammTargetsByPreset = {
       "juice",
       "jumbo",
       "juwel",
-      "kacke",
       "käfig",
       "kakao",
       "kamel",
@@ -7554,7 +7518,6 @@ export const generatedAnagrammTargetsByPreset = {
       "mokka",
       "monat",
       "mönch",
-      "mongo",
       "moped",
       "moses",
       "motel",
@@ -8038,8 +8001,6 @@ export const generatedAnagrammTargetsByPreset = {
       "fettig",
       "feucht",
       "fiasko",
-      "ficker",
-      "fickst",
       "fieber",
       "filmst",
       "fleiss",
@@ -8222,7 +8183,6 @@ export const generatedAnagrammTargetsByPreset = {
       "junior",
       "junkie",
       "jurist",
-      "kacken",
       "kadett",
       "kaffee",
       "kälter",
@@ -8366,8 +8326,8 @@ export const generatedAnagrammTargetsByPreset = {
       "palast",
       "papier",
       "pardon",
-      "parfüm",
       "parfum",
+      "parfüm",
       "pascha",
       "passiv",
       "pastor",
@@ -8497,7 +8457,6 @@ export const generatedAnagrammTargetsByPreset = {
       "sorgst",
       "sozial",
       "sparst",
-      "spasti",
       "specht",
       "sperma",
       "spinat",
@@ -8818,7 +8777,6 @@ export const generatedAnagrammTargetsByPreset = {
       "barfuss",
       "bargeld",
       "barmann",
-      "bastard",
       "baujahr",
       "bauteil",
       "beamter",
@@ -9538,7 +9496,6 @@ export const generatedAnagrammTargetsByPreset = {
       "trittst",
       "triumph",
       "trocken",
-      "trottel",
       "tschüss",
       "tüchtig",
       "tunneln",
@@ -9631,7 +9588,6 @@ export const generatedAnagrammTargetsByPreset = {
       "weshalb",
       "western",
       "whiskey",
-      "wichser",
       "wichtig",
       "wieviel",
       "wirksam",
@@ -9888,13 +9844,11 @@ export const generatedAnagrammTargetsByPreset = {
       "download",
       "dramatik",
       "draussen",
-      "drecksau",
       "drehbuch",
       "dreifach",
       "dreizack",
       "dreizehn",
       "drittens",
-      "dummkopf",
       "duplikat",
       "durchaus",
       "ebenbild",
@@ -10276,8 +10230,6 @@ export const generatedAnagrammTargetsByPreset = {
       "mikrofon",
       "mindeste",
       "minigolf",
-      "mistkerl",
-      "mistvieh",
       "mitgehen",
       "mitglied",
       "mitmacht",
@@ -10569,7 +10521,6 @@ export const generatedAnagrammTargetsByPreset = {
       "verbirgt",
       "verdirbt",
       "verfällt",
-      "verfickt",
       "verflixt",
       "vergibst",
       "verhielt",
@@ -10766,8 +10717,8 @@ export const generatedAnagrammTargetsByPreset = {
       "boxe",
       "boxt",
       "bram",
-      "brät",
       "brat",
+      "brät",
       "brav",
       "brei",
       "brie",
@@ -10898,7 +10849,6 @@ export const generatedAnagrammTargetsByPreset = {
       "fest",
       "fett",
       "fiat",
-      "fick",
       "fiel",
       "fies",
       "film",
@@ -11256,7 +11206,6 @@ export const generatedAnagrammTargetsByPreset = {
       "mofa",
       "möge",
       "mohn",
-      "mohr",
       "moin",
       "mond",
       "moor",
@@ -11485,8 +11434,8 @@ export const generatedAnagrammTargetsByPreset = {
       "sour",
       "spam",
       "spar",
-      "spät",
       "spat",
+      "spät",
       "spuk",
       "spul",
       "spül",
@@ -11717,7 +11666,6 @@ export const generatedAnagrammTargetsByPreset = {
       "ärmer",
       "armes",
       "aroma",
-      "arsch",
       "arsen",
       "artig",
       "assen",
@@ -12006,7 +11954,6 @@ export const generatedAnagrammTargetsByPreset = {
       "feind",
       "feine",
       "fesch",
-      "fickt",
       "fiele",
       "fiese",
       "filet",
@@ -12260,7 +12207,6 @@ export const generatedAnagrammTargetsByPreset = {
       "hyäne",
       "hydra",
       "ideal",
-      "idiot",
       "igitt",
       "immer",
       "immun",
@@ -12291,8 +12237,6 @@ export const generatedAnagrammTargetsByPreset = {
       "jumbo",
       "junge",
       "juwel",
-      "kacka",
-      "kacke",
       "käfig",
       "kahle",
       "kajak",
@@ -12527,7 +12471,6 @@ export const generatedAnagrammTargetsByPreset = {
       "molto",
       "monat",
       "mönch",
-      "mongo",
       "moped",
       "morse",
       "moses",
@@ -12580,8 +12523,8 @@ export const generatedAnagrammTargetsByPreset = {
       "notar",
       "nöten",
       "nötig",
-      "nütze",
       "nutze",
+      "nütze",
       "nutzt",
       "nützt",
       "nylon",
@@ -12627,7 +12570,6 @@ export const generatedAnagrammTargetsByPreset = {
       "pilar",
       "pilot",
       "pirat",
-      "pisst",
       "plagt",
       "plant",
       "platz",
@@ -12755,8 +12697,8 @@ export const generatedAnagrammTargetsByPreset = {
       "sacht",
       "sagst",
       "sagte",
-      "sähen",
       "sahen",
+      "sähen",
       "sahib",
       "sahst",
       "sakko",
@@ -12842,7 +12784,6 @@ export const generatedAnagrammTargetsByPreset = {
       "spare",
       "spart",
       "spass",
-      "spast",
       "spatz",
       "speck",
       "speed",
@@ -12984,7 +12925,6 @@ export const generatedAnagrammTargetsByPreset = {
       "tragt",
       "trägt",
       "trakt",
-      "tramp",
       "trank",
       "trans",
       "trapp",
@@ -13492,8 +13432,8 @@ export const generatedAnagrammTargetsByPreset = {
       "buddha",
       "budget",
       "büfett",
-      "büffet",
       "buffet",
+      "büffet",
       "bügeln",
       "bügelt",
       "bumsen",
@@ -13765,9 +13705,6 @@ export const generatedAnagrammTargetsByPreset = {
       "feuert",
       "feurig",
       "fiasko",
-      "ficker",
-      "fickst",
-      "fickte",
       "fieber",
       "fielen",
       "fielst",
@@ -13831,8 +13768,8 @@ export const generatedAnagrammTargetsByPreset = {
       "fühler",
       "fühlst",
       "fühlte",
-      "führen",
       "fuhren",
+      "führen",
       "führet",
       "fuhrst",
       "führst",
@@ -14196,7 +14133,6 @@ export const generatedAnagrammTargetsByPreset = {
       "junkie",
       "jurist",
       "kabeln",
-      "kacken",
       "kadett",
       "käfern",
       "kaffee",
@@ -14543,7 +14479,6 @@ export const generatedAnagrammTargetsByPreset = {
       "napalm",
       "neblig",
       "necken",
-      "negern",
       "nehmen",
       "neigte",
       "nektar",
@@ -14609,8 +14544,8 @@ export const generatedAnagrammTargetsByPreset = {
       "palast",
       "papier",
       "pardon",
-      "parfüm",
       "parfum",
+      "parfüm",
       "parken",
       "parkst",
       "parkte",
@@ -14645,7 +14580,6 @@ export const generatedAnagrammTargetsByPreset = {
       "pilzen",
       "pinken",
       "pinkle",
-      "pissen",
       "plakat",
       "plänen",
       "planet",
@@ -14798,8 +14732,8 @@ export const generatedAnagrammTargetsByPreset = {
       "rollte",
       "römern",
       "rookie",
-      "rösten",
       "rosten",
+      "rösten",
       "rostet",
       "rostig",
       "rückst",
@@ -14824,8 +14758,8 @@ export const generatedAnagrammTargetsByPreset = {
       "sabbat",
       "sabber",
       "sachte",
-      "säcken",
       "sacken",
+      "säcken",
       "sadist",
       "safran",
       "saftig",
@@ -14838,8 +14772,8 @@ export const generatedAnagrammTargetsByPreset = {
       "sammle",
       "sander",
       "sandte",
-      "sänfte",
       "sanfte",
+      "sänfte",
       "sangen",
       "saphir",
       "särgen",
@@ -14896,8 +14830,8 @@ export const generatedAnagrammTargetsByPreset = {
       "schnee",
       "schock",
       "schoko",
-      "schöne",
       "schone",
+      "schöne",
       "schont",
       "schopf",
       "schoss",
@@ -14915,8 +14849,8 @@ export const generatedAnagrammTargetsByPreset = {
       "schwer",
       "schwor",
       "schwör",
-      "schwül",
       "schwul",
+      "schwül",
       "schwur",
       "scotch",
       "segeln",
@@ -14988,7 +14922,6 @@ export const generatedAnagrammTargetsByPreset = {
       "sparen",
       "sparst",
       "sparte",
-      "spasti",
       "spätes",
       "specht",
       "speist",
@@ -15210,8 +15143,8 @@ export const generatedAnagrammTargetsByPreset = {
       "tröten",
       "trotzt",
       "trubel",
-      "trügen",
       "trugen",
+      "trügen",
       "trugst",
       "trumpf",
       "tschau",
@@ -15771,7 +15704,6 @@ export const generatedAnagrammTargetsByPreset = {
       "barmann",
       "bärtige",
       "basiert",
-      "bastard",
       "basteln",
       "bastelt",
       "baujahr",
@@ -16103,8 +16035,8 @@ export const generatedAnagrammTargetsByPreset = {
       "dachtet",
       "dämlich",
       "dämmert",
-      "dämpfen",
       "dampfen",
+      "dämpfen",
       "dämpfer",
       "dänisch",
       "dankbar",
@@ -16147,8 +16079,8 @@ export const generatedAnagrammTargetsByPreset = {
       "dörfern",
       "dossier",
       "drähten",
-      "drängen",
       "drangen",
+      "drängen",
       "drängst",
       "drängte",
       "dreckig",
@@ -16167,8 +16099,8 @@ export const generatedAnagrammTargetsByPreset = {
       "dröhnen",
       "drohten",
       "drollig",
-      "drücken",
       "drucken",
+      "drücken",
       "drücker",
       "drückst",
       "drückte",
@@ -16461,8 +16393,8 @@ export const generatedAnagrammTargetsByPreset = {
       "folgten",
       "foltert",
       "fordere",
-      "fördern",
       "fordern",
+      "fördern",
       "fordert",
       "fördert",
       "formell",
@@ -16499,8 +16431,8 @@ export const generatedAnagrammTargetsByPreset = {
       "fürchte",
       "fürwahr",
       "füttere",
-      "füttern",
       "futtern",
+      "füttern",
       "füttert",
       "gackern",
       "garstig",
@@ -16554,7 +16486,6 @@ export const generatedAnagrammTargetsByPreset = {
       "gefasst",
       "gefecht",
       "gefehlt",
-      "gefickt",
       "gefiele",
       "gefilde",
       "gefilmt",
@@ -17030,8 +16961,8 @@ export const generatedAnagrammTargetsByPreset = {
       "kitzlig",
       "klacken",
       "kläffen",
-      "klängen",
       "klangen",
+      "klängen",
       "klappte",
       "klatsch",
       "klauten",
@@ -17165,8 +17096,8 @@ export const generatedAnagrammTargetsByPreset = {
       "längere",
       "langsam",
       "längste",
-      "lästern",
       "lastern",
+      "lästern",
       "lästige",
       "latinum",
       "lauerte",
@@ -17244,8 +17175,8 @@ export const generatedAnagrammTargetsByPreset = {
       "lynchen",
       "machbar",
       "machete",
-      "mächten",
       "machten",
+      "mächten",
       "mächtig",
       "madison",
       "maestro",
@@ -17443,7 +17374,6 @@ export const generatedAnagrammTargetsByPreset = {
       "peanuts",
       "pegasus",
       "pendeln",
-      "pennern",
       "perfekt",
       "persien",
       "pervers",
@@ -17475,8 +17405,8 @@ export const generatedAnagrammTargetsByPreset = {
       "pitcher",
       "planten",
       "platsch",
-      "plätzen",
       "platzen",
+      "plätzen",
       "platzte",
       "plausch",
       "playboy",
@@ -17677,7 +17607,6 @@ export const generatedAnagrammTargetsByPreset = {
       "schaute",
       "scheich",
       "scheint",
-      "scheiss",
       "schekel",
       "schenkt",
       "scherst",
@@ -17757,8 +17686,8 @@ export const generatedAnagrammTargetsByPreset = {
       "schuhen",
       "schüren",
       "schurke",
-      "schütze",
       "schutze",
+      "schütze",
       "schützt",
       "schwach",
       "schwamm",
@@ -18084,7 +18013,6 @@ export const generatedAnagrammTargetsByPreset = {
       "tropfte",
       "trösten",
       "tröstet",
-      "trottel",
       "trotzen",
       "trotzig",
       "tschick",
@@ -18213,7 +18141,6 @@ export const generatedAnagrammTargetsByPreset = {
       "vermute",
       "vernahm",
       "verpass",
-      "verpiss",
       "verrate",
       "verriet",
       "versage",
@@ -18343,7 +18270,6 @@ export const generatedAnagrammTargetsByPreset = {
       "wettete",
       "whiskey",
       "wichsen",
-      "wichser",
       "wichtel",
       "wichtig",
       "wickeln",
@@ -18469,8 +18395,8 @@ export const generatedAnagrammTargetsByPreset = {
       "zusteht",
       "zutritt",
       "zuwachs",
-      "zwängen",
       "zwangen",
+      "zwängen",
       "zweifle",
       "zweigen",
       "zweimal",
@@ -18968,8 +18894,8 @@ export const generatedAnagrammTargetsByPreset = {
       "benommen",
       "benötige",
       "benötigt",
-      "benützen",
       "benutzen",
+      "benützen",
       "benutzte",
       "beordert",
       "bequemes",
@@ -19231,7 +19157,6 @@ export const generatedAnagrammTargetsByPreset = {
       "drauflos",
       "draussen",
       "dreckige",
-      "drecksau",
       "drehbuch",
       "dreifach",
       "dreizack",
@@ -19240,7 +19165,6 @@ export const generatedAnagrammTargetsByPreset = {
       "drittens",
       "drohende",
       "drückten",
-      "dummkopf",
       "duplikat",
       "durchaus",
       "durchzug",
@@ -19466,8 +19390,8 @@ export const generatedAnagrammTargetsByPreset = {
       "errettet",
       "erringen",
       "errungen",
-      "ersäufen",
       "ersaufen",
+      "ersäufen",
       "erschien",
       "erschlug",
       "erschoss",
@@ -20497,8 +20421,6 @@ export const generatedAnagrammTargetsByPreset = {
       "minigolf",
       "minimale",
       "minirock",
-      "mistkerl",
-      "mistvieh",
       "mitessen",
       "mitgeben",
       "mitgehen",
@@ -20846,7 +20768,6 @@ export const generatedAnagrammTargetsByPreset = {
       "scheidet",
       "scheinen",
       "scheinst",
-      "scheisst",
       "schenkst",
       "schenkte",
       "scherzen",
@@ -20967,8 +20888,8 @@ export const generatedAnagrammTargetsByPreset = {
       "schwingt",
       "schwirrt",
       "schwitzt",
-      "schwören",
       "schworen",
+      "schwören",
       "schwörst",
       "schwules",
       "sechsmal",
@@ -21172,8 +21093,8 @@ export const generatedAnagrammTargetsByPreset = {
       "taubheit",
       "tauchten",
       "tauglich",
-      "täuschen",
       "tauschen",
+      "täuschen",
       "tauschst",
       "täuschst",
       "tauschte",
@@ -21240,7 +21161,6 @@ export const generatedAnagrammTargetsByPreset = {
       "trommler",
       "tröstete",
       "trostlos",
-      "trotteln",
       "trugbild",
       "trümmern",
       "truthahn",
@@ -21396,7 +21316,6 @@ export const generatedAnagrammTargetsByPreset = {
       "verfasst",
       "verfault",
       "verfehlt",
-      "verfickt",
       "verfilmt",
       "verflixt",
       "verfolge",
@@ -21490,7 +21409,6 @@ export const generatedAnagrammTargetsByPreset = {
       "verpasst",
       "verpatzt",
       "verpetzt",
-      "verpisst",
       "verplant",
       "verputzt",
       "verraten",
@@ -21823,6 +21741,7 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "abst": [
       "abts",
+      "bast",
       "stab"
     ],
     "abtu": [
@@ -23060,9 +22979,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "hmno": [
       "mohn"
     ],
-    "hmor": [
-      "mohr"
-    ],
     "imno": [
       "moin"
     ],
@@ -23436,11 +23352,11 @@ export const generatedAnagrammSolutionsBySignature = {
     "amps": [
       "spam"
     ],
-    "äpst": [
-      "spät"
-    ],
     "apst": [
       "spat"
+    ],
+    "äpst": [
+      "spät"
     ],
     "estt": [
       "stet",
@@ -23873,11 +23789,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "aamor": [
       "aroma"
     ],
-    "achrs": [
-      "arsch",
-      "rasch",
-      "schar"
-    ],
     "aenrs": [
       "arsen",
       "rasen",
@@ -24272,7 +24183,6 @@ export const generatedAnagrammSolutionsBySignature = {
       "enger",
       "genre",
       "gerne",
-      "neger",
       "regen",
       "regne"
     ],
@@ -24644,9 +24554,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "adeil": [
       "ideal"
     ],
-    "diiot": [
-      "idiot"
-    ],
     "giitt": [
       "igitt"
     ],
@@ -24703,10 +24610,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "ejluw": [
       "juwel"
-    ],
-    "acekk": [
-      "kacke",
-      "kecak"
     ],
     "äfgik": [
       "käfig"
@@ -24948,9 +24851,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "chmnö": [
       "mönch"
-    ],
-    "gmnoo": [
-      "mongo"
     ],
     "demop": [
       "moped"
@@ -25199,6 +25099,10 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "achnr": [
       "ranch"
+    ],
+    "achrs": [
+      "rasch",
+      "schar"
     ],
     "aenrv": [
       "raven"
@@ -26303,9 +26207,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "afikos": [
       "fiasko"
     ],
-    "cefikr": [
-      "ficker"
-    ],
     "deefir": [
       "fieder",
       "friede"
@@ -26774,10 +26675,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "ijrstu": [
       "jurist"
     ],
-    "acekkn": [
-      "kacken",
-      "knacke"
-    ],
     "adektt": [
       "kadett"
     ],
@@ -27149,11 +27046,11 @@ export const generatedAnagrammSolutionsBySignature = {
     "adnopr": [
       "pardon"
     ],
-    "afmprü": [
-      "parfüm"
-    ],
     "afmpru": [
       "parfum"
+    ],
+    "afmprü": [
+      "parfüm"
     ],
     "anoprt": [
       "parton",
@@ -27164,10 +27061,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "aipssv": [
       "passiv"
-    ],
-    "aipsst": [
-      "pastis",
-      "spasti"
     ],
     "aoprst": [
       "pastor"
@@ -28148,9 +28041,6 @@ export const generatedAnagrammSolutionsBySignature = {
       "barmann",
       "mannbar"
     ],
-    "aabdrst": [
-      "bastard"
-    ],
     "aabhjru": [
       "baujahr"
     ],
@@ -28651,13 +28541,6 @@ export const generatedAnagrammSolutionsBySignature = {
       "ertönen",
       "tenören",
       "tönerne"
-    ],
-    "cehirsw": [
-      "erwisch",
-      "schwier",
-      "wichser",
-      "wirsche",
-      "wischer"
     ],
     "eeginss": [
       "essigen",
@@ -29237,10 +29120,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "abdlmor": [
       "lombard"
-    ],
-    "elorttt": [
-      "lottert",
-      "trottel"
     ],
     "efilruz": [
       "luzifer"
@@ -30738,9 +30617,6 @@ export const generatedAnagrammSolutionsBySignature = {
       "draussen",
       "sudaners"
     ],
-    "acdekrsu": [
-      "drecksau"
-    ],
     "bcdehhru": [
       "drehbuch",
       "herdbuch"
@@ -30761,9 +30637,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "deinrstt": [
       "drittens"
-    ],
-    "dfkmmopu": [
-      "dummkopf"
     ],
     "ddeklnnu": [
       "dunkelnd",
@@ -30898,7 +30771,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "cehissst": [
       "esstisch",
-      "scheisst",
       "schiesst",
       "schisset"
     ],
@@ -31823,12 +31695,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "fgiilmno": [
       "minigolf"
     ],
-    "eiklmrst": [
-      "mistkerl"
-    ],
-    "ehiimstv": [
-      "mistvieh"
-    ],
     "eeghimnt": [
       "mitgehen"
     ],
@@ -32516,9 +32382,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "eeinrstv": [
       "vereinst",
       "viertens"
-    ],
-    "cefikrtv": [
-      "verfickt"
     ],
     "efilrtvx": [
       "verflixt"

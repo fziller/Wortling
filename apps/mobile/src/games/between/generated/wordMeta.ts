@@ -1881,12 +1881,6 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "arsch",
-    "zipf": 5.2,
-    "tier": "easy",
-    "bucket": "base"
-  },
-  {
     "word": "arsen",
     "zipf": 3.15,
     "tier": "medium",
@@ -5997,12 +5991,6 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "debil",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "debüt",
     "zipf": 3.01,
     "tier": "medium",
@@ -9243,18 +9231,6 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "ficke",
-    "zipf": 3.48,
-    "tier": "medium",
-    "bucket": "genitive"
-  },
-  {
-    "word": "fickt",
-    "zipf": 3.9,
-    "tier": "easy",
-    "bucket": "imperativ"
-  },
-  {
     "word": "fidel",
     "zipf": 3.13,
     "tier": "medium",
@@ -10104,12 +10080,6 @@ export const generatedWordMeta = [
     "word": "fötus",
     "zipf": 3.37,
     "tier": "medium",
-    "bucket": "genitive"
-  },
-  {
-    "word": "fotze",
-    "zipf": 3.89,
-    "tier": "easy",
     "bucket": "genitive"
   },
   {
@@ -14367,12 +14337,6 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "huren",
-    "zipf": 3.92,
-    "tier": "easy",
-    "bucket": "genitive"
-  },
-  {
     "word": "huret",
     "zipf": 1,
     "tier": "unknown",
@@ -14557,12 +14521,6 @@ export const generatedWordMeta = [
     "zipf": 4.51,
     "tier": "easy",
     "bucket": "genitive"
-  },
-  {
-    "word": "idiot",
-    "zipf": 5,
-    "tier": "easy",
-    "bucket": "base"
   },
   {
     "word": "idole",
@@ -15438,18 +15396,6 @@ export const generatedWordMeta = [
     "word": "kabis",
     "zipf": 1,
     "tier": "unknown",
-    "bucket": "base"
-  },
-  {
-    "word": "kacka",
-    "zipf": 2.7,
-    "tier": "hard",
-    "bucket": "base"
-  },
-  {
-    "word": "kacke",
-    "zipf": 3.96,
-    "tier": "easy",
     "bucket": "base"
   },
   {
@@ -21897,12 +21843,6 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "mongo",
-    "zipf": 2.93,
-    "tier": "medium",
-    "bucket": "base"
-  },
-  {
     "word": "monom",
     "zipf": 1,
     "tier": "unknown",
@@ -22857,12 +22797,6 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "neger",
-    "zipf": 3.71,
-    "tier": "medium",
-    "bucket": "genitive"
-  },
-  {
     "word": "nehme",
     "zipf": 5.3,
     "tier": "easy",
@@ -23467,12 +23401,6 @@ export const generatedWordMeta = [
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
-  },
-  {
-    "word": "nutte",
-    "zipf": 4.23,
-    "tier": "easy",
-    "bucket": "genitive"
   },
   {
     "word": "nutze",
@@ -25123,18 +25051,6 @@ export const generatedWordMeta = [
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
-  },
-  {
-    "word": "pisse",
-    "zipf": 3.66,
-    "tier": "medium",
-    "bucket": "genitive"
-  },
-  {
-    "word": "pisst",
-    "zipf": 3.3,
-    "tier": "medium",
-    "bucket": "imperativ"
   },
   {
     "word": "piste",
@@ -30387,12 +30303,6 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
-    "word": "spast",
-    "zipf": 2.8,
-    "tier": "hard",
-    "bucket": "base"
-  },
-  {
     "word": "späte",
     "zipf": 3.2,
     "tier": "medium",
@@ -33067,12 +32977,6 @@ export const generatedWordMeta = [
     "zipf": 2.87,
     "tier": "hard",
     "bucket": "base"
-  },
-  {
-    "word": "tramp",
-    "zipf": 2.82,
-    "tier": "hard",
-    "bucket": "imperativ"
   },
   {
     "word": "träne",
