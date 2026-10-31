@@ -36,7 +36,7 @@ import { useFittedBoardMetrics } from "@/games/useFittedBoardMetrics";
 import { getWordTileLayout } from "@/games/wordTileLayout";
 import { useActiveTimer } from "@/hooks/useActiveTimer";
 import { BucketPreset } from "@/games/wordBuckets";
-import { getStoredOfficialOutcome, isStartedProgress, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
+import { getStoredOfficialOutcome, isRestorableRound, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { updateBadgeCount } from "@/notifications/badge";
 import { scheduleDailyReminder } from "@/notifications/scheduler";
@@ -110,12 +110,14 @@ export default function WortcodeScreen() {
     loadProgress<WortcodeState>("wortcode", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
-      officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
-      setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
+      officialOutcomeRef.current = undefined;
+      setContinuedAfterLoss(false);
       const restoredPuzzle = dailyScope && scheduledPuzzle
         ? createScheduledWortcodeGame(requestedDateKey, scheduledPuzzle).puzzle
         : restoreWortcodePuzzle(progress?.puzzle);
-      if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
+      if (restoredPuzzle && isRestorableRound(progress, restoredPuzzle.id)) {
+        officialOutcomeRef.current = getStoredOfficialOutcome(progress);
+        setContinuedAfterLoss(Boolean(progress.continuedAfterLoss && !progress.postLossCompletion));
         const nextGame = { dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state };
         setGame(nextGame);
         setState(progress.state);

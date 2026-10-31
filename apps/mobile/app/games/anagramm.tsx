@@ -35,7 +35,7 @@ import { selectionHaptic, successHaptic, warningHaptic } from "@/haptics";
 import { updateBadgeCount } from "@/notifications/badge";
 import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { rejectMessage } from "@/games/rejectMessages";
-import { getStoredOfficialOutcome, isStartedProgress, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
+import { getStoredOfficialOutcome, isRestorableRound, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
 
@@ -98,12 +98,14 @@ export default function AnagrammScreen() {
     loadProgress<AnagrammState>("anagramm", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
-      officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
-      setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
+      officialOutcomeRef.current = undefined;
+      setContinuedAfterLoss(false);
       const restoredPuzzle = dailyScope && scheduledPuzzle
         ? createScheduledAnagrammGame(requestedDateKey, scheduledPuzzle).puzzle
         : restoreAnagrammPuzzle(progress?.puzzle);
-      if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
+      if (restoredPuzzle && isRestorableRound(progress, restoredPuzzle.id)) {
+        officialOutcomeRef.current = getStoredOfficialOutcome(progress);
+        setContinuedAfterLoss(Boolean(progress.continuedAfterLoss && !progress.postLossCompletion));
         setGame({ dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state });
         setState(progress.state);
       }

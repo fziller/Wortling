@@ -110,6 +110,10 @@ export function isStartedProgress(progress: StoredProgress | null | undefined): 
   return false;
 }
 
+export function isRestorableRound<T extends { puzzleId: string }>(progress: StoredProgress<T> | null | undefined, puzzleId: string | undefined): progress is StoredProgress<T> {
+  return Boolean(puzzleId && isStartedProgress(progress) && progress.state.puzzleId === puzzleId);
+}
+
 function hasDraft(draft: unknown): boolean {
   if (typeof draft === "string") return draft.length > 0;
   if (Array.isArray(draft)) return draft.some(Boolean);

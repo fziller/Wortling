@@ -47,7 +47,7 @@ import { useHintWallet } from "@/hints/useHintWallet";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
 import {
   getStoredOfficialOutcome,
-  isStartedProgress,
+  isRestorableRound,
   loadProgress,
   loadProgressForGames,
   mergeCompletedStatus,
@@ -138,12 +138,14 @@ export default function WorttrefferScreen() {
     loadProgress<WorttrefferState>("worttreffer", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
-      officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
-      setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
+      officialOutcomeRef.current = undefined;
+      setContinuedAfterLoss(false);
       const restoredPuzzle = dailyScope && scheduledPuzzle
         ? createScheduledWorttrefferGame(requestedDateKey, scheduledPuzzle).puzzle
         : restoreWorttrefferPuzzle(progress?.puzzle);
-      if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
+      if (restoredPuzzle && isRestorableRound(progress, restoredPuzzle.id)) {
+        officialOutcomeRef.current = getStoredOfficialOutcome(progress);
+        setContinuedAfterLoss(Boolean(progress.continuedAfterLoss && !progress.postLossCompletion));
         const nextGame = { dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state };
         setGame(nextGame);
         setState(progress.state);

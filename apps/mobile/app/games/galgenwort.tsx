@@ -28,7 +28,7 @@ import { updateBadgeCount } from "@/notifications/badge";
 import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { useActiveTimer } from "@/hooks/useActiveTimer";
 import { BucketPreset } from "@/games/wordBuckets";
-import { getStoredOfficialOutcome, isStartedProgress, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
+import { getStoredOfficialOutcome, isRestorableRound, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
 import { usePacksSettings } from "@/hooks/usePacksSettings";
@@ -89,12 +89,14 @@ export default function GalgenwortScreen() {
     loadProgress<GalgenwortState>("galgenwort", requestedDateKey, progressScope).then((progress) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
-      officialOutcomeRef.current = isStartedProgress(progress) ? getStoredOfficialOutcome(progress) : undefined;
-      setContinuedAfterLoss(Boolean(progress?.continuedAfterLoss && !progress.postLossCompletion));
+      officialOutcomeRef.current = undefined;
+      setContinuedAfterLoss(false);
       const restoredPuzzle = dailyScope && scheduledPuzzle
         ? createScheduledGalgenwortGame(requestedDateKey, scheduledPuzzle).puzzle
         : progress?.puzzle as GalgenwortGame["puzzle"] | undefined;
-      if (isStartedProgress(progress) && restoredPuzzle && progress.state.puzzleId === restoredPuzzle.id) {
+      if (restoredPuzzle && isRestorableRound(progress, restoredPuzzle.id)) {
+        officialOutcomeRef.current = getStoredOfficialOutcome(progress);
+        setContinuedAfterLoss(Boolean(progress.continuedAfterLoss && !progress.postLossCompletion));
         setGame({ dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state });
         setState(progress.state);
       }
@@ -111,7 +113,7 @@ export default function GalgenwortScreen() {
     completedAtRef.current = completedAt;
     completedStatusRef.current = completedStatus;
     officialOutcomeRef.current = officialOutcome;
-    saveProgress({ gameId: "galgenwort", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? state.guessedLetters.length : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
+    saveProgress({ gameId: "galgenwort", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? state.guessedLetters.length : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
