@@ -1,10 +1,8 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeInUp } from "react-native-reanimated";
 
 import type { DailyKniffeSummary } from "@/dailyKniffe";
 import { tokens } from "@/design/tokens";
 import type { GameDefinition } from "@/games/types";
-import { HomeTape } from "@/home/HomeTape";
 
 type DailyKniffeCardProps = {
   completedGames: Record<string, boolean>;
@@ -21,8 +19,7 @@ export function DailyKniffeCard({ completedGames, difficulties = {}, games, onCo
   const openCount = Math.max(0, summary.total - summary.completed);
 
   return (
-    <Animated.View entering={FadeInUp.duration(tokens.motion.slow)} style={styles.dailyCard}>
-      <HomeTape position="dailyTopRight" />
+    <View style={styles.dailyCard}>
       <View style={styles.dailyHeader}>
         <Text style={styles.dailyTitle}>{summary.completed > 0 && !summary.isComplete ? `Noch ${openCount} offen` : "Tageskniffe"}</Text>
         <View style={styles.dailyCountPill}>
@@ -82,7 +79,7 @@ export function DailyKniffeCard({ completedGames, difficulties = {}, games, onCo
           <Text style={styles.archiveButtonText}>Vergangene Tage nachholen</Text>
         </Pressable>
       ) : null}
-    </Animated.View>
+    </View>
   );
 }
 
@@ -102,7 +99,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.09,
     shadowRadius: 22,
     elevation: 4,
-    transform: [{ rotate: "-1deg" }],
   },
   dailyHeader: {
     alignItems: "center",
@@ -192,7 +188,7 @@ const styles = StyleSheet.create({
     fontFamily: tokens.font.ui.semibold,
   },
   dailyGameTitleDone: { color: tokens.color.ink },
-  difficulty: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 9 },
+  difficulty: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 11 },
   dailyDoneLabel: {
     color: tokens.semantic.correct,
     fontSize: 10,
