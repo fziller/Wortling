@@ -71,7 +71,10 @@ export function submitWortcodeGuess(puzzle: WortcodePuzzle, state: WortcodeState
   }
 
   const result = evaluateGuess(puzzle.answer, value);
-  const guess = { value, ...result };
+  const automaticMark = result.exactMatches === 0 && result.misplacedMatches === 0
+    ? "excluded"
+    : result.misplacedMatches === puzzle.wordLength ? "included" : null;
+  const guess = { value, ...result, ...(automaticMark ? { marks: Array<WortcodeLetterMark>(puzzle.wordLength).fill(automaticMark) } : {}) };
   const won = result.exactMatches === puzzle.wordLength;
   const lost = !options.ignoreAttemptLimit && !won && state.guesses.length + 1 >= puzzle.maxAttempts;
 

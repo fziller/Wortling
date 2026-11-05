@@ -23,7 +23,7 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 | Wabenwort | Build German words from a seven-letter honeycomb. | Words have at least four letters, must use the center letter, and may repeat letters. Every valid generated word form counts; curated common words power hints and the visible solution pool. Longer words score more; pangrams use all seven letters. Reach Gold to complete a round. |
 | Silbenmix | Reassemble several German words from a shared pool of shuffled syllables. | Tap syllables into one word at a time, confirm a complete word, and use every syllable exactly once. Puzzles are generated from common curated words with German orthographic hyphenation patterns; only uniquely solvable complete word groups are included. |
 | Wortleiter | Transform a 4-letter start word into a target word. | Each accepted German word changes exactly one letter; moves, hints, and shortest paths share one dictionary. Familiar start/target pairs are checked offline for at least three differing positions and a shortest distance of three to six moves; detours remain unlimited. Results show the player's route alongside one optimal route. |
-| Wortcode | Crack a 5- to 7-letter word with Mastermind-style logic. | Each guess returns positional and non-positional match counts; manual notes can mark letters as included, exact, or absent. |
+| Wortcode | Crack a 5- to 7-letter word with Mastermind-style logic. | Each guess returns positional and non-positional match counts; fully absent or fully misplaced guesses are marked automatically, and manual notes can mark letters as included, exact, or absent. |
 
 ## Current Features
 

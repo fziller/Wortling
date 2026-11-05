@@ -1,7 +1,7 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { BackHandler, ScrollView, StyleSheet, View } from "react-native";
 
 import { Screen } from "@/components/Screen";
 import { captureEvent } from "@/analytics/events";
@@ -69,6 +69,10 @@ export default function HomeScreen() {
   }, [dateKey, dailySummary.total, posthog]);
 
   useFocusEffect(useCallback(() => {
+    const backSubscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      BackHandler.exitApp();
+      return true;
+    });
     let mounted = true;
 
     Promise.all([
@@ -100,6 +104,7 @@ export default function HomeScreen() {
 
     return () => {
       mounted = false;
+      backSubscription.remove();
     };
   }, [dailyKniffe, dateKey, posthog]));
 

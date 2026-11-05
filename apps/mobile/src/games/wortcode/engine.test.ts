@@ -93,6 +93,20 @@ describe("wortcode engine", () => {
     expect(toggleWortcodeLetterMark(cleared, 99, 0)).toBe(cleared);
   });
 
+  it("automatically marks only uniformly absent or misplaced guesses", () => {
+    const absent = { ...createWortcodeState(puzzle), guesses: [] };
+    const absentPuzzle = { ...puzzle, answer: "xxxxxx" };
+    const misplacedPuzzle = { ...puzzle, answer: "enaban" };
+    const red = submitWortcodeGuess(absentPuzzle, absent, "banane");
+    const yellow = submitWortcodeGuess(misplacedPuzzle, absent, "banane");
+    const mixed = submitWortcodeGuess(puzzle, absent, "ananas");
+
+    expect(red.ok && red.guess.marks).toEqual(Array(6).fill("excluded"));
+    expect(yellow.ok && yellow.guess.marks).toEqual(Array(6).fill("included"));
+    expect(mixed.ok && mixed.guess.marks).toBeUndefined();
+    expect(red.ok && getWortcodeEffectiveMarks(toggleWortcodeLetterMark(red.state, 0, 0))[0][0]).toBe("none");
+  });
+
   it("applies manual red marks by letter and green marks by position", () => {
     let state = {
       ...createWortcodeState(puzzle),
