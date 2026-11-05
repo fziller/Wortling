@@ -13,6 +13,7 @@ Wortkniff is an offline-first German word-game app. It provides short daily puzz
   - **Klassisch:** familiar base forms; verbs are infinitives and nouns are singular.
   - **Erweitert:** Klassisch plus plurals and conjugated verbs.
   - **Hart:** Erweitert plus participles, subjunctive forms, imperatives, and inflected adjectives. Genitive-only forms are never targets.
+- Settings presents these as one choice. Changes apply to the next free round; fixed Tageskniffe remain unchanged.
 - Core targets use static German word lists and SUBTLEX-DE frequency tiers. English-only and ambiguous German/English matches are blocked unless a developer explicitly restores them; this also applies to Wabenwort's curated words and hints. The classic pool uses a Zipf-frequency threshold of 2.9 for five- to eight-letter words and 2.2 for four-letter words so Wortleiter stays connected.
 - Insults, racial and ableist slurs, and crass vulgarism are removed from every game's word data by a central content-policy blocklist (`apps/mobile/scripts/data/word-blocklist.tsv`), applied at import time across targets and allowed guesses. Identity terms (e.g. schwul, lesbe, trans) and legitimate everyday vocabulary are intentionally kept.
 - The current Biologie word pack exists in the content pipeline, but is not yet presented as an active player option.
@@ -66,4 +67,5 @@ Game instructions and result messages use concise language and reflect the confi
 - Personal stats are calculated from local SQLite session and guess records. They cover outcomes, attempts, active time, streaks, per-game performance, word/letter stats, and personal records. Anagramm additionally shows played rounds, solve rate, average time, wrong attempts, hints, and longest solved word.
 - Guess words, solutions, and other personal gameplay content never leave the device through analytics.
 - Optional daily and unfinished-Tageskniffe reminders are local notifications. A separate `Hinweise wieder voll` setting controls the reminder when the three-hint wallet has regenerated. Notification permission is requested during startup; the app remains playable without permission or network access.
+- When notification permission is denied, Settings explains the issue and offers a link to system settings. The evening reminder depends on the daily reminder.
 - Development and Preview builds provide an isolated Settings debug menu for daily, unfinished-day, and full-hint-wallet notification tests. It is absent from Production.

@@ -3,8 +3,8 @@ import { isDebugBuild } from "@/config/runtime";
 import { useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeInDown, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import Animated, { FadeInDown, FadeOut, LinearTransition, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
 import { AppCard } from "@/components/AppCard";
 import { APP_HEADER_BACKGROUND, PageHeader } from "@/components/AppHeader";
@@ -16,20 +16,16 @@ import { tokens } from "@/design/tokens";
 import { gameRegistry, games } from "@/games/registry";
 import { clearDailyKniffeSeedOverride, loadDailyKniffeSeedOverride, saveDailyKniffeSeedOverride } from "@/storage/dailyKniffeDev";
 import { loadNotificationSettings, saveNotificationSettings, NotificationSettings } from "@/storage/settings";
-import { BUCKET_PRESET_DESCRIPTIONS } from "@/games/wordBuckets";
-import { loadWordBucketSettings, saveWordBucketSettings, WordBucketSettings } from "@/storage/wordBuckets";
+import { getBucketBooleans, getPreset, loadWordBucketSettings, saveWordBucketSettings, type WordBucketPreset, type WordBucketSettings } from "@/storage/wordBuckets";
 import { requestNotificationPermission } from "@/notifications/register";
 import { presentDevNotification, scheduleDailyReminder, scheduleHintWalletFullReminder } from "@/notifications/scheduler";
 import { currentNews } from "@/news/current";
 import { resetNews } from "@/news/storage";
 import { resetOnboarding } from "@/onboarding/storage";
-import { PACKS } from "@/games/wordConfig";
 import { HINT_MAX_BALANCE, HINT_STORAGE_VERSION, type HintWallet } from "@/hints/types";
 import { loadHintWallet, saveHintWallet } from "@/hints/storage";
 import { DEBUG_HINT_INTERVALS, loadDebugHintRegenerationMs, saveDebugHintRegenerationMs } from "@/hints/debugSettings";
 import { fullHintsAt } from "@/hints/wallet";
-import { loadPacksSettings, savePacksSettings, type PacksSettings } from "@/storage/packs";
-import { hasPremiumAccess, isPackGated, setMockPremiumEnabled } from "@/premium/packsAccess";
 import { openStoreReviewPage } from "@/review/storeReview";
 
 const DWDS_URL = "https://www.dwds.de/lemma/list";
@@ -46,9 +42,6 @@ export default function SettingsScreen() {
     unfinishedEnabled: true,
   });
   const [bucketSettings, setBucketSettings] = useState<WordBucketSettings>({ erweitert: false, hart: false });
-  const [packsSettings, setPacksSettings] = useState<PacksSettings>({ bio: { enabled: false, frequency: "normal" } });
-  const [canUsePacks, setCanUsePacks] = useState(true);
-  const [packsGated, setPacksGated] = useState(false);
   const [dailyKniffeSeedOverride, setDailyKniffeSeedOverride] = useState<number | undefined>();
   const [hintWallet, setHintWallet] = useState<HintWallet | null>(null);
   const [debugHintRegenerationMs, setDebugHintRegenerationMs] = useState(30 * 60 * 1000);
@@ -56,24 +49,21 @@ export default function SettingsScreen() {
   const [reviewStatus, setReviewStatus] = useState("");
   const dateKey = getBerlinDateKey();
   const productionSeed = createDailyKniffeSeed(dateKey);
-  const generatedKniffe = useMemo(() => generateDailyKniffe({
+  const generatedKniffe = useMemo(() => isDebugBuild ? generateDailyKniffe({
     dateKey,
     devConfig: { seedOverride: dailyKniffeSeedOverride },
     games,
-  }), [dailyKniffeSeedOverride, dateKey]);
+  }) : [], [dailyKniffeSeedOverride, dateKey]);
 
   useEffect(() => {
     captureEvent(posthog, "screen_viewed", { screen: "settings", params: { dateKey } });
     loadNotificationSettings().then(setSettings);
     loadWordBucketSettings().then(setBucketSettings);
-    loadDailyKniffeSeedOverride().then(setDailyKniffeSeedOverride);
     if (isDebugBuild) {
+      loadDailyKniffeSeedOverride().then(setDailyKniffeSeedOverride);
       loadHintWallet().then(setHintWallet);
       loadDebugHintRegenerationMs().then(setDebugHintRegenerationMs);
     }
-    loadPacksSettings().then(setPacksSettings);
-    setPacksGated(isPackGated());
-    hasPremiumAccess().then(setCanUsePacks);
   }, [dateKey, posthog]);
 
   async function updateAndReschedule(next: NotificationSettings) {
@@ -86,7 +76,13 @@ export default function SettingsScreen() {
     if (!settings.enabled) {
       const granted = await requestNotificationPermission();
       captureEvent(posthog, "notification_permission_result", { granted, source: "settings" });
-      if (!granted) return;
+      if (!granted) {
+        Alert.alert("Benachrichtigungen deaktiviert", "Erlaube Benachrichtigungen in den Systemeinstellungen, um Erinnerungen zu erhalten.", [
+          { text: "Abbrechen", style: "cancel" },
+          { text: "Einstellungen öffnen", onPress: () => { void Linking.openSettings().catch(() => {}); } },
+        ]);
+        return;
+      }
     }
     const enabled = !settings.enabled;
     await updateAndReschedule({ ...settings, enabled });
@@ -103,7 +99,13 @@ export default function SettingsScreen() {
     if (!settings.hintWalletEnabled) {
       const granted = await requestNotificationPermission();
       captureEvent(posthog, "notification_permission_result", { granted, source: "settings" });
-      if (!granted) return;
+      if (!granted) {
+        Alert.alert("Benachrichtigungen deaktiviert", "Erlaube Benachrichtigungen in den Systemeinstellungen, um Erinnerungen zu erhalten.", [
+          { text: "Abbrechen", style: "cancel" },
+          { text: "Einstellungen öffnen", onPress: () => { void Linking.openSettings().catch(() => {}); } },
+        ]);
+        return;
+      }
     }
     const hintWalletEnabled = !settings.hintWalletEnabled;
     await updateAndReschedule({ ...settings, hintWalletEnabled });
@@ -112,47 +114,12 @@ export default function SettingsScreen() {
     captureEvent(posthog, "settings_changed", { key: "hint_wallet_reminder", value: String(hintWalletEnabled) });
   }
 
-  async function toggleErweitert() {
-    const next = { ...bucketSettings, erweitert: !bucketSettings.erweitert, hart: bucketSettings.hart && !bucketSettings.erweitert ? false : bucketSettings.hart };
-    // hart implies erweitert, so if hart is on and we disable erweitert, also disable hart
-    const fixed = next.hart && !next.erweitert ? { ...next, hart: false } : next;
-    // if enabling erweitert while hart was off, keep hart off; if enabling hart later, it will set both
-    setBucketSettings(fixed);
-    await saveWordBucketSettings(fixed);
-    captureEvent(posthog, "settings_changed", { key: "word_bucket", value: fixed.hart ? "hart" : fixed.erweitert ? "erweitert" : "klassisch" });
-  }
-
-  async function toggleHart() {
-    const next = bucketSettings.hart ? { ...bucketSettings, hart: false } : { erweitert: true, hart: true };
+  async function selectPreset(preset: WordBucketPreset) {
+    if (preset === getPreset(bucketSettings)) return;
+    const next = getBucketBooleans(preset);
     setBucketSettings(next);
     await saveWordBucketSettings(next);
-    captureEvent(posthog, "settings_changed", { key: "word_bucket", value: next.hart ? "hart" : next.erweitert ? "erweitert" : "klassisch" });
-  }
-
-  async function toggleBioPack() {
-    if (packsGated && !canUsePacks) return;
-    const next = { ...packsSettings, bio: { ...packsSettings.bio, enabled: !packsSettings.bio.enabled } };
-    setPacksSettings(next);
-    await savePacksSettings(next);
-    captureEvent(posthog, "settings_changed", { key: "pack_bio_enabled", value: String(next.bio.enabled) });
-  }
-
-  async function setBioFrequency(freq: "normal" | "haeufig") {
-    if (packsGated && !canUsePacks) return;
-    const next = { ...packsSettings, bio: { ...packsSettings.bio, frequency: freq } };
-    setPacksSettings(next);
-    await savePacksSettings(next);
-    captureEvent(posthog, "settings_changed", { key: "pack_bio_frequency", value: freq });
-  }
-
-  async function handlePremiumCta() {
-    // Mock: in dev, toggle premium; in prod, open paywall screen.
-    // For now, grant mock premium when gated.
-    if (packsGated) {
-      await setMockPremiumEnabled(true);
-      setCanUsePacks(true);
-      captureEvent(posthog, "settings_changed", { key: "mock_premium", value: "true" });
-    }
+    captureEvent(posthog, "settings_changed", { key: "word_bucket", value: preset });
   }
 
   function adjustHour(delta: number) {
@@ -258,28 +225,28 @@ export default function SettingsScreen() {
   return (
     <Screen header={<PageHeader onBack={() => router.back()} title="Einstellungen" />} headerBackgroundColor={APP_HEADER_BACKGROUND}>
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <Animated.View entering={FadeInDown.delay(80).duration(tokens.motion.normal)}>
+        <Animated.View layout={LinearTransition.duration(200)} entering={FadeInDown.delay(80).duration(tokens.motion.normal)}>
           <AppCard>
             <Text style={styles.cardTitle}>Erinnerung</Text>
             <Text style={styles.body}>
-              Lass dich täglich an die Rätsel erinnern. Die Notification kommt einmal am Tag zur konfigurierten Uhrzeit.
+              Bestimme, wann Wortkniff dich erinnern darf.
             </Text>
             <View style={styles.toggleRow}>
               <Text style={styles.toggleLabel}>Tägliche Erinnerung</Text>
-              <AnimatedSwitch checked={settings.enabled} onPress={toggleEnabled} />
+              <AnimatedSwitch label="Tägliche Erinnerung" checked={settings.enabled} onPress={toggleEnabled} />
             </View>
             {settings.enabled ? (
-              <View style={styles.timeRow}>
+              <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOut.duration(180)} style={styles.timeRow}>
                 <Text style={styles.timeLabel}>Uhrzeit</Text>
                 <Text style={styles.timeValue}>{timeLabel}</Text>
                 <View style={styles.timeStepperGrid}>
                   <View style={styles.timeStepper}>
-                    <Text style={styles.stepperLabel}>Stunde</Text>
+                    <Text style={styles.stepperLabel}>Stunden</Text>
                     <View style={styles.stepperButtons}>
-                      <Pressable accessibilityRole="button" onPress={() => adjustHour(-1)} style={styles.timeButton}>
+                      <Pressable accessibilityLabel="Eine Stunde früher" accessibilityRole="button" onPress={() => adjustHour(-1)} style={styles.timeButton}>
                         <Text style={styles.timeButtonText}>-</Text>
                       </Pressable>
-                      <Pressable accessibilityRole="button" onPress={() => adjustHour(1)} style={styles.timeButton}>
+                      <Pressable accessibilityLabel="Eine Stunde später" accessibilityRole="button" onPress={() => adjustHour(1)} style={styles.timeButton}>
                         <Text style={styles.timeButtonText}>+</Text>
                       </Pressable>
                     </View>
@@ -287,10 +254,10 @@ export default function SettingsScreen() {
                   <View style={styles.timeStepper}>
                     <Text style={styles.stepperLabel}>Minuten</Text>
                     <View style={styles.stepperButtons}>
-                      <Pressable accessibilityRole="button" onPress={() => adjustMinute(-5)} style={styles.timeButton}>
+                      <Pressable accessibilityLabel="Fünf Minuten früher" accessibilityRole="button" onPress={() => adjustMinute(-5)} style={styles.timeButton}>
                         <Text style={styles.timeButtonText}>-</Text>
                       </Pressable>
-                      <Pressable accessibilityRole="button" onPress={() => adjustMinute(5)} style={styles.timeButton}>
+                      <Pressable accessibilityLabel="Fünf Minuten später" accessibilityRole="button" onPress={() => adjustMinute(5)} style={styles.timeButton}>
                         <Text style={styles.timeButtonText}>+</Text>
                       </Pressable>
                     </View>
@@ -301,16 +268,16 @@ export default function SettingsScreen() {
                     <Text style={styles.toggleLabel}>Abend-Erinnerung</Text>
                     <Text style={styles.bucketDesc}>Nur wenn du heute angefangen hast und noch Tageskniffe offen sind. Kommt um 20:30.</Text>
                   </View>
-                  <AnimatedSwitch checked={settings.unfinishedEnabled} onPress={toggleUnfinishedEnabled} />
+                  <AnimatedSwitch label="Abend-Erinnerung" checked={settings.unfinishedEnabled} onPress={toggleUnfinishedEnabled} />
                 </View>
-              </View>
+              </Animated.View>
             ) : null}
             <View style={styles.toggleRow}>
               <View style={{ flex: 1, paddingRight: 12 }}>
                 <Text style={styles.toggleLabel}>Hinweise wieder voll</Text>
                 <Text style={styles.bucketDesc}>Erinnert dich, sobald alle drei Hinweise wieder verfügbar sind.</Text>
               </View>
-              <AnimatedSwitch checked={settings.hintWalletEnabled} onPress={toggleHintWalletEnabled} />
+              <AnimatedSwitch label="Hinweise wieder voll" checked={settings.hintWalletEnabled} onPress={toggleHintWalletEnabled} />
             </View>
           </AppCard>
         </Animated.View>
@@ -318,31 +285,13 @@ export default function SettingsScreen() {
         <Animated.View entering={FadeInDown.delay(120).duration(tokens.motion.normal)}>
           <AppCard>
             <Text style={styles.cardTitle}>Wortschatz</Text>
-            <Text style={styles.body}>Wähle, welche Wortformen in freien Runden vorkommen können. Tageskniffe sind für alle gleich. Klassisch ist immer aktiv.</Text>
-            <View style={styles.toggleRow}>
-              <View style={{ flex: 1, paddingRight: 12 }}>
-                <Text style={styles.toggleLabel}>Klassisch</Text>
-                <Text style={styles.bucketDesc}>{BUCKET_PRESET_DESCRIPTIONS.klassisch}</Text>
-              </View>
-              <View accessibilityLabel="Klassisch, immer aktiv" accessibilityRole="text" style={styles.alwaysActiveBadge}>
-                <Text style={styles.alwaysActiveText}>✓ Immer aktiv</Text>
-              </View>
+            <Text style={styles.body}>Wähle die Wortformen für freie Runden unterstützter Spiele. Tageskniffe bleiben für alle gleich.</Text>
+            <View accessibilityRole="radiogroup" style={styles.presetList}>
+              <PresetRow title="Klassisch" description="Bekannte Grundformen, zum Beispiel Hund und sagen." selected={getPreset(bucketSettings) === "klassisch"} onPress={() => selectPreset("klassisch")} />
+              <PresetRow title="Erweitert" description="Zusätzlich Plurale und gebeugte Verben, zum Beispiel Hunde und sagte." selected={getPreset(bucketSettings) === "erweitert"} onPress={() => selectPreset("erweitert")} />
+              <PresetRow title="Hart" description="Zusätzlich schwierigere Wortformen, zum Beispiel gesagt und sähe." selected={getPreset(bucketSettings) === "hart"} onPress={() => selectPreset("hart")} />
             </View>
-            <View style={styles.toggleRow}>
-              <View style={{ flex: 1, paddingRight: 12 }}>
-                <Text style={styles.toggleLabel}>Erweitert</Text>
-                <Text style={styles.bucketDesc}>{BUCKET_PRESET_DESCRIPTIONS.erweitert}</Text>
-              </View>
-              <AnimatedSwitch checked={bucketSettings.erweitert} onPress={toggleErweitert} />
-            </View>
-            <View style={styles.toggleRow}>
-              <View style={{ flex: 1, paddingRight: 12 }}>
-                <Text style={styles.toggleLabel}>Hart</Text>
-                <Text style={styles.bucketDesc}>{BUCKET_PRESET_DESCRIPTIONS.hart}</Text>
-              </View>
-              <AnimatedSwitch checked={bucketSettings.hart} onPress={toggleHart} />
-            </View>
-            <Text style={styles.versionText}>Aktiv: {bucketSettings.hart ? "Hart" : bucketSettings.erweitert ? "Erweitert" : "Klassisch"} · Ab nächster Runde wirksam.</Text>
+            <Text style={styles.versionText}>Änderungen gelten ab der nächsten freien Runde.</Text>
           </AppCard>
         </Animated.View>
 
@@ -352,15 +301,7 @@ export default function SettingsScreen() {
               <Text style={styles.cardTitle}>Wort-Pakete</Text>
               <View style={styles.premiumBadge}><Text style={styles.premiumBadgeText}>Bald</Text></View>
             </View>
-            <Text style={styles.body}>
-                Themenpakete mit zusätzlichen Lösungswörtern sind geplant.
-            </Text>
-            <View style={styles.packGrid}>
-              <PackPreview title="Biologie" body="Pflanzen, Tiere, Körper, Labor." />
-              <PackPreview title="Küche" body="Essen, Gewürze, Kochen." />
-              <PackPreview title="Reise" body="Städte, Länder, Orte." />
-              <PackPreview title="Sport" body="Teams, Bewegung, Wettkampf." />
-            </View>
+            <Text style={styles.versionText}>Themenpakete mit zusätzlichen Lösungswörtern sind geplant.</Text>
           </AppCard>
         </Animated.View>
 
@@ -368,8 +309,7 @@ export default function SettingsScreen() {
           <AppCard>
             <Text style={styles.cardTitle}>Über Wortkniff</Text>
             <Text style={styles.body}>
-              Wortkniff versammelt verschiedene deutsche Worträtsel, darunter
-              Dazwischen, Doppel, Galgenwort, Formwort, Worttreffer und Wortcode.
+              Deutsche Worträtsel für jeden Tag – auch offline.
             </Text>
             <Text style={styles.versionText}>
               {getBuildLabel()}
@@ -449,8 +389,7 @@ export default function SettingsScreen() {
               der Wissenschaften, sowie das German POS Dictionary von LanguageTool.
             </Text>
             <Text style={styles.body}>
-              Die generierte Spielliste wird für fünf Buchstaben gefiltert und angepasst. Zielwörter werden zusätzlich
-              manuell kuratiert, damit die Runden fair bleiben.
+              Die Wortlisten werden für die Spiele aufbereitet. Zielwörter werden zusätzlich manuell kuratiert.
             </Text>
             <Pressable accessibilityRole="link" onPress={() => void openExternalUrl(DWDS_URL)} style={styles.linkButton}>
               <Text style={styles.linkText}>DWDS-Lemmadatenbank</Text>
@@ -472,7 +411,7 @@ function formatDebugInterval(value: number): string {
   return value < 60_000 ? `${Math.round(value / 1_000)} Sek.` : `${Math.round(value / 60_000)} Min.`;
 }
 
-function AnimatedSwitch({ checked, onPress, disabled }: { checked: boolean; onPress?: () => void; disabled?: boolean }) {
+function AnimatedSwitch({ label, checked, onPress, disabled }: { label: string; checked: boolean; onPress?: () => void; disabled?: boolean }) {
   const progress = useSharedValue(checked ? 1 : 0);
 
   useEffect(() => {
@@ -496,7 +435,7 @@ function AnimatedSwitch({ checked, onPress, disabled }: { checked: boolean; onPr
   }
 
   return (
-    <Pressable accessibilityRole="switch" accessibilityState={{ checked }} onPress={onPress} disabled={disabled}>
+    <Pressable accessibilityLabel={label} accessibilityRole="switch" accessibilityState={{ checked }} hitSlop={8} onPress={onPress} disabled={disabled}>
       <Animated.View style={[styles.toggle, trackStyle]}>
         <Animated.View style={[styles.toggleKnob, knobStyle]} />
       </Animated.View>
@@ -504,15 +443,26 @@ function AnimatedSwitch({ checked, onPress, disabled }: { checked: boolean; onPr
   );
 }
 
-function PackPreview({ body, title }: { body: string; title: string }) {
+function PresetRow({ title, description, selected, onPress }: { title: string; description: string; selected: boolean; onPress: () => void }) {
+  const progress = useSharedValue(selected ? 1 : 0);
+  useEffect(() => {
+    progress.value = withTiming(selected ? 1 : 0, { duration: 200 });
+  }, [selected, progress]);
+  const indicatorStyle = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(progress.value, [0, 1], [tokens.surface.card, tokens.color.primary]),
+    borderColor: interpolateColor(progress.value, [0, 1], [tokens.color.line, tokens.color.primary]),
+  }));
+  const checkStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
   return (
-    <View style={styles.packPreview}>
-      <View style={styles.packPreviewHeader}>
-        <Text style={styles.packPreviewTitle}>{title}</Text>
-        <Text style={styles.packPreviewBadge}>Bald</Text>
+    <Pressable accessibilityRole="radio" accessibilityState={{ selected }} onPress={onPress} style={styles.presetRow}>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.toggleLabel}>{title}</Text>
+        <Text style={styles.bucketDesc}>{description}</Text>
       </View>
-      <Text style={styles.bucketDesc}>{body}</Text>
-    </View>
+      <Animated.View style={[styles.presetIndicator, indicatorStyle]}>
+        <Animated.Text style={[styles.presetCheck, checkStyle]}>✓</Animated.Text>
+      </Animated.View>
+    </Pressable>
   );
 }
 
@@ -567,6 +517,26 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: tokens.space.md
   },
+  presetList: {
+    gap: tokens.space.sm,
+    marginBottom: tokens.space.md,
+  },
+  presetRow: {
+    minHeight: 48,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: tokens.space.md,
+    paddingVertical: tokens.space.xs,
+  },
+  presetIndicator: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  presetCheck: { color: "white", fontFamily: tokens.font.ui.semibold, fontSize: 15 },
   toggleLabel: {
     color: tokens.color.ink,
     fontSize: tokens.type.body,
@@ -627,7 +597,7 @@ const styles = StyleSheet.create({
   },
   timeValue: {
     color: tokens.color.ink,
-    fontSize: 44,
+    fontSize: 28,
     fontFamily: tokens.font.ui.semibold,
     letterSpacing: -1.5
   },
