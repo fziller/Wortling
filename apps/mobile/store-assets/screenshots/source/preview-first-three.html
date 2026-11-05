@@ -24,6 +24,18 @@
     .tiles { position: absolute; z-index: 1; top: 15%; right: 7%; display: grid; grid-template-columns: repeat(4, 6.5vw); gap: .7vw; }
     .tiles i { width: 6.5vw; height: 6.5vw; border: .35vw solid var(--accent); border-radius: 1.4vw; background: var(--accent); }
     .tiles i:nth-child(3), .tiles i:nth-child(4), .tiles i:nth-child(5), .tiles i:nth-child(8) { background: transparent; }
+    .shot[data-shot="2"]::before, .shot[data-shot="6"]::before { left: -28%; top: -7%; transform: rotate(-8deg); }
+    .shot[data-shot="3"]::before, .shot[data-shot="7"]::before { width: 145vw; left: -40%; top: -2%; transform: rotate(7deg); }
+    .shot[data-shot="4"]::before, .shot[data-shot="8"]::before { width: 140vw; left: -47%; top: -6%; }
+    .shot[data-shot="5"]::before { width: 135vw; left: -38%; top: -8%; transform: rotate(-5deg); }
+    .shot[data-shot="2"] .tiles, .shot[data-shot="6"] .tiles { right: 10%; top: 16%; transform: rotate(-8deg); }
+    .shot[data-shot="3"] .tiles, .shot[data-shot="7"] .tiles { right: 6%; top: 16%; transform: rotate(8deg) scale(.88); }
+    .shot[data-shot="4"] .tiles, .shot[data-shot="8"] .tiles { right: 9%; top: 15.5%; transform: scale(.9); }
+    .shot[data-shot="5"] .tiles { right: 8%; top: 16%; transform: rotate(-5deg); }
+    .shot[data-shot="2"] .letter-top, .shot[data-shot="5"] .letter-top { right: -9%; transform: rotate(12deg); }
+    .shot[data-shot="3"] .letter-top, .shot[data-shot="6"] .letter-top { top: -2%; right: -6%; transform: rotate(-10deg); }
+    .shot[data-shot="4"] .letter-side, .shot[data-shot="7"] .letter-side { top: 20%; left: -4%; transform: rotate(10deg); }
+    .shot[data-shot="5"] .letter-side, .shot[data-shot="8"] .letter-side { top: 16%; left: -10%; transform: rotate(-12deg); }
     .label, h1, .phone { z-index: 2; }
     .label { position: absolute; top: 5%; left: 7%; color: #b84727; font-size: 2.4vw; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
     h1 { position: absolute; top: 9%; left: 7%; right: 7%; margin: 0; font-size: 8.2vw; line-height: 1.05; letter-spacing: -.05em; }
