@@ -7,9 +7,17 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; height: 100%; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #211a13; }
-    .shot { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #f9d9b7; }
+    .shot { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #cce8d4; }
     .shot[data-shot="2"] { background: #ffe294; }
-    .shot[data-shot="3"] { background: #cce8d4; }
+    .shot[data-shot="3"] { background: #f9d9b7; }
+    .shot::before, .shot::after { content: ""; position: absolute; pointer-events: none; }
+    .shot::before { width: 115vw; height: 115vw; top: 24%; left: -32%; border: 2px solid #fff9; border-radius: 50%; box-shadow: 0 0 0 8vw #ffffff24, 0 0 0 16vw #ffffff20, 0 0 0 24vw #ffffff18; }
+    .shot::after { width: 42vw; height: 42vw; right: -18vw; top: -12vw; border-radius: 50%; background: #ffffff5c; box-shadow: -82vw 137vw 0 8vw #ffffff38, 4vw 190vw 0 14vw #ffffff30; }
+    .shot[data-shot="2"]::before { left: 35%; top: 27%; }
+    .shot[data-shot="2"]::after { background: #ffb55d66; box-shadow: -82vw 137vw 0 8vw #fff4cb66, 4vw 190vw 0 14vw #ffbd7766; }
+    .shot[data-shot="3"]::before { left: -50%; top: 32%; }
+    .shot[data-shot="3"]::after { background: #ffb89d77; box-shadow: -82vw 137vw 0 8vw #fff9ea66, 4vw 190vw 0 14vw #ffa78355; }
+    .label, h1, .phone { z-index: 1; }
     .label { position: absolute; top: 5%; left: 7%; color: #b84727; font-size: 2.4vw; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
     h1 { position: absolute; top: 9%; left: 7%; right: 7%; margin: 0; font-size: 8.2vw; line-height: 1.05; letter-spacing: -.05em; }
     .phone { position: absolute; width: 91%; left: 4.5%; top: 25%; border: 1.2vw solid #252019; border-radius: 6.5vw; overflow: hidden; background: #f8f2e8; box-shadow: 0 2vw 4vw #61452b33; transform: rotate(-1deg); }
@@ -26,9 +34,9 @@
   </main>
   <script>
     const shots = {
-      1: { label: 'Anagramm', headline: 'Welches Wort steckt hier drin?', image: '../raw-app/preview-anagramm.png' },
+      1: { label: 'Worttreffer', headline: 'Welches Wort wird gesucht?', image: '../raw-app/preview-worttreffer.png' },
       2: { label: 'Tageskniffe', headline: 'Jeden Tag drei neue Rätsel', image: '../raw-app/preview-tageskniffe.png' },
-      3: { label: 'Worttreffer', headline: 'Welches Wort wird gesucht?', image: '../raw-app/preview-worttreffer.png' },
+      3: { label: 'Anagramm', headline: 'Welches Wort steckt hier drin?', image: '../raw-app/preview-anagramm.png' },
     };
     const number = new URLSearchParams(location.search).get('shot') || '1';
     const selected = shots[number] || shots[1];
