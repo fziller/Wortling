@@ -206,8 +206,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "auge",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-auge",
@@ -215,8 +215,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "auge",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-auge-ball",
@@ -987,6 +987,24 @@ export const generatedWortleiterPuzzles = [
     "id": "wortleiter-hund-auge",
     "version": 8,
     "startWord": "hund",
+    "targetWord": "auge",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-auge-jahr",
+    "version": 8,
+    "startWord": "auge",
+    "targetWord": "jahr",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-jahr-auge",
+    "version": 8,
+    "startWord": "jahr",
     "targetWord": "auge",
     "wordLength": 4,
     "optimalSteps": 6,
@@ -3680,8 +3698,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "bett",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bett-bahn",
@@ -3689,8 +3707,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bett",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-bier",
@@ -3698,8 +3716,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "bier",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bier-bahn",
@@ -3707,8 +3725,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bier",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-bild",
@@ -3734,8 +3752,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "blut",
     "wordLength": 4,
-    "optimalSteps": 5,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-blut-bahn",
@@ -3743,8 +3761,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-bahn-boot",
@@ -3752,7 +3770,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "boot",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -3761,7 +3779,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "boot",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -3770,8 +3788,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "brot",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-brot-bahn",
@@ -3779,8 +3797,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "brot",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-bund",
@@ -3860,7 +3878,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "darm",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -3869,7 +3887,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "darm",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -3896,8 +3914,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "duft",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-duft-bahn",
@@ -3905,8 +3923,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "duft",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-fach",
@@ -4004,8 +4022,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "fest",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-fest-bahn",
@@ -4013,8 +4031,26 @@ export const generatedWortleiterPuzzles = [
     "startWord": "fest",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-bahn-flug",
+    "version": 8,
+    "startWord": "bahn",
+    "targetWord": "flug",
+    "wordLength": 4,
+    "optimalSteps": 5,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-flug-bahn",
+    "version": 8,
+    "startWord": "flug",
+    "targetWord": "bahn",
+    "wordLength": 4,
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-flut",
@@ -4022,13 +4058,31 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "flut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-flut-bahn",
     "version": 8,
     "startWord": "flut",
+    "targetWord": "bahn",
+    "wordLength": 4,
+    "optimalSteps": 4,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-bahn-frau",
+    "version": 8,
+    "startWord": "bahn",
+    "targetWord": "frau",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-frau-bahn",
+    "version": 8,
+    "startWord": "frau",
     "targetWord": "bahn",
     "wordLength": 4,
     "optimalSteps": 6,
@@ -4089,12 +4143,30 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-bahn-gras",
+    "version": 8,
+    "startWord": "bahn",
+    "targetWord": "gras",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-gras-bahn",
+    "version": 8,
+    "startWord": "gras",
+    "targetWord": "bahn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-bahn-gurt",
     "version": 8,
     "startWord": "bahn",
     "targetWord": "gurt",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -4103,7 +4175,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "gurt",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -4184,8 +4256,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "haut",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-haut-bahn",
@@ -4193,8 +4265,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "haut",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-bahn-heck",
@@ -4598,8 +4670,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "laut",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-laut-bahn",
@@ -4607,8 +4679,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "laut",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-bahn-lehm",
@@ -4652,8 +4724,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "luft",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-luft-bahn",
@@ -4661,8 +4733,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "luft",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-mais",
@@ -4760,8 +4832,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "mist",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-mist-bahn",
@@ -4769,8 +4841,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "mist",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-mond",
@@ -4940,8 +5012,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "nest",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-nest-bahn",
@@ -4949,8 +5021,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "nest",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-netz",
@@ -4994,7 +5066,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "pass",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5003,7 +5075,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "pass",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5023,6 +5095,24 @@ export const generatedWortleiterPuzzles = [
     "wordLength": 4,
     "optimalSteps": 6,
     "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-bahn-puls",
+    "version": 8,
+    "startWord": "bahn",
+    "targetWord": "puls",
+    "wordLength": 4,
+    "optimalSteps": 5,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-puls-bahn",
+    "version": 8,
+    "startWord": "puls",
+    "targetWord": "bahn",
+    "wordLength": 4,
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-rabe",
@@ -5084,7 +5174,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "rest",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5093,7 +5183,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "rest",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5174,7 +5264,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "rost",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5183,7 +5273,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "rost",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5390,7 +5480,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "takt",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5399,7 +5489,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "takt",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5444,8 +5534,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "test",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-test-bahn",
@@ -5453,8 +5543,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "test",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-tier",
@@ -5487,6 +5577,42 @@ export const generatedWortleiterPuzzles = [
     "id": "wortleiter-tuch-bahn",
     "version": 8,
     "startWord": "tuch",
+    "targetWord": "bahn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-bahn-turm",
+    "version": 8,
+    "startWord": "bahn",
+    "targetWord": "turm",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-turm-bahn",
+    "version": 8,
+    "startWord": "turm",
+    "targetWord": "bahn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-bahn-uran",
+    "version": 8,
+    "startWord": "bahn",
+    "targetWord": "uran",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-uran-bahn",
+    "version": 8,
+    "startWord": "uran",
     "targetWord": "bahn",
     "wordLength": 4,
     "optimalSteps": 6,
@@ -5552,7 +5678,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "wert",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5561,7 +5687,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "wert",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5606,7 +5732,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "wirt",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5615,7 +5741,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "wirt",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5642,7 +5768,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "wort",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5651,7 +5777,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "wort",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -5660,8 +5786,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "wurm",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-wurm-bahn",
@@ -5669,8 +5795,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "wurm",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bahn-zart",
@@ -5678,8 +5804,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bahn",
     "targetWord": "zart",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-zart-bahn",
@@ -5687,8 +5813,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zart",
     "targetWord": "bahn",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-bahn-zeit",
@@ -5725,6 +5851,24 @@ export const generatedWortleiterPuzzles = [
     "wordLength": 4,
     "optimalSteps": 5,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-bahn-zimt",
+    "version": 8,
+    "startWord": "bahn",
+    "targetWord": "zimt",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-zimt-bahn",
+    "version": 8,
+    "startWord": "zimt",
+    "targetWord": "bahn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
   },
   {
     "id": "wortleiter-bahn-zinn",
@@ -11672,8 +11816,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bart",
     "targetWord": "lehm",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-lehm-bart",
@@ -11681,8 +11825,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "lehm",
     "targetWord": "bart",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bart-lied",
@@ -11888,7 +12032,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bart",
     "targetWord": "mohn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -11897,7 +12041,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "mohn",
     "targetWord": "bart",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -12374,8 +12518,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bart",
     "targetWord": "ruhm",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-ruhm-bart",
@@ -12383,8 +12527,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "ruhm",
     "targetWord": "bart",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bart-saal",
@@ -12446,7 +12590,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bart",
     "targetWord": "sekt",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -12455,7 +12599,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "sekt",
     "targetWord": "bart",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -12500,7 +12644,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bart",
     "targetWord": "sohn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -12509,7 +12653,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "sohn",
     "targetWord": "bart",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -12842,7 +12986,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bart",
     "targetWord": "zahl",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -12851,7 +12995,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zahl",
     "targetWord": "bart",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -12860,8 +13004,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bart",
     "targetWord": "zahn",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-zahn-bart",
@@ -12869,8 +13013,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zahn",
     "targetWord": "bart",
     "wordLength": 4,
-    "optimalSteps": 4,
-    "difficulty": "medium"
+    "optimalSteps": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortleiter-bart-zaun",
@@ -13940,7 +14084,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "baum",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -13949,7 +14093,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "baum",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -14293,6 +14437,24 @@ export const generatedWortleiterPuzzles = [
     "wordLength": 4,
     "optimalSteps": 4,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-baum-meer",
+    "version": 8,
+    "startWord": "baum",
+    "targetWord": "meer",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-meer-baum",
+    "version": 8,
+    "startWord": "meer",
+    "targetWord": "baum",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
   },
   {
     "id": "wortleiter-baum-mehl",
@@ -19639,6 +19801,24 @@ export const generatedWortleiterPuzzles = [
     "wordLength": 4,
     "optimalSteps": 5,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-berg-ruhm",
+    "version": 8,
+    "startWord": "berg",
+    "targetWord": "ruhm",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-ruhm-berg",
+    "version": 8,
+    "startWord": "ruhm",
+    "targetWord": "berg",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
   },
   {
     "id": "wortleiter-berg-saal",
@@ -26990,8 +27170,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "bund",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bund-blut",
@@ -26999,8 +27179,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bund",
     "targetWord": "blut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-blut-dach",
@@ -27332,7 +27512,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "hahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -27341,7 +27521,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "hahn",
     "targetWord": "blut",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -27602,13 +27782,31 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "huhn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-huhn-blut",
     "version": 8,
     "startWord": "huhn",
+    "targetWord": "blut",
+    "wordLength": 4,
+    "optimalSteps": 5,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-blut-hund",
+    "version": 8,
+    "startWord": "blut",
+    "targetWord": "hund",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-hund-blut",
+    "version": 8,
+    "startWord": "hund",
     "targetWord": "blut",
     "wordLength": 4,
     "optimalSteps": 6,
@@ -27620,7 +27818,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -27629,7 +27827,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "blut",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -27939,6 +28137,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortleiter-blut-meer",
+    "version": 8,
+    "startWord": "blut",
+    "targetWord": "meer",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-meer-blut",
+    "version": 8,
+    "startWord": "meer",
+    "targetWord": "blut",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-blut-mehl",
     "version": 8,
     "startWord": "blut",
@@ -27998,8 +28214,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "mohn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-mohn-blut",
@@ -28007,8 +28223,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "mohn",
     "targetWord": "blut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-blut-mond",
@@ -28466,8 +28682,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "ruhm",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-ruhm-blut",
@@ -28475,8 +28691,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "ruhm",
     "targetWord": "blut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-blut-saal",
@@ -28988,7 +29204,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "blut",
     "targetWord": "zahn",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -28997,7 +29213,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zahn",
     "targetWord": "blut",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -31287,13 +31503,31 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "medium"
   },
   {
+    "id": "wortleiter-boot-zahl",
+    "version": 8,
+    "startWord": "boot",
+    "targetWord": "zahl",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-zahl-boot",
+    "version": 8,
+    "startWord": "zahl",
+    "targetWord": "boot",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-boot-zahn",
     "version": 8,
     "startWord": "boot",
     "targetWord": "zahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-zahn-boot",
@@ -31301,8 +31535,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zahn",
     "targetWord": "boot",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-boot-zart",
@@ -31760,8 +31994,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "brot",
     "targetWord": "hahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-hahn-brot",
@@ -31769,8 +32003,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "hahn",
     "targetWord": "brot",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-brot-hand",
@@ -32030,8 +32264,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "brot",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-brot",
@@ -32039,8 +32273,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "brot",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-brot-kerl",
@@ -32853,6 +33087,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "medium"
   },
   {
+    "id": "wortleiter-brot-ruhm",
+    "version": 8,
+    "startWord": "brot",
+    "targetWord": "ruhm",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-ruhm-brot",
+    "version": 8,
+    "startWord": "ruhm",
+    "targetWord": "brot",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-brot-saal",
     "version": 8,
     "startWord": "brot",
@@ -33290,8 +33542,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "brot",
     "targetWord": "zahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-zahn-brot",
@@ -33299,8 +33551,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zahn",
     "targetWord": "brot",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-brot-zart",
@@ -34707,6 +34959,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-bund-flut",
+    "version": 8,
+    "startWord": "bund",
+    "targetWord": "flut",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-flut-bund",
+    "version": 8,
+    "startWord": "flut",
+    "targetWord": "bund",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-bund-geld",
     "version": 8,
     "startWord": "bund",
@@ -34856,8 +35126,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bund",
     "targetWord": "haut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-haut-bund",
@@ -34865,8 +35135,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "haut",
     "targetWord": "bund",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bund-heck",
@@ -35936,8 +36206,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bund",
     "targetWord": "saat",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-saat-bund",
@@ -35945,8 +36215,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "saat",
     "targetWord": "bund",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bund-saft",
@@ -35954,8 +36224,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "bund",
     "targetWord": "saft",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-saft-bund",
@@ -35963,8 +36233,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "saft",
     "targetWord": "bund",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-bund-satz",
@@ -35983,6 +36253,24 @@ export const generatedWortleiterPuzzles = [
     "wordLength": 4,
     "optimalSteps": 5,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-bund-sekt",
+    "version": 8,
+    "startWord": "bund",
+    "targetWord": "sekt",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-sekt-bund",
+    "version": 8,
+    "startWord": "sekt",
+    "targetWord": "bund",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
   },
   {
     "id": "wortleiter-bund-senf",
@@ -37767,6 +38055,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-dame-erde",
+    "version": 8,
+    "startWord": "dame",
+    "targetWord": "erde",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-erde-dame",
+    "version": 8,
+    "startWord": "erde",
+    "targetWord": "dame",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-dame-fach",
     "version": 8,
     "startWord": "dame",
@@ -38247,6 +38553,24 @@ export const generatedWortleiterPuzzles = [
     "id": "wortleiter-hund-dame",
     "version": 8,
     "startWord": "hund",
+    "targetWord": "dame",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-dame-jahr",
+    "version": 8,
+    "startWord": "dame",
+    "targetWord": "jahr",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-jahr-dame",
+    "version": 8,
+    "startWord": "jahr",
     "targetWord": "dame",
     "wordLength": 4,
     "optimalSteps": 6,
@@ -64641,6 +64965,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-flug-hahn",
+    "version": 8,
+    "startWord": "flug",
+    "targetWord": "hahn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-hahn-flug",
+    "version": 8,
+    "startWord": "hahn",
+    "targetWord": "flug",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-flug-hase",
     "version": 8,
     "startWord": "flug",
@@ -64707,6 +65049,24 @@ export const generatedWortleiterPuzzles = [
     "id": "wortleiter-heft-flug",
     "version": 8,
     "startWord": "heft",
+    "targetWord": "flug",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-flug-jahr",
+    "version": 8,
+    "startWord": "flug",
+    "targetWord": "jahr",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-jahr-flug",
+    "version": 8,
+    "startWord": "jahr",
     "targetWord": "flug",
     "wordLength": 4,
     "optimalSteps": 6,
@@ -65217,6 +65577,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-flug-zahn",
+    "version": 8,
+    "startWord": "flug",
+    "targetWord": "zahn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-zahn-flug",
+    "version": 8,
+    "startWord": "zahn",
+    "targetWord": "flug",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-flug-zart",
     "version": 8,
     "startWord": "flug",
@@ -65366,8 +65744,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "flut",
     "targetWord": "hahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-hahn-flut",
@@ -65375,8 +65753,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "hahn",
     "targetWord": "flut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-flut-hanf",
@@ -65541,13 +65919,31 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-flut-huhn",
+    "version": 8,
+    "startWord": "flut",
+    "targetWord": "huhn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-huhn-flut",
+    "version": 8,
+    "startWord": "huhn",
+    "targetWord": "flut",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-flut-jahr",
     "version": 8,
     "startWord": "flut",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-flut",
@@ -65555,8 +65951,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "flut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-flut-kerl",
@@ -65865,6 +66261,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "medium"
   },
   {
+    "id": "wortleiter-flut-mohn",
+    "version": 8,
+    "startWord": "flut",
+    "targetWord": "mohn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-mohn-flut",
+    "version": 8,
+    "startWord": "mohn",
+    "targetWord": "flut",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-flut-mord",
     "version": 8,
     "startWord": "flut",
@@ -66151,6 +66565,24 @@ export const generatedWortleiterPuzzles = [
     "wordLength": 4,
     "optimalSteps": 5,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-flut-ruhm",
+    "version": 8,
+    "startWord": "flut",
+    "targetWord": "ruhm",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-ruhm-flut",
+    "version": 8,
+    "startWord": "ruhm",
+    "targetWord": "flut",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
   },
   {
     "id": "wortleiter-flut-saal",
@@ -66536,8 +66968,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "flut",
     "targetWord": "zahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-zahn-flut",
@@ -66545,8 +66977,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zahn",
     "targetWord": "flut",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-flut-zart",
@@ -74917,6 +75349,24 @@ export const generatedWortleiterPuzzles = [
     "wordLength": 4,
     "optimalSteps": 4,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortleiter-gurt-ruhm",
+    "version": 8,
+    "startWord": "gurt",
+    "targetWord": "ruhm",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-ruhm-gurt",
+    "version": 8,
+    "startWord": "ruhm",
+    "targetWord": "gurt",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
   },
   {
     "id": "wortleiter-gurt-saal",
@@ -84554,7 +85004,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "haut",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -84563,7 +85013,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "haut",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -106514,8 +106964,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "laub",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-laub-jahr",
@@ -106523,8 +106973,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "laub",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-laut",
@@ -106532,7 +106982,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "laut",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -106541,7 +106991,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "laut",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -106694,8 +107144,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "mist",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-mist-jahr",
@@ -106703,8 +107153,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "mist",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-mohn",
@@ -106820,8 +107270,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "name",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-name-jahr",
@@ -106829,8 +107279,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "name",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-nase",
@@ -106995,6 +107445,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-jahr-puls",
+    "version": 8,
+    "startWord": "jahr",
+    "targetWord": "puls",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-puls-jahr",
+    "version": 8,
+    "startWord": "puls",
+    "targetWord": "jahr",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-jahr-rabe",
     "version": 8,
     "startWord": "jahr",
@@ -107126,8 +107594,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "rost",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-rost-jahr",
@@ -107135,8 +107603,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "rost",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-ruhm",
@@ -107180,7 +107648,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "saat",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -107189,7 +107657,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "saat",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -107198,7 +107666,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "saft",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -107207,7 +107675,7 @@ export const generatedWortleiterPuzzles = [
     "startWord": "saft",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 5,
+    "optimalSteps": 4,
     "difficulty": "medium"
   },
   {
@@ -107234,8 +107702,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "satz",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-satz-jahr",
@@ -107243,8 +107711,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "satz",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-sekt",
@@ -107342,8 +107810,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "taft",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-taft-jahr",
@@ -107351,8 +107819,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "taft",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-takt",
@@ -107360,8 +107828,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "jahr",
     "targetWord": "takt",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-takt-jahr",
@@ -107369,8 +107837,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "takt",
     "targetWord": "jahr",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-jahr-teig",
@@ -140480,8 +140948,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "mist",
     "targetWord": "zahn",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-zahn-mist",
@@ -140489,8 +140957,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zahn",
     "targetWord": "mist",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-mist-zart",
@@ -157377,6 +157845,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-puls-zahn",
+    "version": 8,
+    "startWord": "puls",
+    "targetWord": "zahn",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-zahn-puls",
+    "version": 8,
+    "startWord": "zahn",
+    "targetWord": "puls",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-puls-zart",
     "version": 8,
     "startWord": "puls",
@@ -163155,6 +163641,24 @@ export const generatedWortleiterPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortleiter-rose-stil",
+    "version": 8,
+    "startWord": "rose",
+    "targetWord": "stil",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
+    "id": "wortleiter-stil-rose",
+    "version": 8,
+    "startWord": "stil",
+    "targetWord": "rose",
+    "wordLength": 4,
+    "optimalSteps": 6,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortleiter-rose-taft",
     "version": 8,
     "startWord": "rose",
@@ -163196,8 +163700,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "rose",
     "targetWord": "teig",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-teig-rose",
@@ -163205,8 +163709,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "teig",
     "targetWord": "rose",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-rose-teil",
@@ -163214,8 +163718,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "rose",
     "targetWord": "teil",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-teil-rose",
@@ -163223,8 +163727,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "teil",
     "targetWord": "rose",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-rose-test",
@@ -164492,8 +164996,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "ruhm",
     "targetWord": "saat",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-saat-ruhm",
@@ -164501,8 +165005,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "saat",
     "targetWord": "ruhm",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-ruhm-saft",
@@ -164510,8 +165014,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "ruhm",
     "targetWord": "saft",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-saft-ruhm",
@@ -164519,8 +165023,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "saft",
     "targetWord": "ruhm",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-ruhm-sand",
@@ -164924,8 +165428,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "ruhm",
     "targetWord": "zart",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-zart-ruhm",
@@ -164933,8 +165437,8 @@ export const generatedWortleiterPuzzles = [
     "startWord": "zart",
     "targetWord": "ruhm",
     "wordLength": 4,
-    "optimalSteps": 6,
-    "difficulty": "hard"
+    "optimalSteps": 5,
+    "difficulty": "medium"
   },
   {
     "id": "wortleiter-ruhm-zaun",

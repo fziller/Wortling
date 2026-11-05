@@ -25,5 +25,7 @@ export function restoreWabenwortPuzzle(value: unknown): WabenwortPuzzle | null {
   const puzzle = value as Partial<WabenwortPuzzle> | null;
   if (!puzzle || !Array.isArray(puzzle.letters) || puzzle.letters.length !== 7 || typeof puzzle.centerLetter !== "string" || !Array.isArray(puzzle.words) || !Array.isArray(puzzle.allowedWords)) return null;
   if (typeof puzzle.bronzeWords !== "number" || typeof puzzle.silverWords !== "number" || typeof puzzle.goldWords !== "number") return null;
-  return { ...puzzle, id: typeof puzzle.id === "string" ? puzzle.id : `wabenwort-restored-${Date.now()}`, version: typeof puzzle.version === "number" ? puzzle.version : WABENWORT_CONTENT_VERSION } as WabenwortPuzzle;
+  const current = wabenwortPuzzles.find((item) => item.centerLetter === puzzle.centerLetter && item.letters.every((letter) => puzzle.letters!.includes(letter)));
+  const clean = current ?? { ...puzzle, words: puzzle.words.filter((item) => !item.word.includes("nigger")), allowedWords: puzzle.allowedWords.filter((word) => !word.includes("nigger")) };
+  return { ...clean, id: typeof puzzle.id === "string" ? puzzle.id : `wabenwort-restored-${Date.now()}`, version: WABENWORT_CONTENT_VERSION, letters: [...clean.letters!], words: [...clean.words!], allowedWords: [...clean.allowedWords!] } as WabenwortPuzzle;
 }

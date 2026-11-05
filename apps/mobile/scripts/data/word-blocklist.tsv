@@ -21,6 +21,7 @@ term	scope	category	note
 #   "krüppel"-> verkrüppeln (to deform; still ableist, so blocking is fine)
 #
 # --- Disability-based insults ---
+nigger	substring	racism	Racist slur and inflections
 spast	exact	disability	Spast — ableist insult
 spasti	exact	disability	Spasti — ableist insult
 spasten	exact	disability	Spasten — ableist insult (plural)

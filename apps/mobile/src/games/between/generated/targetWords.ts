@@ -82,8 +82,6 @@ export const generatedTargetWords = [
   "creek",
   "cross",
   "curry",
-  "daddy",
-  "daily",
   "dalli",
   "dämon",
   "dandy",

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createWabenwortState, getWabenwortRank, revealWabenwortSolution, submitWabenwortWord } from "./engine";
+import { restoreWabenwortPuzzle } from "./daily";
 import type { WabenwortPuzzle } from "./types";
 
 const puzzle: WabenwortPuzzle = {
@@ -24,6 +25,12 @@ const puzzle: WabenwortPuzzle = {
 };
 
 describe("Wabenwort engine", () => {
+  it("removes blocked words from restored puzzles without discarding progress", () => {
+    const saved = { ...puzzle, letters: ["n", "i", "g", "e", "r", "x", "z"], centerLetter: "x", allowedWords: ["nigger", "exigieren"] };
+    const restored = restoreWabenwortPuzzle(saved);
+    expect(restored?.id).toBe(saved.id);
+    expect(restored?.allowedWords).toEqual(["exigieren"]);
+  });
   it("requires center letter and only honeycomb letters", () => {
     const state = createWabenwortState(puzzle);
     expect(submitWabenwortWord(puzzle, state, "ehre").ok).toBe(false);

@@ -921,6 +921,12 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
+    "word": "baht",
+    "zipf": 2.94,
+    "tier": "medium",
+    "bucket": "base"
+  },
+  {
     "word": "bald",
     "zipf": 5.45,
     "tier": "easy",
@@ -3663,6 +3669,12 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "fose",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "foto",
     "zipf": 4.89,
     "tier": "easy",
@@ -3874,6 +3886,12 @@ export const generatedWordMeta = [
   },
   {
     "word": "gaio",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
+    "word": "gake",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -4521,6 +4539,12 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "gyre",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "haar",
     "zipf": 4.65,
     "tier": "easy",
@@ -4788,6 +4812,12 @@ export const generatedWordMeta = [
     "word": "heda",
     "zipf": 2.94,
     "tier": "medium",
+    "bucket": "base"
+  },
+  {
+    "word": "hede",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "base"
   },
   {
@@ -5475,6 +5505,12 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
+    "word": "imse",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "inan",
     "zipf": 1,
     "tier": "unknown",
@@ -5883,6 +5919,12 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
+    "word": "kade",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "kadi",
     "zipf": 1,
     "tier": "unknown",
@@ -5922,6 +5964,12 @@ export const generatedWordMeta = [
     "word": "kahn",
     "zipf": 3.56,
     "tier": "medium",
+    "bucket": "base"
+  },
+  {
+    "word": "kaje",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "base"
   },
   {
@@ -10785,6 +10833,12 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
+    "word": "saki",
+    "zipf": 2.94,
+    "tier": "medium",
+    "bucket": "base"
+  },
+  {
     "word": "salb",
     "zipf": 1,
     "tier": "unknown",
@@ -13686,6 +13740,12 @@ export const generatedWordMeta = [
     "word": "yeti",
     "zipf": 2.88,
     "tier": "hard",
+    "bucket": "base"
+  },
+  {
+    "word": "yips",
+    "zipf": 1,
+    "tier": "unknown",
     "bucket": "base"
   },
   {

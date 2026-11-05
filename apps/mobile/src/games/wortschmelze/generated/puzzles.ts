@@ -4809,18 +4809,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "et"
     },
     {
-      "answer": "pandaddy",
-      "left": "panda",
-      "right": "daddy",
-      "overlap": "da"
-    },
-    {
-      "answer": "pandaily",
-      "left": "panda",
-      "right": "daily",
-      "overlap": "da"
-    },
-    {
       "answer": "pandalli",
       "left": "panda",
       "right": "dalli",
@@ -17625,18 +17613,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "paket",
       "right": "etwas",
       "overlap": "et"
-    },
-    {
-      "answer": "pandaddy",
-      "left": "panda",
-      "right": "daddy",
-      "overlap": "da"
-    },
-    {
-      "answer": "pandaily",
-      "left": "panda",
-      "right": "daily",
-      "overlap": "da"
     },
     {
       "answer": "pandalli",
@@ -32947,6 +32923,12 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "la"
     },
     {
+      "answer": "ebolaude",
+      "left": "ebola",
+      "right": "laude",
+      "overlap": "la"
+    },
+    {
       "answer": "ebolaufe",
       "left": "ebola",
       "right": "laufe",
@@ -42535,18 +42517,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "da"
     },
     {
-      "answer": "goudaddy",
-      "left": "gouda",
-      "right": "daddy",
-      "overlap": "da"
-    },
-    {
-      "answer": "goudaily",
-      "left": "gouda",
-      "right": "daily",
-      "overlap": "da"
-    },
-    {
       "answer": "goudalli",
       "left": "gouda",
       "right": "dalli",
@@ -47650,6 +47620,12 @@ export const generatedWortschmelzePuzzles = {
       "answer": "hollauch",
       "left": "holla",
       "right": "lauch",
+      "overlap": "la"
+    },
+    {
+      "answer": "hollaude",
+      "left": "holla",
+      "right": "laude",
       "overlap": "la"
     },
     {
@@ -58033,6 +58009,84 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ch"
     },
     {
+      "answer": "laudebüt",
+      "left": "laude",
+      "right": "debüt",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudeckt",
+      "left": "laude",
+      "right": "deckt",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudehnt",
+      "left": "laude",
+      "right": "dehnt",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudekan",
+      "left": "laude",
+      "right": "dekan",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudelta",
+      "left": "laude",
+      "right": "delta",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudemut",
+      "left": "laude",
+      "right": "demut",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudenke",
+      "left": "laude",
+      "right": "denke",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudenkt",
+      "left": "laude",
+      "right": "denkt",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudepot",
+      "left": "laude",
+      "right": "depot",
+      "overlap": "de"
+    },
+    {
+      "answer": "lauderbe",
+      "left": "laude",
+      "right": "derbe",
+      "overlap": "de"
+    },
+    {
+      "answer": "lauderby",
+      "left": "laude",
+      "right": "derby",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudeute",
+      "left": "laude",
+      "right": "deute",
+      "overlap": "de"
+    },
+    {
+      "answer": "laudevon",
+      "left": "laude",
+      "right": "devon",
+      "overlap": "de"
+    },
+    {
       "answer": "laufegen",
       "left": "laufe",
       "right": "fegen",
@@ -67942,18 +67996,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "pandacht",
       "left": "panda",
       "right": "dacht",
-      "overlap": "da"
-    },
-    {
-      "answer": "pandaddy",
-      "left": "panda",
-      "right": "daddy",
-      "overlap": "da"
-    },
-    {
-      "answer": "pandaily",
-      "left": "panda",
-      "right": "daily",
       "overlap": "da"
     },
     {

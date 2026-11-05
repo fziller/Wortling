@@ -24,9 +24,9 @@ describe("between engine", () => {
   it("shows available letters for the active input position", () => {
     expect(getOpenAlphabetLetters("insel", "kuppe", 0)).toEqual(["I", "J", "K"]);
     expect(getOpenAlphabetLetters("hanau", "insel", 0)).toEqual(["H", "I"]);
-    expect(getOpenAlphabetLetters("insel", "kuppe", 1, ["j", "", "", "", ""])).toEqual(["A", "Ä", "E", "I", "O", "U", "Ü"]);
+    expect(getOpenAlphabetLetters("insel", "kuppe", 1, ["j", "", "", "", ""])).toEqual("AÄBCDEFGHIJKLMNOÖPQ RSTUÜVWXYZ".replace(" ", "").split(""));
     expect(getOpenAlphabetLetters("insel", "kuppe", 1, ["a", "", "", "", ""])).toEqual([]);
-    expect(getOpenAlphabetLetters("hanau", "hanaw", 4, ["h", "a", "n", "a", ""])).toEqual([]);
+    expect(getOpenAlphabetLetters("hanau", "hanaw", 4, ["h", "a", "n", "a", ""])).toEqual(["Ü", "V"]);
     expect(getOpenAlphabetLetters("rügen", "rumpf", 1, ["r", "", "", "", ""])).toEqual(["U", "Ü"]);
   });
 

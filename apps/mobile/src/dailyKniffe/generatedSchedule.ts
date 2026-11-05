@@ -10952,36 +10952,6 @@ export const dailyKniffSchedule = {
       }
     ]
   },
-  "2027-10-27": {
-    "dateKey": "2027-10-27",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2027-10-27:worttreffer",
-        "answer": "winzig",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 7
-      },
-      {
-        "gameId": "formwort",
-        "puzzleId": "daily-v2:2027-10-27:formwort",
-        "answer": "östlich",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "wortcode",
-        "puzzleId": "daily-v2:2027-10-27:wortcode",
-        "answer": "daily",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 6
-      }
-    ]
-  },
   "2027-10-28": {
     "dateKey": "2027-10-28",
     "scheduleVersion": 2,
@@ -16919,36 +16889,6 @@ export const dailyKniffSchedule = {
         "wordLength": 7,
         "difficulty": "hard",
         "contentVersion": 6
-      }
-    ]
-  },
-  "2028-05-15": {
-    "dateKey": "2028-05-15",
-    "scheduleVersion": 2,
-    "puzzles": [
-      {
-        "gameId": "anagramm",
-        "puzzleId": "daily-v2:2028-05-15:anagramm",
-        "answer": "barbar",
-        "wordLength": 6,
-        "difficulty": "medium",
-        "contentVersion": 5
-      },
-      {
-        "gameId": "galgenwort",
-        "puzzleId": "daily-v2:2028-05-15:galgenwort",
-        "answer": "favorit",
-        "wordLength": 7,
-        "difficulty": "hard",
-        "contentVersion": 6
-      },
-      {
-        "gameId": "worttreffer",
-        "puzzleId": "daily-v2:2028-05-15:worttreffer",
-        "answer": "daddy",
-        "wordLength": 5,
-        "difficulty": "easy",
-        "contentVersion": 7
       }
     ]
   },
@@ -32879,6 +32819,66 @@ export const dailyKniffSchedule = {
         "wordLength": 6,
         "difficulty": "medium",
         "contentVersion": 6
+      }
+    ]
+  },
+  "2027-10-27": {
+    "dateKey": "2027-10-27",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2027-10-27:worttreffer",
+        "answer": "tschau",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 8
+      },
+      {
+        "gameId": "formwort",
+        "puzzleId": "daily-v2:2027-10-27:formwort",
+        "answer": "atemnot",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "wortcode",
+        "puzzleId": "daily-v2:2027-10-27:wortcode",
+        "answer": "tonic",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 7
+      }
+    ]
+  },
+  "2028-05-15": {
+    "dateKey": "2028-05-15",
+    "scheduleVersion": 2,
+    "puzzles": [
+      {
+        "gameId": "anagramm",
+        "puzzleId": "daily-v2:2028-05-15:anagramm",
+        "answer": "detail",
+        "wordLength": 6,
+        "difficulty": "medium",
+        "contentVersion": 6
+      },
+      {
+        "gameId": "galgenwort",
+        "puzzleId": "daily-v2:2028-05-15:galgenwort",
+        "answer": "wirksam",
+        "wordLength": 7,
+        "difficulty": "hard",
+        "contentVersion": 7
+      },
+      {
+        "gameId": "worttreffer",
+        "puzzleId": "daily-v2:2028-05-15:worttreffer",
+        "answer": "spatz",
+        "wordLength": 5,
+        "difficulty": "easy",
+        "contentVersion": 8
       }
     ]
   }

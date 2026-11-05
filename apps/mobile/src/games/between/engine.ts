@@ -5,8 +5,6 @@ const collator = new Intl.Collator("de-DE", { sensitivity: "variant" });
 const alphabet = "aäbcdefghijklmnoöpqrstuüvwxyz";
 const allowedGuessSet = new Set(allowedGuesses);
 const wordRankByWord = new Map(allowedGuesses.map((word, index) => [word, index]));
-const openAlphabetCache = new Map<string, string[]>();
-const OPEN_ALPHABET_CACHE_LIMIT = 512;
 
 export function normalizeWord(word: string): string {
   return word.trim().toLocaleLowerCase("de-DE").replace(/ß/g, "ss");
@@ -154,56 +152,17 @@ export function getOpenAlphabetLetters(
     return alphabet.toLocaleUpperCase("de-DE").split("");
   }
 
-  const cacheKey = `${normalizedLower}\u0000${normalizedUpper}\u0000${prefix}`;
-  const cached = openAlphabetCache.get(cacheKey);
-  if (cached) return cached;
-
-  const firstOpenIndex = findFirstOpenIndex(normalizedLower);
-  const firstClosedIndex = findFirstClosedIndex(normalizedUpper);
-  const availableLetters = new Set<string>();
-
-  for (let wordIndex = firstOpenIndex; wordIndex < firstClosedIndex; wordIndex += 1) {
-    const word = allowedGuesses[wordIndex];
-    if (word.startsWith(prefix)) availableLetters.add(word[prefix.length]);
-  }
-
-  const result = alphabet
+  const remaining = WORD_LENGTH - index - 1;
+  return alphabet
     .split("")
-    .filter((letter) => availableLetters.has(letter))
+    .filter((letter) => {
+      const start = prefix + letter;
+      return compareWords(start + "z".repeat(remaining), normalizedLower) > 0
+        && compareWords(start + "a".repeat(remaining), normalizedUpper) < 0;
+    })
     .join("")
     .toLocaleUpperCase("de-DE")
     .split("");
-
-  if (openAlphabetCache.size >= OPEN_ALPHABET_CACHE_LIMIT) openAlphabetCache.clear();
-  openAlphabetCache.set(cacheKey, result);
-
-  return result;
-}
-
-function findFirstOpenIndex(bound: string): number {
-  let low = 0;
-  let high = allowedGuesses.length;
-
-  while (low < high) {
-    const middle = Math.floor((low + high) / 2);
-    if (compareWords(allowedGuesses[middle], bound) <= 0) low = middle + 1;
-    else high = middle;
-  }
-
-  return low;
-}
-
-function findFirstClosedIndex(bound: string): number {
-  let low = 0;
-  let high = allowedGuesses.length;
-
-  while (low < high) {
-    const middle = Math.floor((low + high) / 2);
-    if (compareWords(allowedGuesses[middle], bound) < 0) low = middle + 1;
-    else high = middle;
-  }
-
-  return low;
 }
 
 

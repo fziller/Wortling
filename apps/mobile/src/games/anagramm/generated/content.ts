@@ -32,6 +32,7 @@ export const generatedAnagrammTargetsByLength = {
     "baby",
     "bach",
     "baff",
+    "baht",
     "bald",
     "bart",
     "bass",
@@ -452,6 +453,7 @@ export const generatedAnagrammTargetsByLength = {
     "saal",
     "safe",
     "saft",
+    "saki",
     "sali",
     "sand",
     "sani",
@@ -663,8 +665,6 @@ export const generatedAnagrammTargetsByLength = {
     "creek",
     "cross",
     "curry",
-    "daddy",
-    "daily",
     "dalli",
     "dämon",
     "dandy",
@@ -1164,6 +1164,7 @@ export const generatedAnagrammTargetsByLength = {
     "autsch",
     "auweia",
     "avatar",
+    "avenue",
     "balkon",
     "ballon",
     "bandit",
@@ -1508,7 +1509,6 @@ export const generatedAnagrammTargetsByLength = {
     "newton",
     "nichts",
     "nieder",
-    "nigger",
     "nimmer",
     "niveau",
     "normal",
@@ -3289,6 +3289,7 @@ export const generatedAnagrammTargetsByPreset = {
       "baby",
       "bach",
       "baff",
+      "baht",
       "bald",
       "bart",
       "bass",
@@ -3709,6 +3710,7 @@ export const generatedAnagrammTargetsByPreset = {
       "saal",
       "safe",
       "saft",
+      "saki",
       "sali",
       "sand",
       "sani",
@@ -3920,8 +3922,6 @@ export const generatedAnagrammTargetsByPreset = {
       "creek",
       "cross",
       "curry",
-      "daddy",
-      "daily",
       "dalli",
       "dämon",
       "dandy",
@@ -4421,6 +4421,7 @@ export const generatedAnagrammTargetsByPreset = {
       "autsch",
       "auweia",
       "avatar",
+      "avenue",
       "balkon",
       "ballon",
       "bandit",
@@ -4765,7 +4766,6 @@ export const generatedAnagrammTargetsByPreset = {
       "newton",
       "nichts",
       "nieder",
-      "nigger",
       "nimmer",
       "niveau",
       "normal",
@@ -6545,6 +6545,7 @@ export const generatedAnagrammTargetsByPreset = {
       "baby",
       "bach",
       "baff",
+      "baht",
       "bald",
       "bart",
       "bass",
@@ -7000,6 +7001,7 @@ export const generatedAnagrammTargetsByPreset = {
       "safe",
       "saft",
       "saht",
+      "saki",
       "sali",
       "sand",
       "sang",
@@ -7247,8 +7249,6 @@ export const generatedAnagrammTargetsByPreset = {
       "creek",
       "cross",
       "curry",
-      "daddy",
-      "daily",
       "dalli",
       "dämon",
       "dandy",
@@ -7851,6 +7851,7 @@ export const generatedAnagrammTargetsByPreset = {
       "autsch",
       "auweia",
       "avatar",
+      "avenue",
       "balkon",
       "ballon",
       "bandit",
@@ -8307,7 +8308,6 @@ export const generatedAnagrammTargetsByPreset = {
       "newton",
       "nichts",
       "nieder",
-      "nigger",
       "nimmer",
       "nimmst",
       "niveau",
@@ -10666,6 +10666,7 @@ export const generatedAnagrammTargetsByPreset = {
       "bach",
       "bade",
       "baff",
+      "baht",
       "bald",
       "balg",
       "ball",
@@ -11382,6 +11383,7 @@ export const generatedAnagrammTargetsByPreset = {
       "sagt",
       "sähe",
       "saht",
+      "saki",
       "sali",
       "salz",
       "samt",
@@ -11815,8 +11817,6 @@ export const generatedAnagrammTargetsByPreset = {
       "curie",
       "curry",
       "dacht",
-      "daddy",
-      "daily",
       "dalli",
       "damme",
       "dämon",
@@ -12363,6 +12363,7 @@ export const generatedAnagrammTargetsByPreset = {
       "lasst",
       "lässt",
       "lauch",
+      "laude",
       "laufe",
       "lauft",
       "läuft",
@@ -13251,6 +13252,7 @@ export const generatedAnagrammTargetsByPreset = {
       "auweia",
       "avanti",
       "avatar",
+      "avenue",
       "badest",
       "balkon",
       "bällen",
@@ -14500,7 +14502,6 @@ export const generatedAnagrammTargetsByPreset = {
       "nicken",
       "nieder",
       "niesen",
-      "nigger",
       "nimmer",
       "nimmst",
       "nippen",
@@ -21892,6 +21893,10 @@ export const generatedAnagrammSolutionsBySignature = {
     "abff": [
       "baff"
     ],
+    "abht": [
+      "baht",
+      "habt"
+    ],
     "abdl": [
       "bald",
       "blad"
@@ -22643,6 +22648,12 @@ export const generatedAnagrammSolutionsBySignature = {
       "imin",
       "mini"
     ],
+    "eims": [
+      "imse",
+      "mies",
+      "mise",
+      "seim"
+    ],
     "einn": [
       "inne",
       "nein"
@@ -22945,11 +22956,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "emnü": [
       "menü"
-    ],
-    "eims": [
-      "mies",
-      "mise",
-      "seim"
     ],
     "eimz": [
       "miez",
@@ -23293,6 +23299,10 @@ export const generatedAnagrammSolutionsBySignature = {
     "ertu": [
       "rute",
       "treu"
+    ],
+    "aiks": [
+      "saki",
+      "skai"
     ],
     "adns": [
       "sand"
@@ -24004,12 +24014,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "crruy": [
       "curry"
     ],
-    "adddy": [
-      "daddy"
-    ],
-    "adily": [
-      "daily"
-    ],
     "adill": [
       "dalli"
     ],
@@ -24618,6 +24622,7 @@ export const generatedAnagrammSolutionsBySignature = {
       "kakao"
     ],
     "aeklm": [
+      "kalme",
       "kamel",
       "makel",
       "makle"
@@ -25156,7 +25161,8 @@ export const generatedAnagrammSolutionsBySignature = {
       "salsa"
     ],
     "achss": [
-      "sachs"
+      "sachs",
+      "schas"
     ],
     "alnos": [
       "salon"
@@ -25533,7 +25539,8 @@ export const generatedAnagrammSolutionsBySignature = {
       "agilen",
       "einlag",
       "genial",
-      "inegal"
+      "inegal",
+      "inlage"
     ],
     "aehmnt": [
       "ahmten",
@@ -25733,6 +25740,9 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "aaartv": [
       "avatar"
+    ],
+    "aeenuv": [
+      "avenue"
     ],
     "abeltt": [
       "balett",
@@ -26366,7 +26376,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "egginr": [
       "gering",
-      "nigger",
       "riggen"
     ],
     "ceghru": [
@@ -26779,6 +26788,10 @@ export const generatedAnagrammSolutionsBySignature = {
     "ekrrüz": [
       "kürzer"
     ],
+    "aalmps": [
+      "lampas",
+      "plasma"
+    ],
     "äeglnr": [
       "länger"
     ],
@@ -27086,9 +27099,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "aaklpt": [
       "plakat"
-    ],
-    "aalmps": [
-      "plasma"
     ],
     "ailnpt": [
       "platin"
@@ -29197,6 +29207,10 @@ export const generatedAnagrammSolutionsBySignature = {
     "cghilmö": [
       "möglich"
     ],
+    "eelmott": [
+      "molette",
+      "omelett"
+    ],
     "achmnor": [
       "monarch"
     ],
@@ -29308,9 +29322,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "ailmopy": [
       "olympia"
-    ],
-    "eelmott": [
-      "omelett"
     ],
     "moopssu": [
       "opossum"

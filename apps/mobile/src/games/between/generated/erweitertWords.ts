@@ -100,8 +100,6 @@ export const generatedErweitertWords = [
   "creek",
   "cross",
   "curry",
-  "daddy",
-  "daily",
   "dalli",
   "dämon",
   "dandy",

@@ -35,6 +35,38 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
+    "id": "wortkasten-abcdefghilnä-a,b,l|c,d,e|f,g,h|i,n,ä",
+    "sides": [
+      [
+        "a",
+        "b",
+        "l"
+      ],
+      [
+        "c",
+        "d",
+        "e"
+      ],
+      [
+        "f",
+        "g",
+        "h"
+      ],
+      [
+        "i",
+        "n",
+        "ä"
+      ]
+    ],
+    "solutionWords": [
+      "bildfläche",
+      "eagle",
+      "eben"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-abcdefghilnr-a,b,d|c,e,g|f,h,n|i,l,r",
     "sides": [
       [
@@ -98,6 +130,38 @@ export const generatedWortkastenPuzzles = [
       "eben",
       "nach",
       "hafen"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdefghiloä-a,c,l|b,o,ä|d,e,g|f,h,i",
+    "sides": [
+      [
+        "a",
+        "c",
+        "l"
+      ],
+      [
+        "d",
+        "e",
+        "g"
+      ],
+      [
+        "f",
+        "h",
+        "i"
+      ],
+      [
+        "b",
+        "o",
+        "ä"
+      ]
+    ],
+    "solutionWords": [
+      "bildfläche",
+      "eagle",
+      "echo"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -341,6 +405,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-abcdefhilnrö-a,e,l|b,d,h|c,f,i|n,r,ö",
+    "sides": [
+      [
+        "a",
+        "e",
+        "l"
+      ],
+      [
+        "b",
+        "d",
+        "h"
+      ],
+      [
+        "c",
+        "f",
+        "i"
+      ],
+      [
+        "n",
+        "r",
+        "ö"
+      ]
+    ],
+    "solutionWords": [
+      "blöd",
+      "dabeihaben",
+      "nach",
+      "hach",
+      "hafer"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
+  },
+  {
     "id": "wortkasten-abcdefhilnrs-a,e,l|b,d,h|c,f,i|n,r,s",
     "sides": [
       [
@@ -511,72 +609,106 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdefhilpsu-a,f,i|b,d,l|c,e,s|h,p,u",
+    "id": "wortkasten-abcdefhilntö-a,e,l|b,f,h|c,d,i|n,t,ö",
     "sides": [
       [
         "a",
-        "f",
-        "i"
-      ],
-      [
-        "c",
         "e",
-        "s"
-      ],
-      [
-        "b",
-        "d",
         "l"
       ],
       [
-        "h",
-        "p",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "pfui",
-      "ideal",
-      "label",
-      "labil",
-      "lachs"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcdefhinopr-a,e,o|b,i,n|c,p,r|d,f,h",
-    "sides": [
-      [
-        "a",
-        "e",
-        "o"
-      ],
-      [
         "b",
-        "i",
-        "n"
-      ],
-      [
-        "d",
         "f",
         "h"
       ],
       [
         "c",
+        "d",
+        "i"
+      ],
+      [
+        "n",
+        "t",
+        "ö"
+      ]
+    ],
+    "solutionWords": [
+      "blöd",
+      "dabeihaben",
+      "nach",
+      "hach",
+      "haftbefehl"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortkasten-abcdefhinpru-a,e,u|b,c,d|f,h,n|i,p,r",
+    "sides": [
+      [
+        "a",
+        "e",
+        "u"
+      ],
+      [
+        "f",
+        "h",
+        "n"
+      ],
+      [
+        "b",
+        "c",
+        "d"
+      ],
+      [
+        "i",
         "p",
         "r"
       ]
     ],
     "solutionWords": [
-      "paranoid",
+      "pfund",
       "dabeihaben",
       "nach",
       "hach",
-      "hafen"
+      "hafer"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdefhinpsu-a,e,f|b,h,n|c,d,i|p,s,u",
+    "sides": [
+      [
+        "a",
+        "e",
+        "f"
+      ],
+      [
+        "b",
+        "h",
+        "n"
+      ],
+      [
+        "c",
+        "d",
+        "i"
+      ],
+      [
+        "p",
+        "s",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "pfund",
+      "dabeihaben",
+      "nach",
+      "hach",
+      "hades"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcdefhinrst-a,e,t|b,c,i|d,n,s|f,h,r",
@@ -847,106 +979,72 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdeghilnos-a,i,o|b,c,s|d,g,h|e,l,n",
+    "id": "wortkasten-abcdeghilnor-a,d,i|b,l,r|c,e,o|g,h,n",
     "sides": [
       [
-        "a",
-        "i",
+        "c",
+        "e",
         "o"
       ],
       [
-        "b",
-        "c",
-        "s"
-      ],
-      [
-        "d",
-        "g",
-        "h"
-      ],
-      [
-        "e",
-        "l",
-        "n"
-      ]
-    ],
-    "solutionWords": [
-      "bingo",
-      "obdachlos",
-      "sachlich",
-      "hach",
-      "hades"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcdeghilnrs-a,b,i|c,e,g|d,h,l|n,r,s",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
         "a",
-        "b",
-        "i"
-      ],
-      [
-        "d",
-        "h",
-        "l"
-      ],
-      [
-        "n",
-        "r",
-        "s"
-      ]
-    ],
-    "solutionWords": [
-      "brie",
-      "eagle",
-      "eben",
-      "nach",
-      "hades"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcdeghilnru-a,e,u|b,h,n|c,d,i|g,l,r",
-    "sides": [
-      [
-        "a",
-        "e",
-        "u"
-      ],
-      [
-        "b",
-        "h",
-        "n"
-      ],
-      [
-        "c",
         "d",
         "i"
       ],
       [
         "g",
+        "h",
+        "n"
+      ],
+      [
+        "b",
         "l",
         "r"
       ]
     ],
     "solutionWords": [
-      "rund",
-      "dabeihaben",
+      "begierde",
+      "eagle",
+      "eben",
       "nach",
-      "hach",
-      "halblang"
+      "halo"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdeghilnrs-a,d,i|b,g,n|c,e,s|h,l,r",
+    "sides": [
+      [
+        "c",
+        "e",
+        "s"
+      ],
+      [
+        "a",
+        "d",
+        "i"
+      ],
+      [
+        "b",
+        "g",
+        "n"
+      ],
+      [
+        "h",
+        "l",
+        "r"
+      ]
+    ],
+    "solutionWords": [
+      "begierde",
+      "eagle",
+      "eben",
+      "nach",
+      "halsband"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdeghilnrw-a,i,l|b,h,r|c,d,e|g,n,w",
@@ -979,39 +1077,6 @@ export const generatedWortkastenPuzzles = [
       "nach"
     ],
     "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcdeghilnrz-a,d,i|b,h,r|c,e,g|l,n,z",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "a",
-        "d",
-        "i"
-      ],
-      [
-        "l",
-        "n",
-        "z"
-      ],
-      [
-        "b",
-        "h",
-        "r"
-      ]
-    ],
-    "solutionWords": [
-      "reizende",
-      "eagle",
-      "eben",
-      "nach"
-    ],
-    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -1151,37 +1216,36 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abcdeghinruv-a,e,u|b,h,n|c,d,i|g,r,v",
+    "id": "wortkasten-abcdeghinorw-a,d,e|b,c,n|g,i,o|h,r,w",
     "sides": [
       [
-        "a",
-        "e",
-        "u"
-      ],
-      [
         "b",
-        "h",
+        "c",
         "n"
       ],
       [
-        "c",
+        "a",
         "d",
-        "i"
+        "e"
       ],
       [
         "g",
+        "i",
+        "o"
+      ],
+      [
+        "h",
         "r",
-        "v"
+        "w"
       ]
     ],
     "solutionWords": [
-      "brav",
-      "vagabund",
-      "dabeihaben",
+      "nirgendwo",
+      "oben",
       "nach"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 2,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdeghinsuä-a,e,u|b,h,n|c,i,s|d,g,ä",
@@ -1421,38 +1485,36 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdeghknors-a,e,o|b,r,s|c,d,n|g,h,k",
+    "id": "wortkasten-abcdeghklrtv-a,e,h|b,r,v|c,l,t|d,g,k",
     "sides": [
       [
         "a",
         "e",
-        "o"
+        "h"
       ],
       [
         "c",
-        "d",
-        "n"
-      ],
-      [
-        "g",
-        "h",
-        "k"
+        "l",
+        "t"
       ],
       [
         "b",
         "r",
-        "s"
+        "v"
+      ],
+      [
+        "d",
+        "g",
+        "k"
       ]
     ],
     "solutionWords": [
-      "bong",
-      "gackern",
-      "nach",
-      "hach",
-      "hades"
+      "regelrecht",
+      "tabak",
+      "kadaver"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdeghlmnos-a,l,o|b,n,s|c,e,g|d,h,m",
@@ -1557,40 +1619,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdeghlnrsu-a,b,s|c,e,g|d,h,r|l,n,u",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "a",
-        "b",
-        "s"
-      ],
-      [
-        "d",
-        "h",
-        "r"
-      ],
-      [
-        "l",
-        "n",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "bursche",
-      "eagle",
-      "eben",
-      "nach",
-      "hades"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abcdeghlnrtä-a,h,r|b,l,t|c,e,ä|d,g,n",
     "sides": [
       [
@@ -1658,27 +1686,27 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdeghlnstu-a,l,t|b,h,n|c,d,e|g,s,u",
+    "id": "wortkasten-abcdeghlnstä-a,d,h|b,l,t|c,e,ä|g,n,s",
     "sides": [
       [
-        "a",
-        "l",
-        "t"
-      ],
-      [
         "c",
-        "d",
-        "e"
+        "e",
+        "ä"
       ],
       [
-        "b",
-        "h",
-        "n"
+        "a",
+        "d",
+        "h"
       ],
       [
         "g",
-        "s",
-        "u"
+        "n",
+        "s"
+      ],
+      [
+        "b",
+        "l",
+        "t"
       ]
     ],
     "solutionWords": [
@@ -1686,10 +1714,44 @@ export const generatedWortkastenPuzzles = [
       "eagle",
       "eben",
       "nach",
-      "handbuch"
+      "händchen"
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortkasten-abcdeghlnstu-a,l,s|b,d,h|c,e,g|n,t,u",
+    "sides": [
+      [
+        "a",
+        "l",
+        "s"
+      ],
+      [
+        "c",
+        "e",
+        "g"
+      ],
+      [
+        "b",
+        "d",
+        "h"
+      ],
+      [
+        "n",
+        "t",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "buchstabe",
+      "eagle",
+      "eben",
+      "nach",
+      "hades"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdeghlnsuz-a,b,l|c,e,u|d,g,h|n,s,z",
@@ -1854,6 +1916,74 @@ export const generatedWortkastenPuzzles = [
       "eagle",
       "eben",
       "nackt"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdegklrtvü-a,c,l|b,k,r|d,t,v|e,g,ü",
+    "sides": [
+      [
+        "a",
+        "c",
+        "l"
+      ],
+      [
+        "e",
+        "g",
+        "ü"
+      ],
+      [
+        "b",
+        "k",
+        "r"
+      ],
+      [
+        "d",
+        "t",
+        "v"
+      ]
+    ],
+    "solutionWords": [
+      "rückgrat",
+      "tabak",
+      "kadaver",
+      "rabe",
+      "eagle"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdegknrtvü-a,c,e|b,k,r|d,n,t|g,v,ü",
+    "sides": [
+      [
+        "a",
+        "c",
+        "e"
+      ],
+      [
+        "b",
+        "k",
+        "r"
+      ],
+      [
+        "g",
+        "v",
+        "ü"
+      ],
+      [
+        "d",
+        "n",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "rückgrat",
+      "tabak",
+      "kadaver",
+      "rabe",
+      "eben"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -2063,40 +2193,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abcdehiknrtu-a,e,k|b,c,n|d,h,r|i,t,u",
-    "sides": [
-      [
-        "a",
-        "e",
-        "k"
-      ],
-      [
-        "b",
-        "c",
-        "n"
-      ],
-      [
-        "d",
-        "h",
-        "r"
-      ],
-      [
-        "i",
-        "t",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "rund",
-      "dabeihaben",
-      "nach",
-      "hach",
-      "hackbraten"
-    ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
-  },
-  {
     "id": "wortkasten-abcdehikorst-a,e,i|b,d,s|c,k,t|h,o,r",
     "sides": [
       [
@@ -2131,38 +2227,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdehikrstv-a,r,s|b,t,v|c,d,k|e,h,i",
-    "sides": [
-      [
-        "a",
-        "r",
-        "s"
-      ],
-      [
-        "e",
-        "h",
-        "i"
-      ],
-      [
-        "b",
-        "t",
-        "v"
-      ],
-      [
-        "c",
-        "d",
-        "k"
-      ]
-    ],
-    "solutionWords": [
-      "christ",
-      "tabak",
-      "kadaver"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abcdehikrtvö-a,c,r|b,d,k|e,i,t|h,v,ö",
     "sides": [
       [
@@ -2192,6 +2256,40 @@ export const generatedWortkastenPuzzles = [
       "kadaver"
     ],
     "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdehilmnor-a,e,o|b,c,l|d,m,n|h,i,r",
+    "sides": [
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "b",
+        "c",
+        "l"
+      ],
+      [
+        "h",
+        "i",
+        "r"
+      ],
+      [
+        "d",
+        "m",
+        "n"
+      ]
+    ],
+    "solutionWords": [
+      "nochmal",
+      "label",
+      "labil",
+      "labor",
+      "radar"
+    ],
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -2229,37 +2327,37 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdehilnort-a,e,i|b,c,l|d,o,t|h,n,r",
+    "id": "wortkasten-abcdehilnort-a,i,t|b,h,n|c,d,e|l,o,r",
     "sides": [
       [
         "a",
-        "e",
-        "i"
-      ],
-      [
-        "b",
-        "c",
-        "l"
-      ],
-      [
-        "d",
-        "o",
+        "i",
         "t"
       ],
       [
+        "b",
         "h",
-        "n",
+        "n"
+      ],
+      [
+        "c",
+        "d",
+        "e"
+      ],
+      [
+        "l",
+        "o",
         "r"
       ]
     ],
     "solutionWords": [
-      "national",
-      "label",
-      "labil",
-      "labor",
-      "redlich"
+      "rind",
+      "dabeihaben",
+      "nach",
+      "hach",
+      "halbtot"
     ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -2431,38 +2529,72 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdehilnstu-a,e,i|b,l,t|c,d,s|h,n,u",
+    "id": "wortkasten-abcdehilorst-a,i,o|b,c,s|d,h,r|e,l,t",
     "sides": [
       [
-        "a",
-        "e",
-        "i"
-      ],
-      [
+        "b",
         "c",
-        "d",
         "s"
       ],
       [
-        "h",
-        "n",
-        "u"
+        "a",
+        "i",
+        "o"
       ],
       [
-        "b",
+        "d",
+        "h",
+        "r"
+      ],
+      [
+        "e",
         "l",
         "t"
       ]
     ],
     "solutionWords": [
-      "buchladen",
-      "nach",
+      "bistro",
+      "obdachlos",
+      "sachlich",
       "hach",
-      "hades",
-      "sadist"
+      "hades"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdehilortu-a,e,h|b,c,l|d,o,u|i,r,t",
+    "sides": [
+      [
+        "b",
+        "c",
+        "l"
+      ],
+      [
+        "a",
+        "e",
+        "h"
+      ],
+      [
+        "i",
+        "r",
+        "t"
+      ],
+      [
+        "d",
+        "o",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "bruchteil",
+      "label",
+      "labil",
+      "labor",
+      "radar"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcdehilostw-a,b,i|c,l,s|d,h,o|e,t,w",
@@ -2599,107 +2731,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abcdehimnrsä-a,i,ä|b,h,n|c,d,e|m,r,s",
-    "sides": [
-      [
-        "a",
-        "i",
-        "ä"
-      ],
-      [
-        "b",
-        "h",
-        "n"
-      ],
-      [
-        "c",
-        "d",
-        "e"
-      ],
-      [
-        "m",
-        "r",
-        "s"
-      ]
-    ],
-    "solutionWords": [
-      "rind",
-      "dabeihaben",
-      "nach",
-      "hach",
-      "hämisch"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcdehinoprs-a,e,o|b,i,n|c,r,s|d,h,p",
-    "sides": [
-      [
-        "a",
-        "e",
-        "o"
-      ],
-      [
-        "b",
-        "i",
-        "n"
-      ],
-      [
-        "d",
-        "h",
-        "p"
-      ],
-      [
-        "c",
-        "r",
-        "s"
-      ]
-    ],
-    "solutionWords": [
-      "paranoid",
-      "dabeihaben",
-      "nach",
-      "hach",
-      "hades"
-    ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
-  },
-  {
-    "id": "wortkasten-abcdehklnrtu-a,b,e|c,d,l|h,k,n|r,t,u",
-    "sides": [
-      [
-        "a",
-        "b",
-        "e"
-      ],
-      [
-        "c",
-        "d",
-        "l"
-      ],
-      [
-        "h",
-        "k",
-        "n"
-      ],
-      [
-        "r",
-        "t",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "buchladen",
-      "nach",
-      "hach",
-      "hackbraten"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abcdehkmnrst-a,b,e|c,d,m|h,r,s|k,n,t",
     "sides": [
       [
@@ -2729,6 +2760,38 @@ export const generatedWortkastenPuzzles = [
       "hach",
       "hackbraten",
       "nachname"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcdehkmnrtv-a,c,e|b,d,k|h,n,r|m,t,v",
+    "sides": [
+      [
+        "a",
+        "c",
+        "e"
+      ],
+      [
+        "h",
+        "n",
+        "r"
+      ],
+      [
+        "m",
+        "t",
+        "v"
+      ],
+      [
+        "b",
+        "d",
+        "k"
+      ]
+    ],
+    "solutionWords": [
+      "charmant",
+      "tabak",
+      "kadaver"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -2834,37 +2897,38 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdehkrtuvw-a,c,w|b,r,t|d,u,v|e,h,k",
+    "id": "wortkasten-abcdehkqrtuv-a,e,h|b,c,r|d,t,u|k,q,v",
     "sides": [
       [
         "a",
-        "c",
-        "w"
-      ],
-      [
         "e",
-        "h",
-        "k"
+        "h"
       ],
       [
         "b",
-        "r",
-        "t"
+        "c",
+        "r"
       ],
       [
         "d",
-        "u",
+        "t",
+        "u"
+      ],
+      [
+        "k",
+        "q",
         "v"
       ]
     ],
     "solutionWords": [
-      "chateau",
-      "uhrwerk",
+      "quadrat",
+      "tabak",
       "kadaver",
-      "rabe"
+      "rabe",
+      "echt"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 5,
+    "difficulty": "hard"
   },
   {
     "id": "wortkasten-abcdehlmnstä-a,h,m|b,l,s|c,e,n|d,t,ä",
@@ -2967,6 +3031,74 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-abcdeiklnort-a,e,o|b,c,l|d,i,k|n,r,t",
+    "sides": [
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "b",
+        "c",
+        "l"
+      ],
+      [
+        "d",
+        "i",
+        "k"
+      ],
+      [
+        "n",
+        "r",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "cocktail",
+      "label",
+      "labil",
+      "labor",
+      "radon"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortkasten-abcdeiklortv-a,c,e|b,d,v|i,k,r|l,o,t",
+    "sides": [
+      [
+        "a",
+        "c",
+        "e"
+      ],
+      [
+        "i",
+        "k",
+        "r"
+      ],
+      [
+        "l",
+        "o",
+        "t"
+      ],
+      [
+        "b",
+        "d",
+        "v"
+      ]
+    ],
+    "solutionWords": [
+      "cocktail",
+      "label",
+      "labil",
+      "labor",
+      "radioaktiv"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-abcdghiklnru-a,b,i|c,l,n|d,g,r|h,k,u",
     "sides": [
       [
@@ -2996,72 +3128,6 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hach",
       "halblang"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcdghilnors-a,h,o|b,c,g|d,i,l|n,r,s",
-    "sides": [
-      [
-        "a",
-        "h",
-        "o"
-      ],
-      [
-        "b",
-        "c",
-        "g"
-      ],
-      [
-        "d",
-        "i",
-        "l"
-      ],
-      [
-        "n",
-        "r",
-        "s"
-      ]
-    ],
-    "solutionWords": [
-      "cognac",
-      "cabrio",
-      "obdachlos"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcdghilnost-a,b,g|c,d,l|h,i,o|n,s,t",
-    "sides": [
-      [
-        "a",
-        "b",
-        "g"
-      ],
-      [
-        "c",
-        "d",
-        "l"
-      ],
-      [
-        "h",
-        "i",
-        "o"
-      ],
-      [
-        "n",
-        "s",
-        "t"
-      ]
-    ],
-    "solutionWords": [
-      "bingo",
-      "obdachlos",
-      "sachlich",
-      "hach",
-      "halbtot"
     ],
     "minimumMoves": 2,
     "difficulty": "easy"
@@ -3199,35 +3265,37 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdhilnoprs-a,h,o|b,c,l|d,i,n|p,r,s",
+    "id": "wortkasten-abcdhilnorst-a,i,o|b,h,s|c,l,r|d,n,t",
     "sides": [
       [
         "a",
-        "h",
+        "i",
         "o"
       ],
       [
         "b",
+        "h",
+        "s"
+      ],
+      [
         "c",
-        "l"
+        "l",
+        "r"
       ],
       [
         "d",
-        "i",
-        "n"
-      ],
-      [
-        "p",
-        "r",
-        "s"
+        "n",
+        "t"
       ]
     ],
     "solutionWords": [
-      "porno",
+      "bistro",
       "obdachlos",
-      "sachlich"
+      "sachlich",
+      "hach",
+      "hahn"
     ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -3264,74 +3332,41 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcdhlnoprst-a,h,o|b,l,s|c,d,n|p,r,t",
+    "id": "wortkasten-abcefghijlnu-a,i,l|b,j,n|c,f,u|e,g,h",
     "sides": [
       [
         "a",
-        "h",
-        "o"
-      ],
-      [
-        "b",
-        "l",
-        "s"
-      ],
-      [
-        "c",
-        "d",
-        "n"
-      ],
-      [
-        "p",
-        "r",
-        "t"
-      ]
-    ],
-    "solutionWords": [
-      "porno",
-      "obdachlos",
-      "sachs",
-      "salat"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcefghiklnr-a,b,e|c,i,r|f,g,h|k,l,n",
-    "sides": [
-      [
-        "a",
-        "b",
-        "e"
-      ],
-      [
-        "c",
         "i",
-        "r"
+        "l"
       ],
       [
-        "f",
+        "e",
         "g",
         "h"
       ],
       [
-        "k",
-        "l",
+        "c",
+        "f",
+        "u"
+      ],
+      [
+        "b",
+        "j",
         "n"
       ]
     ],
     "solutionWords": [
-      "heilig",
-      "gackern",
+      "juice",
+      "eagle",
+      "eben",
       "nach",
-      "hach",
-      "haferbrei"
+      "hafen"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcefghiknor-a,b,e|c,f,n|g,h,r|i,k,o",
+    "id": "wortkasten-abcefghiklnr-a,b,e|c,g,i|f,h,n|k,l,r",
     "sides": [
       [
         "a",
@@ -3340,29 +3375,63 @@ export const generatedWortkastenPuzzles = [
       ],
       [
         "c",
+        "g",
+        "i"
+      ],
+      [
         "f",
+        "h",
         "n"
       ],
       [
-        "g",
-        "h",
-        "r"
-      ],
-      [
-        "i",
         "k",
-        "o"
+        "l",
+        "r"
       ]
     ],
     "solutionWords": [
-      "bong",
+      "briefing",
+      "gackern",
+      "nach",
+      "hach",
+      "halb"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcefghikmnr-a,e,m|b,g,k|c,i,r|f,h,n",
+    "sides": [
+      [
+        "a",
+        "e",
+        "m"
+      ],
+      [
+        "c",
+        "i",
+        "r"
+      ],
+      [
+        "f",
+        "h",
+        "n"
+      ],
+      [
+        "b",
+        "g",
+        "k"
+      ]
+    ],
+    "solutionWords": [
+      "charming",
       "gackern",
       "nach",
       "hach",
       "haferbrei"
     ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcefghiknrs-a,e,s|b,c,n|f,h,r|g,i,k",
@@ -3399,7 +3468,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcefghiknrt-a,b,e|c,g,r|f,h,t|i,k,n",
+    "id": "wortkasten-abcefghiknrt-a,b,e|c,f,n|g,k,r|h,i,t",
     "sides": [
       [
         "a",
@@ -3408,22 +3477,22 @@ export const generatedWortkastenPuzzles = [
       ],
       [
         "c",
-        "g",
-        "r"
-      ],
-      [
-        "i",
-        "k",
+        "f",
         "n"
       ],
       [
-        "f",
+        "g",
+        "k",
+        "r"
+      ],
+      [
         "h",
+        "i",
         "t"
       ]
     ],
     "solutionWords": [
-      "eifrig",
+      "briefing",
       "gackern",
       "nach",
       "hach",
@@ -3501,74 +3570,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcefghilnru-a,l,r|b,f,n|c,e,g|h,i,u",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "a",
-        "l",
-        "r"
-      ],
-      [
-        "b",
-        "f",
-        "n"
-      ],
-      [
-        "h",
-        "i",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "rune",
-      "eagle",
-      "eben",
-      "nach",
-      "haferbrei"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcefghilntä-a,f,l|b,i,ä|c,e,g|h,n,t",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "a",
-        "f",
-        "l"
-      ],
-      [
-        "h",
-        "n",
-        "t"
-      ],
-      [
-        "b",
-        "i",
-        "ä"
-      ]
-    ],
-    "solutionWords": [
-      "beinahe",
-      "eagle",
-      "eben",
-      "nach",
-      "häftling"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abcefghilntv-a,i,l|b,t,v|c,e,g|f,h,n",
     "sides": [
       [
@@ -3601,6 +3602,40 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 5,
     "difficulty": "hard"
+  },
+  {
+    "id": "wortkasten-abcefghklnrt-a,g,l|b,e,h|c,f,n|k,r,t",
+    "sides": [
+      [
+        "a",
+        "g",
+        "l"
+      ],
+      [
+        "b",
+        "e",
+        "h"
+      ],
+      [
+        "c",
+        "f",
+        "n"
+      ],
+      [
+        "k",
+        "r",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "regelrecht",
+      "tabak",
+      "kahn",
+      "nach",
+      "hafen"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abcefghklnru-a,e,f|b,r,u|c,l,n|g,h,k",
@@ -3670,74 +3705,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcefghlnors-a,l,s|b,o,r|c,e,g|f,h,n",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "a",
-        "l",
-        "s"
-      ],
-      [
-        "f",
-        "h",
-        "n"
-      ],
-      [
-        "b",
-        "o",
-        "r"
-      ]
-    ],
-    "solutionWords": [
-      "ochse",
-      "eagle",
-      "eben",
-      "nach",
-      "hafer"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcefghlnost-a,b,l|c,e,g|f,h,n|o,s,t",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "a",
-        "b",
-        "l"
-      ],
-      [
-        "f",
-        "h",
-        "n"
-      ],
-      [
-        "o",
-        "s",
-        "t"
-      ]
-    ],
-    "solutionWords": [
-      "ochse",
-      "eagle",
-      "eben",
-      "nach",
-      "haftbefehl"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abcefghlnotw-a,l,t|b,o,w|c,e,g|f,h,n",
     "sides": [
       [
@@ -3802,41 +3769,7 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hafer"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
-  },
-  {
-    "id": "wortkasten-abcefghlnrsu-a,b,l|c,e,g|f,h,r|n,s,u",
-    "sides": [
-      [
-        "a",
-        "b",
-        "l"
-      ],
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "f",
-        "h",
-        "r"
-      ],
-      [
-        "n",
-        "s",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "bursche",
-      "eagle",
-      "eben",
-      "nach",
-      "hafen"
-    ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
@@ -3905,6 +3838,40 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortkasten-abcefghlnstu-a,l,s|b,f,h|c,e,g|n,t,u",
+    "sides": [
+      [
+        "a",
+        "l",
+        "s"
+      ],
+      [
+        "c",
+        "e",
+        "g"
+      ],
+      [
+        "b",
+        "f",
+        "h"
+      ],
+      [
+        "n",
+        "t",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "buchstabe",
+      "eagle",
+      "eben",
+      "nach",
+      "hafen"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abcefghlntuz-a,l,u|b,h,t|c,e,g|f,n,z",
@@ -4108,40 +4075,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcefhilnopr-a,i,o|b,l,r|c,e,f|h,n,p",
-    "sides": [
-      [
-        "a",
-        "i",
-        "o"
-      ],
-      [
-        "b",
-        "l",
-        "r"
-      ],
-      [
-        "c",
-        "e",
-        "f"
-      ],
-      [
-        "h",
-        "n",
-        "p"
-      ]
-    ],
-    "solutionWords": [
-      "profil",
-      "label",
-      "labil",
-      "labor",
-      "ranch"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abcefhinrszö-a,e,i|b,c,ö|f,h,n|r,s,z",
     "sides": [
       [
@@ -4276,6 +4209,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
+    "id": "wortkasten-abcefhlmnpru-a,e,m|b,c,r|f,h,n|l,p,u",
+    "sides": [
+      [
+        "a",
+        "e",
+        "m"
+      ],
+      [
+        "f",
+        "h",
+        "n"
+      ],
+      [
+        "b",
+        "c",
+        "r"
+      ],
+      [
+        "l",
+        "p",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "rumpeln",
+      "nach",
+      "hach",
+      "hafen",
+      "nachbar"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-abcefhlmnrtu-a,e,m|b,f,h|c,n,r|l,t,u",
     "sides": [
       [
@@ -4310,6 +4277,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-abceghijlnou-a,i,j|b,o,u|c,l,n|e,g,h",
+    "sides": [
+      [
+        "a",
+        "i",
+        "j"
+      ],
+      [
+        "e",
+        "g",
+        "h"
+      ],
+      [
+        "c",
+        "l",
+        "n"
+      ],
+      [
+        "b",
+        "o",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "juice",
+      "eagle",
+      "eben",
+      "nach",
+      "halo"
+    ],
+    "minimumMoves": 5,
+    "difficulty": "hard"
+  },
+  {
     "id": "wortkasten-abceghiklmnr-a,i,k|b,m,r|c,e,n|g,h,l",
     "sides": [
       [
@@ -4342,6 +4343,39 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abceghiklnqu-a,i,l|b,h,q|c,e,g|k,n,u",
+    "sides": [
+      [
+        "c",
+        "e",
+        "g"
+      ],
+      [
+        "a",
+        "i",
+        "l"
+      ],
+      [
+        "k",
+        "n",
+        "u"
+      ],
+      [
+        "b",
+        "h",
+        "q"
+      ]
+    ],
+    "solutionWords": [
+      "quickie",
+      "eagle",
+      "eben",
+      "nach"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abceghiklnrt-a,b,i|c,g,n|e,k,r|h,l,t",
@@ -4811,101 +4845,35 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abceghilnort-a,e,o|b,c,n|g,h,i|l,r,t",
+    "id": "wortkasten-abceghilnors-a,c,i|b,l,r|e,n,o|g,h,s",
     "sides": [
       [
-        "b",
-        "c",
-        "n"
-      ],
-      [
         "a",
-        "e",
-        "o"
-      ],
-      [
-        "g",
-        "h",
+        "c",
         "i"
       ],
       [
-        "l",
-        "r",
-        "t"
-      ]
-    ],
-    "solutionWords": [
-      "cognac",
-      "cabrio",
-      "oben",
-      "nach",
-      "halbtot"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abceghilnorw-a,b,i|c,e,g|h,r,w|l,n,o",
-    "sides": [
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "a",
         "b",
-        "i"
+        "l",
+        "r"
       ],
       [
-        "l",
+        "e",
         "n",
         "o"
       ],
       [
-        "h",
-        "r",
-        "w"
-      ]
-    ],
-    "solutionWords": [
-      "brownie",
-      "eagle",
-      "eben",
-      "nach"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abceghilnprä-a,i,l|b,g,n|c,e,r|h,p,ä",
-    "sides": [
-      [
-        "c",
-        "e",
-        "r"
-      ],
-      [
-        "a",
-        "i",
-        "l"
-      ],
-      [
-        "b",
         "g",
-        "n"
-      ],
-      [
         "h",
-        "p",
-        "ä"
+        "s"
       ]
     ],
     "solutionWords": [
-      "prärie",
-      "eagle",
-      "eben",
-      "nach"
+      "original",
+      "label",
+      "labil",
+      "labor",
+      "rasch"
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
@@ -4945,80 +4913,12 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abceghilnrsw-a,b,i|c,e,r|g,h,n|l,s,w",
+    "id": "wortkasten-abceghilorst-a,c,e|b,l,s|g,r,t|h,i,o",
     "sides": [
       [
+        "a",
         "c",
-        "e",
-        "r"
-      ],
-      [
-        "a",
-        "b",
-        "i"
-      ],
-      [
-        "g",
-        "h",
-        "n"
-      ],
-      [
-        "l",
-        "s",
-        "w"
-      ]
-    ],
-    "solutionWords": [
-      "brie",
-      "eagle",
-      "eben",
-      "nach",
-      "halbwegs"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abceghilnstu-a,i,t|b,s,u|c,e,g|h,l,n",
-    "sides": [
-      [
-        "a",
-        "i",
-        "t"
-      ],
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "h",
-        "l",
-        "n"
-      ],
-      [
-        "b",
-        "s",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "beinahe",
-      "eagle",
-      "eben",
-      "nach",
-      "halstuch"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abceghilorst-a,e,i|b,l,s|c,o,t|g,h,r",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
+        "e"
       ],
       [
         "b",
@@ -5026,22 +4926,22 @@ export const generatedWortkastenPuzzles = [
         "s"
       ],
       [
-        "c",
-        "o",
-        "t"
+        "h",
+        "i",
+        "o"
       ],
       [
         "g",
-        "h",
-        "r"
+        "r",
+        "t"
       ]
     ],
     "solutionWords": [
-      "labil",
+      "beil",
       "label",
+      "labil",
       "labor",
-      "rabe",
-      "egoistisch"
+      "ratschlag"
     ],
     "minimumMoves": 2,
     "difficulty": "easy"
@@ -5081,40 +4981,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abceghklmnru-a,h,k|b,l,n|c,e,g|m,r,u",
-    "sides": [
-      [
-        "a",
-        "h",
-        "k"
-      ],
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "b",
-        "l",
-        "n"
-      ],
-      [
-        "m",
-        "r",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "bankraub",
-      "babe",
-      "eagle",
-      "eben",
-      "nachname"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abceghklnort-a,b,l|c,e,g|h,n,t|k,o,r",
     "sides": [
       [
@@ -5147,40 +5013,6 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
-  },
-  {
-    "id": "wortkasten-abceghklnoru-a,h,k|b,l,n|c,e,g|o,r,u",
-    "sides": [
-      [
-        "a",
-        "h",
-        "k"
-      ],
-      [
-        "c",
-        "e",
-        "g"
-      ],
-      [
-        "b",
-        "l",
-        "n"
-      ],
-      [
-        "o",
-        "r",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "bankraub",
-      "babe",
-      "eagle",
-      "eben",
-      "nacho"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abceghklnotw-a,b,t|c,e,g|h,l,n|k,o,w",
@@ -5285,40 +5117,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abceghklnrtu-a,b,l|c,e,r|g,h,n|k,t,u",
-    "sides": [
-      [
-        "a",
-        "b",
-        "l"
-      ],
-      [
-        "c",
-        "e",
-        "r"
-      ],
-      [
-        "g",
-        "h",
-        "n"
-      ],
-      [
-        "k",
-        "t",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "rune",
-      "eagle",
-      "eben",
-      "nach",
-      "hackbraten"
-    ],
-    "minimumMoves": 5,
-    "difficulty": "hard"
-  },
-  {
     "id": "wortkasten-abceghklntuz-a,b,t|c,e,u|g,h,k|l,n,z",
     "sides": [
       [
@@ -5421,6 +5219,39 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-abceghknorwy-a,e,o|b,c,n|g,k,r|h,w,y",
+    "sides": [
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "b",
+        "c",
+        "n"
+      ],
+      [
+        "g",
+        "k",
+        "r"
+      ],
+      [
+        "h",
+        "w",
+        "y"
+      ]
+    ],
+    "solutionWords": [
+      "cowboy",
+      "yang",
+      "gackern",
+      "nach"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
+  },
+  {
     "id": "wortkasten-abceghknotuw-a,e,o|b,k,u|c,n,w|g,h,t",
     "sides": [
       [
@@ -5449,6 +5280,40 @@ export const generatedWortkastenPuzzles = [
       "tabak",
       "kahn",
       "nach"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortkasten-abceghknrtuz-a,b,e|c,n,u|g,k,r|h,t,z",
+    "sides": [
+      [
+        "a",
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "n",
+        "u"
+      ],
+      [
+        "g",
+        "k",
+        "r"
+      ],
+      [
+        "h",
+        "t",
+        "z"
+      ]
+    ],
+    "solutionWords": [
+      "zugang",
+      "gackern",
+      "nach",
+      "hach",
+      "hackbraten"
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
@@ -5682,35 +5547,68 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcegiklnorw-a,b,i|c,e,o|g,n,r|k,l,w",
+    "id": "wortkasten-abcegiklnort-a,e,o|b,c,l|g,k,t|i,n,r",
     "sides": [
       [
-        "c",
+        "a",
         "e",
         "o"
       ],
       [
-        "a",
         "b",
-        "i"
+        "c",
+        "l"
       ],
       [
-        "g",
+        "i",
         "n",
         "r"
       ],
       [
+        "g",
         "k",
-        "l",
-        "w"
+        "t"
       ]
     ],
     "solutionWords": [
-      "brownie",
+      "gegenteil",
+      "label",
+      "labil",
+      "labor",
+      "rack"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcegiklnqtu-a,i,l|b,q,t|c,e,g|k,n,u",
+    "sides": [
+      [
+        "c",
+        "e",
+        "g"
+      ],
+      [
+        "a",
+        "i",
+        "l"
+      ],
+      [
+        "k",
+        "n",
+        "u"
+      ],
+      [
+        "b",
+        "q",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "quickie",
       "eagle",
       "eben",
-      "nagel",
-      "lack"
+      "nackt"
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
@@ -5847,34 +5745,34 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcegknorstu-a,e,o|b,r,u|c,g,t|k,n,s",
+    "id": "wortkasten-abcegknortwy-a,k,o|b,c,n|e,g,w|r,t,y",
     "sides": [
       [
         "a",
-        "e",
+        "k",
         "o"
       ],
       [
-        "k",
-        "n",
-        "s"
-      ],
-      [
-        "c",
-        "g",
-        "t"
-      ],
-      [
         "b",
+        "c",
+        "n"
+      ],
+      [
+        "e",
+        "g",
+        "w"
+      ],
+      [
         "r",
-        "u"
+        "t",
+        "y"
       ]
     ],
     "solutionWords": [
-      "notausgang",
+      "cowboy",
+      "yang",
       "gackern",
-      "nackt",
-      "tabak"
+      "nackt"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -5914,6 +5812,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-abcehiklmnor-a,e,o|b,c,l|h,i,r|k,m,n",
+    "sides": [
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "b",
+        "c",
+        "l"
+      ],
+      [
+        "h",
+        "i",
+        "r"
+      ],
+      [
+        "k",
+        "m",
+        "n"
+      ]
+    ],
+    "solutionWords": [
+      "nochmal",
+      "label",
+      "labil",
+      "labor",
+      "rack"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-abcehiklnort-a,e,n|b,l,t|c,i,r|h,k,o",
     "sides": [
       [
@@ -5948,40 +5880,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcehiklnrtü-a,e,i|b,c,n|h,k,r|l,t,ü",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "b",
-        "c",
-        "n"
-      ],
-      [
-        "h",
-        "k",
-        "r"
-      ],
-      [
-        "l",
-        "t",
-        "ü"
-      ]
-    ],
-    "solutionWords": [
-      "rücklicht",
-      "tabak",
-      "kahn",
-      "nach",
-      "hackbraten"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abcehiklnrtv-a,b,e|c,l,n|h,i,k|r,t,v",
     "sides": [
       [
@@ -6010,6 +5908,106 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hach",
       "hackbraten"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcehikloprt-a,e,h|b,c,r|i,p,t|k,l,o",
+    "sides": [
+      [
+        "b",
+        "c",
+        "r"
+      ],
+      [
+        "a",
+        "e",
+        "h"
+      ],
+      [
+        "k",
+        "l",
+        "o"
+      ],
+      [
+        "i",
+        "p",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "prachtkerl",
+      "label",
+      "labil",
+      "labor"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcehiklortu-a,e,h|b,c,l|i,r,t|k,o,u",
+    "sides": [
+      [
+        "b",
+        "c",
+        "l"
+      ],
+      [
+        "a",
+        "e",
+        "h"
+      ],
+      [
+        "i",
+        "r",
+        "t"
+      ],
+      [
+        "k",
+        "o",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "bruchteil",
+      "label",
+      "labil",
+      "labor",
+      "rack"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcehiklprtä-a,e,i|b,c,l|h,k,r|p,t,ä",
+    "sides": [
+      [
+        "a",
+        "e",
+        "i"
+      ],
+      [
+        "b",
+        "c",
+        "l"
+      ],
+      [
+        "h",
+        "k",
+        "r"
+      ],
+      [
+        "p",
+        "t",
+        "ä"
+      ]
+    ],
+    "solutionWords": [
+      "prachtkerl",
+      "label",
+      "labil",
+      "lächerlich"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -6083,65 +6081,65 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcehilnopru-a,c,e|b,l,r|h,p,u|i,n,o",
+    "id": "wortkasten-abcehilnoprs-a,c,i|b,l,n|e,o,p|h,r,s",
     "sides": [
-      [
-        "b",
-        "l",
-        "r"
-      ],
       [
         "a",
         "c",
-        "e"
+        "i"
       ],
       [
-        "i",
-        "n",
-        "o"
+        "b",
+        "l",
+        "n"
+      ],
+      [
+        "e",
+        "o",
+        "p"
       ],
       [
         "h",
-        "p",
-        "u"
+        "r",
+        "s"
       ]
     ],
     "solutionWords": [
-      "plural",
+      "beispiel",
       "label",
       "labil",
       "labor",
       "ranch"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcehilnorst-a,c,e|b,l,r|h,n,s|i,o,t",
+    "id": "wortkasten-abcehilnorst-a,c,i|b,l,n|e,o,s|h,r,t",
     "sides": [
       [
         "a",
         "c",
-        "e"
+        "i"
       ],
       [
         "b",
         "l",
-        "r"
+        "n"
       ],
       [
-        "i",
+        "e",
         "o",
-        "t"
+        "s"
       ],
       [
         "h",
-        "n",
-        "s"
+        "r",
+        "t"
       ]
     ],
     "solutionWords": [
-      "elternteil",
+      "national",
       "label",
       "labil",
       "labor",
@@ -6217,7 +6215,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abcehklmnort-a,e,k|b,c,n|h,l,m|o,r,t",
+    "id": "wortkasten-abcehklnprtz-a,e,k|b,h,t|c,p,r|l,n,z",
     "sides": [
       [
         "a",
@@ -6225,63 +6223,28 @@ export const generatedWortkastenPuzzles = [
         "k"
       ],
       [
-        "b",
         "c",
-        "n"
+        "p",
+        "r"
       ],
       [
+        "b",
         "h",
-        "l",
-        "m"
+        "t"
       ],
       [
-        "o",
-        "r",
-        "t"
+        "l",
+        "n",
+        "z"
       ]
     ],
     "solutionWords": [
-      "balkon",
-      "nach",
+      "parkplatz",
+      "zach",
       "hach",
-      "hackbraten",
-      "nachname"
+      "hackbraten"
     ],
     "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcehklnortu-a,e,k|b,c,n|h,r,u|l,o,t",
-    "sides": [
-      [
-        "a",
-        "e",
-        "k"
-      ],
-      [
-        "b",
-        "c",
-        "n"
-      ],
-      [
-        "l",
-        "o",
-        "t"
-      ],
-      [
-        "h",
-        "r",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "balkon",
-      "nach",
-      "hach",
-      "hackbraten",
-      "nachtclub"
-    ],
-    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -6313,6 +6276,39 @@ export const generatedWortkastenPuzzles = [
       "tabak",
       "kahn",
       "nach",
+      "hackbraten"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abcehknrstuü-a,b,e|c,n,r|h,k,s|t,u,ü",
+    "sides": [
+      [
+        "a",
+        "b",
+        "e"
+      ],
+      [
+        "c",
+        "n",
+        "r"
+      ],
+      [
+        "h",
+        "k",
+        "s"
+      ],
+      [
+        "t",
+        "u",
+        "ü"
+      ]
+    ],
+    "solutionWords": [
+      "rausrücken",
+      "nach",
+      "hach",
       "hackbraten"
     ],
     "minimumMoves": 3,
@@ -6482,40 +6478,6 @@ export const generatedWortkastenPuzzles = [
       "fälschung",
       "galant",
       "tabu"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abcghiklnrtü-a,i,ü|b,h,k|c,l,n|g,r,t",
-    "sides": [
-      [
-        "a",
-        "i",
-        "ü"
-      ],
-      [
-        "c",
-        "l",
-        "n"
-      ],
-      [
-        "b",
-        "h",
-        "k"
-      ],
-      [
-        "g",
-        "r",
-        "t"
-      ]
-    ],
-    "solutionWords": [
-      "rücklicht",
-      "tabak",
-      "kahn",
-      "nach",
-      "halblang"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -6822,69 +6784,66 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abdefilnorsu-a,e,i|b,l,n|d,o,s|f,r,u",
+    "id": "wortkasten-abdefhkpruvw-a,e,h|b,f,r|d,p,w|k,u,v",
     "sides": [
       [
         "a",
         "e",
-        "i"
+        "h"
       ],
       [
         "b",
-        "l",
-        "n"
+        "f",
+        "r"
+      ],
+      [
+        "k",
+        "u",
+        "v"
       ],
       [
         "d",
-        "o",
-        "s"
-      ],
-      [
-        "f",
-        "r",
-        "u"
+        "p",
+        "w"
       ]
     ],
     "solutionWords": [
-      "senil",
-      "label",
-      "labil",
-      "labor",
-      "rausfinden"
+      "pfau",
+      "uhrwerk",
+      "kadaver",
+      "rabe"
     ],
-    "minimumMoves": 2,
+    "minimumMoves": 3,
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abdefilnptuz-a,i,p|b,d,l|e,f,t|n,u,z",
+    "id": "wortkasten-abdefikoprtv-a,f,r|b,t,v|d,k,p|e,i,o",
     "sides": [
       [
         "a",
-        "i",
-        "p"
+        "f",
+        "r"
       ],
       [
         "e",
-        "f",
-        "t"
+        "i",
+        "o"
       ],
       [
         "b",
-        "d",
-        "l"
+        "t",
+        "v"
       ],
       [
-        "n",
-        "u",
-        "z"
+        "d",
+        "k",
+        "p"
       ]
     ],
     "solutionWords": [
-      "pfui",
-      "ideal",
-      "label",
-      "labil",
-      "landeplatz"
+      "profit",
+      "tabak",
+      "kadaver"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -6920,40 +6879,6 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abdefknqrtuv-a,e,q|b,r,u|d,n,v|f,k,t",
-    "sides": [
-      [
-        "a",
-        "e",
-        "q"
-      ],
-      [
-        "b",
-        "r",
-        "u"
-      ],
-      [
-        "d",
-        "n",
-        "v"
-      ],
-      [
-        "f",
-        "k",
-        "t"
-      ]
-    ],
-    "solutionWords": [
-      "quadrant",
-      "tabak",
-      "kadaver",
-      "rabe",
-      "efeu"
-    ],
-    "minimumMoves": 5,
-    "difficulty": "hard"
   },
   {
     "id": "wortkasten-abdeghiklrsu-a,d,s|b,g,l|e,h,i|k,r,u",
@@ -7024,37 +6949,38 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abdeghilnruv-a,e,u|b,g,n|d,h,r|i,l,v",
+    "id": "wortkasten-abdeghilmrsu-a,i,s|b,d,l|e,h,m|g,r,u",
     "sides": [
       [
         "a",
+        "i",
+        "s"
+      ],
+      [
         "e",
-        "u"
+        "h",
+        "m"
       ],
       [
         "b",
-        "g",
-        "n"
-      ],
-      [
         "d",
-        "h",
-        "r"
+        "l"
       ],
       [
-        "i",
-        "l",
-        "v"
+        "g",
+        "r",
+        "u"
       ]
     ],
     "solutionWords": [
-      "brav",
-      "vagabund",
-      "dabeihaben",
-      "nagel"
+      "bambi",
+      "ideal",
+      "label",
+      "labil",
+      "lagerhaus"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 2,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abdeghilnruw-a,e,r|b,g,l|d,h,n|i,u,w",
@@ -7122,6 +7048,74 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
+    "id": "wortkasten-abdegiklnort-a,e,o|b,d,l|g,k,t|i,n,r",
+    "sides": [
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "i",
+        "n",
+        "r"
+      ],
+      [
+        "b",
+        "d",
+        "l"
+      ],
+      [
+        "g",
+        "k",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "gegenteil",
+      "label",
+      "labil",
+      "labor",
+      "radikal"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abdegiklnorw-a,d,e|b,g,n|i,l,o|k,r,w",
+    "sides": [
+      [
+        "a",
+        "d",
+        "e"
+      ],
+      [
+        "b",
+        "g",
+        "n"
+      ],
+      [
+        "i",
+        "l",
+        "o"
+      ],
+      [
+        "k",
+        "r",
+        "w"
+      ]
+    ],
+    "solutionWords": [
+      "nirgendwo",
+      "oben",
+      "nagel",
+      "label",
+      "lakai"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-abdegiklnstä-a,d,g|b,l,s|e,i,n|k,t,ä",
     "sides": [
       [
@@ -7151,74 +7145,6 @@ export const generatedWortkastenPuzzles = [
       "label",
       "labil",
       "längst"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abdegiklortv-a,e,i|b,l,r|d,k,o|g,t,v",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "b",
-        "l",
-        "r"
-      ],
-      [
-        "d",
-        "k",
-        "o"
-      ],
-      [
-        "g",
-        "t",
-        "v"
-      ]
-    ],
-    "solutionWords": [
-      "regal",
-      "label",
-      "labil",
-      "labor",
-      "radioaktiv"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abdegiklrtvä-a,i,ä|b,d,k|e,g,t|l,r,v",
-    "sides": [
-      [
-        "a",
-        "i",
-        "ä"
-      ],
-      [
-        "e",
-        "g",
-        "t"
-      ],
-      [
-        "l",
-        "r",
-        "v"
-      ],
-      [
-        "b",
-        "d",
-        "k"
-      ]
-    ],
-    "solutionWords": [
-      "rivalität",
-      "tabak",
-      "kadaver",
-      "rabe",
-      "eagle"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -7258,72 +7184,38 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abdegilmnrsz-a,d,i|b,g,z|e,m,s|l,n,r",
+    "id": "wortkasten-abdegilnoprt-a,o,p|b,l,t|d,e,i|g,n,r",
     "sides": [
       [
-        "e",
-        "m",
-        "s"
+        "a",
+        "o",
+        "p"
       ],
       [
-        "a",
         "d",
+        "e",
         "i"
       ],
       [
-        "b",
         "g",
-        "z"
-      ],
-      [
-        "l",
         "n",
         "r"
-      ]
-    ],
-    "solutionWords": [
-      "reizende",
-      "eagle",
-      "eben",
-      "nagel",
-      "langsam"
-    ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
-  },
-  {
-    "id": "wortkasten-abdegilnoprä-a,i,o|b,g,n|d,e,r|l,p,ä",
-    "sides": [
-      [
-        "a",
-        "i",
-        "o"
-      ],
-      [
-        "d",
-        "e",
-        "r"
       ],
       [
         "b",
-        "g",
-        "n"
-      ],
-      [
         "l",
-        "p",
-        "ä"
+        "t"
       ]
     ],
     "solutionWords": [
-      "prärie",
+      "repertoire",
       "eagle",
       "eben",
       "nagel",
       "labrador"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abdegilnopru-a,i,o|b,g,p|d,e,r|l,n,u",
@@ -7360,37 +7252,140 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abdegklorstu-a,k,l|b,o,s|d,t,u|e,g,r",
+    "id": "wortkasten-abdegilnrstä-a,i,n|b,d,l|e,g,t|r,s,ä",
     "sides": [
       [
         "e",
         "g",
-        "r"
-      ],
-      [
-        "a",
-        "k",
-        "l"
+        "t"
       ],
       [
         "b",
-        "o",
-        "s"
+        "d",
+        "l"
       ],
       [
-        "d",
-        "t",
-        "u"
+        "a",
+        "i",
+        "n"
+      ],
+      [
+        "r",
+        "s",
+        "ä"
       ]
     ],
     "solutionWords": [
-      "brustkorb",
-      "babe",
-      "eagle",
-      "edel"
+      "brei",
+      "ideal",
+      "label",
+      "labil",
+      "längst"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abdegilnrstw-a,i,r|b,d,l|e,s,w|g,n,t",
+    "sides": [
+      [
+        "e",
+        "s",
+        "w"
+      ],
+      [
+        "a",
+        "i",
+        "r"
+      ],
+      [
+        "b",
+        "d",
+        "l"
+      ],
+      [
+        "g",
+        "n",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "brei",
+      "ideal",
+      "label",
+      "labil",
+      "lastwagen"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abdegilnstuä-a,n,s|b,d,l|e,g,i|t,u,ä",
+    "sides": [
+      [
+        "b",
+        "d",
+        "l"
+      ],
+      [
+        "e",
+        "g",
+        "i"
+      ],
+      [
+        "a",
+        "n",
+        "s"
+      ],
+      [
+        "t",
+        "u",
+        "ä"
+      ]
+    ],
+    "solutionWords": [
+      "bubi",
+      "ideal",
+      "label",
+      "labil",
+      "längst"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abdegklqrtuv-a,l,q|b,r,u|d,e,g|k,t,v",
+    "sides": [
+      [
+        "a",
+        "l",
+        "q"
+      ],
+      [
+        "d",
+        "e",
+        "g"
+      ],
+      [
+        "b",
+        "r",
+        "u"
+      ],
+      [
+        "k",
+        "t",
+        "v"
+      ]
+    ],
+    "solutionWords": [
+      "quadrat",
+      "tabak",
+      "kadaver",
+      "rabe",
+      "eagle"
+    ],
+    "minimumMoves": 5,
+    "difficulty": "hard"
   },
   {
     "id": "wortkasten-abdegknorstv-a,e,o|b,k,v|d,n,s|g,r,t",
@@ -7493,6 +7488,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-abdehiklnorx-a,e,o|b,l,r|d,h,k|i,n,x",
+    "sides": [
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "b",
+        "l",
+        "r"
+      ],
+      [
+        "d",
+        "h",
+        "k"
+      ],
+      [
+        "i",
+        "n",
+        "x"
+      ]
+    ],
+    "solutionWords": [
+      "labil",
+      "label",
+      "labor",
+      "rabe",
+      "ehrenkodex"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-abdehiklnrsu-a,i,s|b,d,l|e,h,k|n,r,u",
     "sides": [
       [
@@ -7590,6 +7619,74 @@ export const generatedWortkastenPuzzles = [
       "labil",
       "labor",
       "radioaktiv"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abdehilmnrty-a,i,t|b,d,l|e,m,r|h,n,y",
+    "sides": [
+      [
+        "b",
+        "d",
+        "l"
+      ],
+      [
+        "a",
+        "i",
+        "t"
+      ],
+      [
+        "e",
+        "m",
+        "r"
+      ],
+      [
+        "h",
+        "n",
+        "y"
+      ]
+    ],
+    "solutionWords": [
+      "bambi",
+      "ideal",
+      "label",
+      "labil",
+      "labyrinth"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abdehilnrtuy-a,n,r|b,d,l|e,i,t|h,u,y",
+    "sides": [
+      [
+        "b",
+        "d",
+        "l"
+      ],
+      [
+        "e",
+        "i",
+        "t"
+      ],
+      [
+        "a",
+        "n",
+        "r"
+      ],
+      [
+        "h",
+        "u",
+        "y"
+      ]
+    ],
+    "solutionWords": [
+      "bubi",
+      "ideal",
+      "label",
+      "labil",
+      "labyrinth"
     ],
     "minimumMoves": 2,
     "difficulty": "easy"
@@ -7931,69 +8028,35 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abdeiklnortv-a,e,i|b,k,r|d,l,o|n,t,v",
+    "id": "wortkasten-abdeiklnortv-a,i,n|b,r,t|d,e,o|k,l,v",
     "sides": [
       [
         "a",
-        "e",
-        "i"
+        "i",
+        "n"
       ],
       [
         "d",
-        "l",
+        "e",
         "o"
       ],
       [
         "b",
-        "k",
-        "r"
+        "r",
+        "t"
       ],
       [
-        "n",
-        "t",
+        "k",
+        "l",
         "v"
       ]
     ],
     "solutionWords": [
-      "nobel",
+      "elternteil",
       "label",
       "labil",
       "labor",
       "radioaktiv"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abdeiklnrtvä-a,e,i|b,d,l|k,n,ä|r,t,v",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "r",
-        "t",
-        "v"
-      ],
-      [
-        "b",
-        "d",
-        "l"
-      ],
-      [
-        "k",
-        "n",
-        "ä"
-      ]
-    ],
-    "solutionWords": [
-      "rivalität",
-      "tabak",
-      "kadaver",
-      "rabe",
-      "eben"
     ],
     "minimumMoves": 2,
     "difficulty": "easy"
@@ -8033,41 +8096,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abdeiklorstv-a,e,i|b,d,l|k,o,s|r,t,v",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "b",
-        "d",
-        "l"
-      ],
-      [
-        "k",
-        "o",
-        "s"
-      ],
-      [
-        "r",
-        "t",
-        "v"
-      ]
-    ],
-    "solutionWords": [
-      "basil",
-      "label",
-      "labil",
-      "labor",
-      "radioaktiv"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abdeiknoprtv-a,e,o|b,i,t|d,k,p|n,r,v",
+    "id": "wortkasten-abdeikoprtvz-a,e,o|b,i,r|d,t,v|k,p,z",
     "sides": [
       [
         "a",
@@ -8075,23 +8104,23 @@ export const generatedWortkastenPuzzles = [
         "o"
       ],
       [
-        "n",
-        "r",
-        "v"
-      ],
-      [
         "b",
         "i",
-        "t"
+        "r"
       ],
       [
         "d",
+        "t",
+        "v"
+      ],
+      [
         "k",
-        "p"
+        "p",
+        "z"
       ]
     ],
     "solutionWords": [
-      "proviant",
+      "probezeit",
       "tabak",
       "kadaver"
     ],
@@ -8199,41 +8228,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abdeklnqrtuv-a,e,q|b,d,n|k,l,v|r,t,u",
-    "sides": [
-      [
-        "a",
-        "e",
-        "q"
-      ],
-      [
-        "b",
-        "d",
-        "n"
-      ],
-      [
-        "r",
-        "t",
-        "u"
-      ],
-      [
-        "k",
-        "l",
-        "v"
-      ]
-    ],
-    "solutionWords": [
-      "quadrant",
-      "tabak",
-      "kadaver",
-      "rabe",
-      "edel"
-    ],
-    "minimumMoves": 5,
-    "difficulty": "hard"
-  },
-  {
-    "id": "wortkasten-abdekloprtuv-a,e,o|b,t,u|d,k,r|l,p,v",
+    "id": "wortkasten-abdekloprtvä-a,e,o|b,d,r|k,t,v|l,p,ä",
     "sides": [
       [
         "a",
@@ -8241,30 +8236,30 @@ export const generatedWortkastenPuzzles = [
         "o"
       ],
       [
+        "b",
         "d",
-        "k",
         "r"
       ],
       [
-        "b",
+        "k",
         "t",
-        "u"
+        "v"
       ],
       [
         "l",
         "p",
-        "v"
+        "ä"
       ]
     ],
     "solutionWords": [
-      "produkt",
+      "porträt",
       "tabak",
       "kadaver",
       "rabe",
       "edel"
     ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abdeklprstvä-a,e,p|b,d,r|k,t,v|l,s,ä",
@@ -8333,7 +8328,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abdeknoprtuv-a,e,o|b,t,u|d,k,r|n,p,v",
+    "id": "wortkasten-abdeknoprtvä-a,e,o|b,r,v|d,k,t|n,p,ä",
     "sides": [
       [
         "a",
@@ -8341,23 +8336,23 @@ export const generatedWortkastenPuzzles = [
         "o"
       ],
       [
-        "d",
-        "k",
-        "r"
+        "b",
+        "r",
+        "v"
       ],
       [
-        "b",
-        "t",
-        "u"
+        "d",
+        "k",
+        "t"
       ],
       [
         "n",
         "p",
-        "v"
+        "ä"
       ]
     ],
     "solutionWords": [
-      "produkt",
+      "porträt",
       "tabak",
       "kadaver",
       "rabe",
@@ -8365,6 +8360,38 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
+  },
+  {
+    "id": "wortkasten-abdeknoprtvz-a,e,o|b,t,z|d,k,p|n,r,v",
+    "sides": [
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "n",
+        "r",
+        "v"
+      ],
+      [
+        "b",
+        "t",
+        "z"
+      ],
+      [
+        "d",
+        "k",
+        "p"
+      ]
+    ],
+    "solutionWords": [
+      "prozent",
+      "tabak",
+      "kadaver"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abdeknprstvä-a,e,p|b,r,t|d,v,ä|k,n,s",
@@ -8468,6 +8495,70 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "hard"
   },
   {
+    "id": "wortkasten-abefgikmopst-a,e,f|b,p,s|g,i,m|k,o,t",
+    "sides": [
+      [
+        "a",
+        "e",
+        "f"
+      ],
+      [
+        "g",
+        "i",
+        "m"
+      ],
+      [
+        "b",
+        "p",
+        "s"
+      ],
+      [
+        "k",
+        "o",
+        "t"
+      ]
+    ],
+    "solutionWords": [
+      "kampfgeist",
+      "tabak",
+      "kakao"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abefgikmpstä-a,e,f|b,t,ä|g,p,s|i,k,m",
+    "sides": [
+      [
+        "a",
+        "e",
+        "f"
+      ],
+      [
+        "i",
+        "k",
+        "m"
+      ],
+      [
+        "g",
+        "p",
+        "s"
+      ],
+      [
+        "b",
+        "t",
+        "ä"
+      ]
+    ],
+    "solutionWords": [
+      "kampfgeist",
+      "tabak",
+      "käfig"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-abefgilmnors-a,i,l|b,n,o|e,f,g|m,r,s",
     "sides": [
       [
@@ -8500,106 +8591,6 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 4,
     "difficulty": "medium"
-  },
-  {
-    "id": "wortkasten-abefgilorstü-a,e,o|b,g,l|f,i,s|r,t,ü",
-    "sides": [
-      [
-        "b",
-        "g",
-        "l"
-      ],
-      [
-        "a",
-        "e",
-        "o"
-      ],
-      [
-        "f",
-        "i",
-        "s"
-      ],
-      [
-        "r",
-        "t",
-        "ü"
-      ]
-    ],
-    "solutionWords": [
-      "ostflügel",
-      "label",
-      "labil",
-      "labor"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abefgilostyü-a,e,f|b,g,l|i,s,ü|o,t,y",
-    "sides": [
-      [
-        "b",
-        "g",
-        "l"
-      ],
-      [
-        "a",
-        "e",
-        "f"
-      ],
-      [
-        "i",
-        "s",
-        "ü"
-      ],
-      [
-        "o",
-        "t",
-        "y"
-      ]
-    ],
-    "solutionWords": [
-      "ostflügel",
-      "label",
-      "labil",
-      "laib",
-      "baby"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abefgklmoprx-a,l,o|b,k,m|e,f,g|p,r,x",
-    "sides": [
-      [
-        "a",
-        "l",
-        "o"
-      ],
-      [
-        "e",
-        "f",
-        "g"
-      ],
-      [
-        "b",
-        "k",
-        "m"
-      ],
-      [
-        "p",
-        "r",
-        "x"
-      ]
-    ],
-    "solutionWords": [
-      "boxkampf",
-      "faber",
-      "rabe",
-      "eagle"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abefhiknoprt-a,e,k|b,f,i|h,p,t|n,o,r",
@@ -8668,31 +8659,31 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abefhilnopru-a,e,i|b,l,r|f,p,u|h,n,o",
+    "id": "wortkasten-abefhilnoprs-a,e,p|b,f,l|h,o,s|i,n,r",
     "sides": [
       [
         "a",
         "e",
-        "i"
+        "p"
       ],
       [
-        "b",
-        "l",
+        "i",
+        "n",
         "r"
       ],
       [
-        "h",
-        "n",
-        "o"
+        "b",
+        "f",
+        "l"
       ],
       [
-        "f",
-        "p",
-        "u"
+        "h",
+        "o",
+        "s"
       ]
     ],
     "solutionWords": [
-      "plural",
+      "beispiel",
       "label",
       "labil",
       "labor",
@@ -8702,37 +8693,37 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abefhilnorsu-a,e,i|b,l,r|f,o,u|h,n,s",
+    "id": "wortkasten-abefhilorstä-a,e,t|b,f,l|h,i,r|o,s,ä",
     "sides": [
       [
         "a",
         "e",
-        "i"
+        "t"
       ],
       [
         "b",
-        "l",
-        "r"
+        "f",
+        "l"
       ],
       [
         "h",
-        "n",
-        "s"
+        "i",
+        "r"
       ],
       [
-        "f",
         "o",
-        "u"
+        "s",
+        "ä"
       ]
     ],
     "solutionWords": [
-      "senil",
+      "beil",
       "label",
       "labil",
       "labor",
-      "rausfahren"
+      "rätselhaft"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -8768,40 +8759,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abefhkmnoprx-a,e,o|b,f,k|h,m,n|p,r,x",
-    "sides": [
-      [
-        "a",
-        "e",
-        "o"
-      ],
-      [
-        "b",
-        "f",
-        "k"
-      ],
-      [
-        "h",
-        "m",
-        "n"
-      ],
-      [
-        "p",
-        "r",
-        "x"
-      ]
-    ],
-    "solutionWords": [
-      "boxkampf",
-      "faber",
-      "rabe",
-      "eben",
-      "nahkampf"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-abefhlmnrtuw-a,e,m|b,h,t|f,l,u|n,r,w",
     "sides": [
       [
@@ -8831,40 +8788,6 @@ export const generatedWortkastenPuzzles = [
       "tablet",
       "tabu",
       "umbau"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abefilnopruz-a,e,i|b,l,p|f,n,r|o,u,z",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "b",
-        "l",
-        "p"
-      ],
-      [
-        "o",
-        "u",
-        "z"
-      ],
-      [
-        "f",
-        "n",
-        "r"
-      ]
-    ],
-    "solutionWords": [
-      "profil",
-      "label",
-      "labil",
-      "labor",
-      "rapunzel"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -9169,6 +9092,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-abegiklnoprt-a,o,r|b,g,n|e,i,t|k,l,p",
+    "sides": [
+      [
+        "e",
+        "i",
+        "t"
+      ],
+      [
+        "a",
+        "o",
+        "r"
+      ],
+      [
+        "b",
+        "g",
+        "n"
+      ],
+      [
+        "k",
+        "l",
+        "p"
+      ]
+    ],
+    "solutionWords": [
+      "repertoire",
+      "eagle",
+      "eben",
+      "nagel",
+      "lakai"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
+  },
+  {
     "id": "wortkasten-abegiklnopru-a,o,p|b,k,l|e,r,u|g,i,n",
     "sides": [
       [
@@ -9237,7 +9194,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abegilnopruz-a,e,i|b,l,r|g,n,p|o,u,z",
+    "id": "wortkasten-abegilnopruz-a,e,i|b,l,n|g,o,u|p,r,z",
     "sides": [
       [
         "a",
@@ -9247,21 +9204,21 @@ export const generatedWortkastenPuzzles = [
       [
         "b",
         "l",
-        "r"
+        "n"
+      ],
+      [
+        "p",
+        "r",
+        "z"
       ],
       [
         "g",
-        "n",
-        "p"
-      ],
-      [
         "o",
-        "u",
-        "z"
+        "u"
       ]
     ],
     "solutionWords": [
-      "regal",
+      "original",
       "label",
       "labil",
       "labor",
@@ -9269,39 +9226,6 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-abegklnorstu-a,k,l|b,o,s|e,g,r|n,t,u",
-    "sides": [
-      [
-        "e",
-        "g",
-        "r"
-      ],
-      [
-        "a",
-        "k",
-        "l"
-      ],
-      [
-        "b",
-        "o",
-        "s"
-      ],
-      [
-        "n",
-        "t",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "brustkorb",
-      "babe",
-      "eagle",
-      "eben"
-    ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
   },
   {
     "id": "wortkasten-abehiklorstu-a,e,o|b,h,l|i,r,u|k,s,t",
@@ -9333,6 +9257,73 @@ export const generatedWortkastenPuzzles = [
       "labil",
       "labor",
       "rathaus"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abehilmnoprä-a,e,o|b,l,n|h,i,m|p,r,ä",
+    "sides": [
+      [
+        "b",
+        "l",
+        "n"
+      ],
+      [
+        "a",
+        "e",
+        "o"
+      ],
+      [
+        "h",
+        "i",
+        "m"
+      ],
+      [
+        "p",
+        "r",
+        "ä"
+      ]
+    ],
+    "solutionWords": [
+      "phänomenal",
+      "label",
+      "labil",
+      "labor"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abehilmnopyä-a,e,h|b,l,n|i,m,ä|o,p,y",
+    "sides": [
+      [
+        "a",
+        "e",
+        "h"
+      ],
+      [
+        "b",
+        "l",
+        "n"
+      ],
+      [
+        "i",
+        "m",
+        "ä"
+      ],
+      [
+        "o",
+        "p",
+        "y"
+      ]
+    ],
+    "solutionWords": [
+      "phänomenal",
+      "label",
+      "labil",
+      "laib",
+      "baby"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -9372,12 +9363,12 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "medium"
   },
   {
-    "id": "wortkasten-abehilnorstu-a,e,o|b,h,l|i,r,u|n,s,t",
+    "id": "wortkasten-abehilnorstu-a,e,i|b,h,l|n,o,s|r,t,u",
     "sides": [
       [
         "a",
         "e",
-        "o"
+        "i"
       ],
       [
         "b",
@@ -9385,25 +9376,25 @@ export const generatedWortkastenPuzzles = [
         "l"
       ],
       [
-        "i",
-        "r",
-        "u"
+        "n",
+        "o",
+        "s"
       ],
       [
-        "n",
-        "s",
-        "t"
+        "r",
+        "t",
+        "u"
       ]
     ],
     "solutionWords": [
-      "nobel",
+      "senil",
       "label",
       "labil",
       "labor",
       "rathaus"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
     "id": "wortkasten-abehilnortuz-a,e,i|b,l,r|h,n,o|t,u,z",
@@ -9538,7 +9529,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abeiklnopstz-a,e,i|b,l,t|k,o,s|n,p,z",
+    "id": "wortkasten-abeilmnopruz-a,e,i|b,l,n|m,o,p|r,u,z",
     "sides": [
       [
         "a",
@@ -9546,32 +9537,33 @@ export const generatedWortkastenPuzzles = [
         "i"
       ],
       [
-        "k",
-        "o",
-        "s"
-      ],
-      [
         "b",
         "l",
-        "t"
+        "n"
       ],
       [
-        "n",
-        "p",
+        "m",
+        "o",
+        "p"
+      ],
+      [
+        "r",
+        "u",
         "z"
       ]
     ],
     "solutionWords": [
-      "polizist",
-      "tabak",
-      "kakao",
-      "oben"
+      "rapunzel",
+      "label",
+      "labil",
+      "labor",
+      "rambo"
     ],
-    "minimumMoves": 4,
-    "difficulty": "medium"
+    "minimumMoves": 3,
+    "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abeilnoprsuz-a,e,i|b,l,n|o,p,s|r,u,z",
+    "id": "wortkasten-abeilnoprsuz-a,e,i|b,l,n|o,p,z|r,s,u",
     "sides": [
       [
         "a",
@@ -9586,16 +9578,16 @@ export const generatedWortkastenPuzzles = [
       [
         "o",
         "p",
-        "s"
+        "z"
       ],
       [
         "r",
-        "u",
-        "z"
+        "s",
+        "u"
       ]
     ],
     "solutionWords": [
-      "basil",
+      "senil",
       "label",
       "labil",
       "labor",
@@ -9634,6 +9626,40 @@ export const generatedWortkastenPuzzles = [
       "labil",
       "labor",
       "rapunzel"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-abeilnopruvz-a,e,i|b,l,n|o,p,v|r,u,z",
+    "sides": [
+      [
+        "a",
+        "e",
+        "i"
+      ],
+      [
+        "b",
+        "l",
+        "n"
+      ],
+      [
+        "o",
+        "p",
+        "v"
+      ],
+      [
+        "r",
+        "u",
+        "z"
+      ]
+    ],
+    "solutionWords": [
+      "rapunzel",
+      "label",
+      "labil",
+      "labor",
+      "raven"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -9805,38 +9831,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-abhiklnopstz-a,i,o|b,k,t|h,l,s|n,p,z",
-    "sides": [
-      [
-        "a",
-        "i",
-        "o"
-      ],
-      [
-        "h",
-        "l",
-        "s"
-      ],
-      [
-        "b",
-        "k",
-        "t"
-      ],
-      [
-        "n",
-        "p",
-        "z"
-      ]
-    ],
-    "solutionWords": [
-      "polizist",
-      "tabak",
-      "kahn"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-acdefghiklnr-a,d,e|c,f,n|g,i,r|h,k,l",
     "sides": [
       [
@@ -9973,37 +9967,69 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-acdefhilnrsu-a,e,i|c,n,s|d,f,h|l,r,u",
+    "id": "wortkasten-acdefhilnoru-a,d,e|c,l,n|f,h,i|o,r,u",
     "sides": [
+      [
+        "a",
+        "d",
+        "e"
+      ],
+      [
+        "c",
+        "l",
+        "n"
+      ],
+      [
+        "f",
+        "h",
+        "i"
+      ],
+      [
+        "o",
+        "r",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "freundlich",
+      "hach",
+      "hafen",
+      "nach",
+      "halo"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-acdefhilnrsu-a,e,i|c,d,r|f,s,u|h,l,n",
+    "sides": [
+      [
+        "c",
+        "d",
+        "r"
+      ],
       [
         "a",
         "e",
         "i"
       ],
       [
-        "c",
-        "n",
-        "s"
-      ],
-      [
-        "d",
-        "f",
-        "h"
-      ],
-      [
+        "h",
         "l",
-        "r",
+        "n"
+      ],
+      [
+        "f",
+        "s",
         "u"
       ]
     ],
     "solutionWords": [
-      "rausfinden",
-      "nach",
+      "freundlich",
       "hach",
-      "hades",
-      "sachlich"
+      "hades"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -10041,40 +10067,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-acdefhinrstu-a,e,i|c,d,s|f,h,n|r,t,u",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "c",
-        "d",
-        "s"
-      ],
-      [
-        "f",
-        "h",
-        "n"
-      ],
-      [
-        "r",
-        "t",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "rausfinden",
-      "nach",
-      "hach",
-      "hades",
-      "sadist"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-acdefhinrszö-a,s,z|c,d,n|e,h,r|f,i,ö",
     "sides": [
       [
@@ -10106,6 +10098,73 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-acdefhknrsuü-a,e,ü|c,d,s|f,h,r|k,n,u",
+    "sides": [
+      [
+        "a",
+        "e",
+        "ü"
+      ],
+      [
+        "c",
+        "d",
+        "s"
+      ],
+      [
+        "f",
+        "h",
+        "r"
+      ],
+      [
+        "k",
+        "n",
+        "u"
+      ]
+    ],
+    "solutionWords": [
+      "rausrücken",
+      "nach",
+      "hach",
+      "hades",
+      "safe"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
+  },
+  {
+    "id": "wortkasten-acdefhkpruvw-a,e,h|c,f,r|d,p,w|k,u,v",
+    "sides": [
+      [
+        "a",
+        "e",
+        "h"
+      ],
+      [
+        "c",
+        "f",
+        "r"
+      ],
+      [
+        "k",
+        "u",
+        "v"
+      ],
+      [
+        "d",
+        "p",
+        "w"
+      ]
+    ],
+    "solutionWords": [
+      "pfau",
+      "uhrwerk",
+      "kadaver",
+      "rack"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-acdefhlnorst-a,e,o|c,f,n|d,h,s|l,r,t",
@@ -10237,6 +10296,40 @@ export const generatedWortkastenPuzzles = [
       "dialog",
       "gackern",
       "nach"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-acdeghiklnpr-a,i,k|c,e,n|d,g,h|l,p,r",
+    "sides": [
+      [
+        "a",
+        "i",
+        "k"
+      ],
+      [
+        "c",
+        "e",
+        "n"
+      ],
+      [
+        "d",
+        "g",
+        "h"
+      ],
+      [
+        "l",
+        "p",
+        "r"
+      ]
+    ],
+    "solutionWords": [
+      "heilig",
+      "gackern",
+      "nach",
+      "hach",
+      "handicap"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -10376,6 +10469,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-acdeghikmnrs-a,e,i|c,d,n|g,h,r|k,m,s",
+    "sides": [
+      [
+        "a",
+        "e",
+        "i"
+      ],
+      [
+        "c",
+        "d",
+        "n"
+      ],
+      [
+        "g",
+        "h",
+        "r"
+      ],
+      [
+        "k",
+        "m",
+        "s"
+      ]
+    ],
+    "solutionWords": [
+      "charming",
+      "gackern",
+      "nach",
+      "hach",
+      "hades"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-acdeghikmnrw-a,d,e|c,n,w|g,m,r|h,i,k",
     "sides": [
       [
@@ -10405,40 +10532,6 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hach",
       "handwerk"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-acdeghiknräü-a,k,ä|c,i,n|d,h,r|e,g,ü",
-    "sides": [
-      [
-        "c",
-        "i",
-        "n"
-      ],
-      [
-        "e",
-        "g",
-        "ü"
-      ],
-      [
-        "a",
-        "k",
-        "ä"
-      ],
-      [
-        "d",
-        "h",
-        "r"
-      ]
-    ],
-    "solutionWords": [
-      "rückgängig",
-      "gackern",
-      "nach",
-      "hach",
-      "händchen"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -10546,6 +10639,40 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
+    "id": "wortkasten-acdeghklnrsü-a,e,ü|c,d,r|g,l,s|h,k,n",
+    "sides": [
+      [
+        "a",
+        "e",
+        "ü"
+      ],
+      [
+        "c",
+        "d",
+        "r"
+      ],
+      [
+        "h",
+        "k",
+        "n"
+      ],
+      [
+        "g",
+        "l",
+        "s"
+      ]
+    ],
+    "solutionWords": [
+      "rückschlag",
+      "gackern",
+      "nach",
+      "hach",
+      "hades"
+    ],
+    "minimumMoves": 2,
+    "difficulty": "easy"
+  },
+  {
     "id": "wortkasten-acdeghknorsz-a,e,z|c,g,n|d,h,r|k,o,s",
     "sides": [
       [
@@ -10612,6 +10739,40 @@ export const generatedWortkastenPuzzles = [
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-acdeghknrsuz-a,e,u|c,d,g|h,k,n|r,s,z",
+    "sides": [
+      [
+        "a",
+        "e",
+        "u"
+      ],
+      [
+        "c",
+        "d",
+        "g"
+      ],
+      [
+        "h",
+        "k",
+        "n"
+      ],
+      [
+        "r",
+        "s",
+        "z"
+      ]
+    ],
+    "solutionWords": [
+      "zugang",
+      "gackern",
+      "nach",
+      "hach",
+      "hades"
+    ],
+    "minimumMoves": 4,
+    "difficulty": "medium"
   },
   {
     "id": "wortkasten-acdeghknruvw-a,e,h|c,n,r|d,g,w|k,u,v",
@@ -10880,39 +11041,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-acdehiknoprs-a,i,s|c,d,n|e,h,k|o,p,r",
-    "sides": [
-      [
-        "a",
-        "i",
-        "s"
-      ],
-      [
-        "c",
-        "d",
-        "n"
-      ],
-      [
-        "e",
-        "h",
-        "k"
-      ],
-      [
-        "o",
-        "p",
-        "r"
-      ]
-    ],
-    "solutionWords": [
-      "parkinson",
-      "nach",
-      "hach",
-      "hades"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-acdehiknstuz-a,e,i|c,d,s|h,k,u|n,t,z",
     "sides": [
       [
@@ -11014,35 +11142,34 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-acdehknrtuvw-a,n,w|c,r,t|d,u,v|e,h,k",
+    "id": "wortkasten-acdehklprstz-a,e,k|c,d,p|h,l,t|r,s,z",
     "sides": [
       [
         "a",
-        "n",
-        "w"
-      ],
-      [
         "e",
-        "h",
         "k"
       ],
       [
         "c",
-        "r",
+        "d",
+        "p"
+      ],
+      [
+        "h",
+        "l",
         "t"
       ],
       [
-        "d",
-        "u",
-        "v"
+        "r",
+        "s",
+        "z"
       ]
     ],
     "solutionWords": [
-      "chateau",
-      "uhrwerk",
-      "kadaver",
-      "rack",
-      "kahn"
+      "parkplatz",
+      "zach",
+      "hach",
+      "hades"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -11079,6 +11206,39 @@ export const generatedWortkastenPuzzles = [
       "salon"
     ],
     "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-acdehlmnprsu-a,e,m|c,d,l|h,n,u|p,r,s",
+    "sides": [
+      [
+        "a",
+        "e",
+        "m"
+      ],
+      [
+        "c",
+        "d",
+        "l"
+      ],
+      [
+        "h",
+        "n",
+        "u"
+      ],
+      [
+        "p",
+        "r",
+        "s"
+      ]
+    ],
+    "solutionWords": [
+      "rumpeln",
+      "nach",
+      "hach",
+      "hades"
+    ],
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -11184,41 +11344,7 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-acefghiknräü-a,e,ä|c,g,r|f,k,n|h,i,ü",
-    "sides": [
-      [
-        "a",
-        "e",
-        "ä"
-      ],
-      [
-        "c",
-        "g",
-        "r"
-      ],
-      [
-        "f",
-        "k",
-        "n"
-      ],
-      [
-        "h",
-        "i",
-        "ü"
-      ]
-    ],
-    "solutionWords": [
-      "rückgängig",
-      "gackern",
-      "nach",
-      "hach",
-      "hafen"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-acefghiknrst-a,e,t|c,f,r|g,n,s|h,i,k",
+    "id": "wortkasten-acefghiknrst-a,e,t|c,g,r|f,h,k|i,n,s",
     "sides": [
       [
         "a",
@@ -11227,28 +11353,28 @@ export const generatedWortkastenPuzzles = [
       ],
       [
         "c",
-        "f",
+        "g",
         "r"
       ],
       [
+        "f",
         "h",
-        "i",
         "k"
       ],
       [
-        "g",
+        "i",
         "n",
         "s"
       ]
     ],
     "solutionWords": [
-      "richtig",
+      "eifrig",
       "gackern",
       "nach",
       "hach",
       "haftstrafe"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -11415,6 +11541,40 @@ export const generatedWortkastenPuzzles = [
       "nach",
       "hach",
       "haftstrafe"
+    ],
+    "minimumMoves": 3,
+    "difficulty": "easy"
+  },
+  {
+    "id": "wortkasten-acefghklnrsü-a,e,s|c,f,n|g,l,ü|h,k,r",
+    "sides": [
+      [
+        "a",
+        "e",
+        "s"
+      ],
+      [
+        "c",
+        "f",
+        "n"
+      ],
+      [
+        "h",
+        "k",
+        "r"
+      ],
+      [
+        "g",
+        "l",
+        "ü"
+      ]
+    ],
+    "solutionWords": [
+      "rückschlag",
+      "gackern",
+      "nach",
+      "hach",
+      "hafen"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -11654,39 +11814,6 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-acefhiknoprs-a,e,i|c,f,n|h,k,o|p,r,s",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "c",
-        "f",
-        "n"
-      ],
-      [
-        "h",
-        "k",
-        "o"
-      ],
-      [
-        "p",
-        "r",
-        "s"
-      ]
-    ],
-    "solutionWords": [
-      "parkinson",
-      "nach",
-      "hach",
-      "hafen"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
     "id": "wortkasten-acefhiknoprt-a,e,k|c,f,i|h,p,t|n,o,r",
     "sides": [
       [
@@ -11746,72 +11873,6 @@ export const generatedWortkastenPuzzles = [
       "komplize",
       "eagle",
       "echo"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-aceghiklnort-a,e,i|c,g,r|h,k,l|n,o,t",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "c",
-        "g",
-        "r"
-      ],
-      [
-        "h",
-        "k",
-        "l"
-      ],
-      [
-        "n",
-        "o",
-        "t"
-      ]
-    ],
-    "solutionWords": [
-      "richtig",
-      "gackern",
-      "nach",
-      "hach",
-      "halo"
-    ],
-    "minimumMoves": 2,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-aceghiklnprv-a,e,i|c,g,r|h,p,v|k,l,n",
-    "sides": [
-      [
-        "a",
-        "e",
-        "i"
-      ],
-      [
-        "c",
-        "g",
-        "r"
-      ],
-      [
-        "k",
-        "l",
-        "n"
-      ],
-      [
-        "h",
-        "p",
-        "v"
-      ]
-    ],
-    "solutionWords": [
-      "privileg",
-      "gackern",
-      "nach"
     ],
     "minimumMoves": 3,
     "difficulty": "easy"
@@ -11881,35 +11942,35 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-aceghilnprtä-a,c,i|e,g,t|h,l,r|n,p,ä",
+    "id": "wortkasten-aceghilmnotä-a,h,i|c,e,n|g,m,t|l,o,ä",
     "sides": [
       [
         "a",
-        "c",
+        "h",
         "i"
       ],
       [
+        "c",
         "e",
+        "n"
+      ],
+      [
         "g",
+        "m",
         "t"
       ],
       [
-        "h",
         "l",
-        "r"
-      ],
-      [
-        "n",
-        "p",
+        "o",
         "ä"
       ]
     ],
     "solutionWords": [
-      "prächtig",
+      "ohnmächtig",
       "galant",
       "tael"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
@@ -11947,99 +12008,35 @@ export const generatedWortkastenPuzzles = [
     "difficulty": "easy"
   },
   {
-    "id": "wortkasten-aceghknorstu-a,e,o|c,n,s|g,k,r|h,t,u",
+    "id": "wortkasten-acfghilmnotä-a,h,i|c,g,t|f,n,ä|l,m,o",
     "sides": [
       [
         "a",
-        "e",
-        "o"
-      ],
-      [
-        "c",
-        "n",
-        "s"
-      ],
-      [
-        "g",
-        "k",
-        "r"
-      ],
-      [
         "h",
-        "t",
-        "u"
-      ]
-    ],
-    "solutionWords": [
-      "notausgang",
-      "gackern",
-      "nach"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-acegiklnprtv-a,e,i|c,l,n|g,k,r|p,t,v",
-    "sides": [
-      [
-        "a",
-        "e",
         "i"
       ],
       [
-        "g",
-        "k",
-        "r"
-      ],
-      [
         "c",
-        "l",
-        "n"
-      ],
-      [
-        "p",
-        "t",
-        "v"
-      ]
-    ],
-    "solutionWords": [
-      "privileg",
-      "gackern",
-      "nackt"
-    ],
-    "minimumMoves": 3,
-    "difficulty": "easy"
-  },
-  {
-    "id": "wortkasten-acfghilnprtä-a,c,i|f,h,n|g,r,t|l,p,ä",
-    "sides": [
-      [
-        "a",
-        "c",
-        "i"
-      ],
-      [
         "g",
-        "r",
         "t"
       ],
       [
         "f",
-        "h",
-        "n"
+        "n",
+        "ä"
       ],
       [
         "l",
-        "p",
-        "ä"
+        "m",
+        "o"
       ]
     ],
     "solutionWords": [
-      "prächtig",
+      "ohnmächtig",
       "galant",
       "taft"
     ],
-    "minimumMoves": 3,
+    "minimumMoves": 2,
     "difficulty": "easy"
   },
   {
