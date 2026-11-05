@@ -10,6 +10,8 @@ import { WortleiterPathComparison, type WortleiterResultPaths } from "@/componen
 import { tokens } from "@/design/tokens";
 import { markEmoji, type ShareGuessRow } from "@/games/share/grid";
 import { successHaptic, warningHaptic } from "@/haptics";
+import { ResultReminderPrompt } from "@/notifications/ResultReminderPrompt";
+import { prepareResultReminder } from "@/notifications/resultReminder";
 import { markStoreReviewPromptSeen, openStoreReviewPage, requestStoreReview, shouldShowStoreReviewPrompt } from "@/review/storeReview";
 
 export type GameResultStat = {
@@ -88,6 +90,7 @@ export function GameResultModal({
   const viewedRef = useRef(false);
   const reviewPromptCheckedRef = useRef(false);
   const [reviewPromptVisible, setReviewPromptVisible] = useState(false);
+  const [reminderPromptVisible, setReminderPromptVisible] = useState(false);
   const entrance = useSharedValue(0);
 
   useEffect(() => {
@@ -106,6 +109,8 @@ export function GameResultModal({
       setShared(false);
       setSheetOpen(false);
       setSharing(false);
+      setReminderPromptVisible(false);
+      reviewPromptCheckedRef.current = false;
     }
   }, [entrance, onViewed, outcome, success, visible]);
 
@@ -114,11 +119,18 @@ export function GameResultModal({
 
     reviewPromptCheckedRef.current = true;
     let active = true;
-    shouldShowStoreReviewPrompt().then((shouldShow) => {
+    prepareResultReminder().then(async (showReminder) => {
+      if (!active) return;
+      if (showReminder) {
+        setReminderPromptVisible(true);
+        captureEvent(posthog, "notification_reminder_prompt_shown", {});
+        return;
+      }
+      const shouldShow = await shouldShowStoreReviewPrompt();
       if (!active || !shouldShow) return;
       setReviewPromptVisible(true);
       captureEvent(posthog, "store_review_prompt_shown", { source: "first_result" });
-    });
+    }).catch(() => {});
 
     return () => { active = false; };
   }, [gameId, posthog, visible]);
@@ -208,6 +220,7 @@ export function GameResultModal({
             {outcome !== "revealed" ? <Text style={styles.title}>{title}</Text> : null}
             {solution ? <AnimatedSolution value={solution} win={showConfetti} /> : null}
             {message ? <Text style={styles.message}>{message}</Text> : null}
+            {reminderPromptVisible ? <ResultReminderPrompt onDismiss={() => setReminderPromptVisible(false)} /> : null}
             {wortleiterPaths ? <WortleiterPathComparison paths={wortleiterPaths} /> : null}
             {guesses.length > 0 && !wortleiterPaths ? (
               <ScrollView nestedScrollEnabled showsVerticalScrollIndicator={false} style={styles.historyScroll} contentContainerStyle={styles.history}>

@@ -27,7 +27,9 @@ export type WortkniffEvents = {
   onboarding_completed: { dateKey: string; action: "started" | "dismissed" | "reset" };
   notification_tested: { kind: "daily" | "unfinished" | "hint_wallet_full" };
   notification_opened: { kind: "daily" | "unfinished" | "hint_wallet_full" | "unknown"; url?: string };
-  notification_permission_result: { granted: boolean; source: "settings" | "dev" };
+  notification_permission_result: { granted: boolean; source: "settings" | "dev" | "first_result" };
+  notification_reminder_prompt_shown: Record<string, never>;
+  notification_reminder_prompt_responded: { response: "accepted" | "declined" };
   news_viewed: { id: string };
   news_dismissed: { id: string };
   store_review_prompt_shown: { source: "first_result" };
