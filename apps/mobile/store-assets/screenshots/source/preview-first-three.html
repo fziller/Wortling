@@ -7,22 +7,24 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; height: 100%; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #211a13; }
-    .shot { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #cce8d4; }
-    .shot[data-shot="2"] { background: #ffe294; }
-    .shot[data-shot="3"] { background: #f9d9b7; }
-    .shot[data-shot="4"] { background: #d6e8e5; }
-    .shot[data-shot="5"] { background: #ffe294; }
-    .shot[data-shot="6"] { background: #d9e9d1; }
-    .shot[data-shot="7"] { background: #f5d8c1; }
-    .shot[data-shot="8"] { background: #ffe294; }
+    .shot { --accent: #526d8d; position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--accent); }
+    .shot[data-shot="2"] { --accent: #b05d4d; }
+    .shot[data-shot="3"] { --accent: #6d8068; }
+    .shot[data-shot="4"] { --accent: #776b8c; }
+    .shot[data-shot="5"] { --accent: #397f80; }
+    .shot[data-shot="6"] { --accent: #a46d60; }
+    .shot[data-shot="7"] { --accent: #667c9a; }
+    .shot[data-shot="8"] { --accent: #668273; }
     .shot::before, .shot::after { content: ""; position: absolute; pointer-events: none; }
-    .shot::before { width: 115vw; height: 115vw; top: 24%; left: -32%; border: 2px solid #fff9; border-radius: 50%; box-shadow: 0 0 0 8vw #ffffff24, 0 0 0 16vw #ffffff20, 0 0 0 24vw #ffffff18; }
-    .shot::after { width: 42vw; height: 42vw; right: -18vw; top: -12vw; border-radius: 50%; background: #ffffff5c; box-shadow: -82vw 137vw 0 8vw #ffffff38, 4vw 190vw 0 14vw #ffffff30; }
-    .shot[data-shot="2"]::before { left: 35%; top: 27%; }
-    .shot[data-shot="2"]::after { background: #ffb55d66; box-shadow: -82vw 137vw 0 8vw #fff4cb66, 4vw 190vw 0 14vw #ffbd7766; }
-    .shot[data-shot="3"]::before { left: -50%; top: 32%; }
-    .shot[data-shot="3"]::after { background: #ffb89d77; box-shadow: -82vw 137vw 0 8vw #fff9ea66, 4vw 190vw 0 14vw #ffa78355; }
-    .label, h1, .phone { z-index: 1; }
+    .shot::before { width: 150vw; height: 115vw; top: -14%; left: -53%; border-radius: 50%; background: #fbf1e1; }
+    .shot::after { width: 65vw; height: 65vw; top: 50%; right: -51vw; border-radius: 50%; background: #fbf1e1; }
+    .letter { position: absolute; color: #fbf1e1; font-size: 30vw; font-weight: 900; line-height: 1; pointer-events: none; }
+    .letter-top { top: -4%; right: -4%; }
+    .letter-side { top: 18%; left: -7%; }
+    .tiles { position: absolute; z-index: 1; top: 15%; right: 7%; display: grid; grid-template-columns: repeat(4, 6.5vw); gap: .7vw; }
+    .tiles i { width: 6.5vw; height: 6.5vw; border: .35vw solid var(--accent); border-radius: 1.4vw; background: var(--accent); }
+    .tiles i:nth-child(3), .tiles i:nth-child(4), .tiles i:nth-child(5), .tiles i:nth-child(8) { background: transparent; }
+    .label, h1, .phone { z-index: 2; }
     .label { position: absolute; top: 5%; left: 7%; color: #b84727; font-size: 2.4vw; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
     h1 { position: absolute; top: 9%; left: 7%; right: 7%; margin: 0; font-size: 8.2vw; line-height: 1.05; letter-spacing: -.05em; }
     .phone { position: absolute; width: 91%; left: 4.5%; top: 25%; border: 1.2vw solid #252019; border-radius: 6.5vw; overflow: hidden; background: #f8f2e8; box-shadow: 0 2vw 4vw #61452b33; transform: rotate(-1deg); }
@@ -33,6 +35,9 @@
 </head>
 <body>
   <main class="shot" id="shot">
+    <div class="letter letter-top" aria-hidden="true">W</div>
+    <div class="letter letter-side" aria-hidden="true">R</div>
+    <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="label" id="label"></div>
     <h1 id="headline"></h1>
     <div class="phone"><img id="screen" alt=""></div>
