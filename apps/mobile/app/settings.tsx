@@ -469,17 +469,20 @@ function PresetRow({ title, description, selected, onPress }: { title: string; d
 const styles = StyleSheet.create({
   scroll: {
     gap: tokens.space.lg,
+    paddingTop: tokens.space.lg,
     paddingBottom: tokens.space.xl
   },
   cardTitle: {
     color: tokens.color.ink,
-    fontSize: tokens.type.h2,
+    fontSize: 19,
     fontFamily: tokens.font.ui.semibold,
     marginBottom: tokens.space.sm
   },
   body: {
     color: tokens.color.muted,
-    ...tokens.typography.uiBody,
+    fontFamily: tokens.font.ui.regular,
+    fontSize: 14,
+    lineHeight: 20,
     marginBottom: tokens.space.md
   },
   versionText: {
@@ -493,7 +496,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     color: tokens.color.primaryDark,
-    fontSize: tokens.type.body,
+    fontSize: tokens.typography.uiControl.fontSize,
     fontFamily: tokens.font.ui.semibold,
   },
   reviewButton: {
@@ -539,7 +542,7 @@ const styles = StyleSheet.create({
   presetCheck: { color: "white", fontFamily: tokens.font.ui.semibold, fontSize: 15 },
   toggleLabel: {
     color: tokens.color.ink,
-    fontSize: tokens.type.body,
+    fontSize: tokens.typography.uiControl.fontSize,
     fontFamily: tokens.font.ui.semibold,
   },
   toggle: {
