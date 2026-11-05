@@ -10,6 +10,11 @@
     .shot { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #cce8d4; }
     .shot[data-shot="2"] { background: #ffe294; }
     .shot[data-shot="3"] { background: #f9d9b7; }
+    .shot[data-shot="4"] { background: #d6e8e5; }
+    .shot[data-shot="5"] { background: #ffe294; }
+    .shot[data-shot="6"] { background: #d9e9d1; }
+    .shot[data-shot="7"] { background: #f5d8c1; }
+    .shot[data-shot="8"] { background: #ffe294; }
     .shot::before, .shot::after { content: ""; position: absolute; pointer-events: none; }
     .shot::before { width: 115vw; height: 115vw; top: 24%; left: -32%; border: 2px solid #fff9; border-radius: 50%; box-shadow: 0 0 0 8vw #ffffff24, 0 0 0 16vw #ffffff20, 0 0 0 24vw #ffffff18; }
     .shot::after { width: 42vw; height: 42vw; right: -18vw; top: -12vw; border-radius: 50%; background: #ffffff5c; box-shadow: -82vw 137vw 0 8vw #ffffff38, 4vw 190vw 0 14vw #ffffff30; }
@@ -37,6 +42,11 @@
       1: { label: 'Worttreffer', headline: 'Welches Wort wird gesucht?', image: '../raw-app/preview-worttreffer.png' },
       2: { label: 'Tageskniffe', headline: 'Jeden Tag drei neue Rätsel', image: '../raw-app/preview-tageskniffe.png' },
       3: { label: 'Anagramm', headline: 'Welches Wort steckt hier drin?', image: '../raw-app/preview-anagramm.png' },
+      4: { label: 'Silbenmix', headline: 'Welche Silben gehören zusammen?', image: '../raw-app/preview-silbenmix.png' },
+      5: { label: 'Wabenwort', headline: 'Wie viele Wörter findest du?', image: '../raw-app/preview-wabenwort.png' },
+      6: { label: 'Wortleiter', headline: 'Von Wort zu Wort', image: '../raw-app/preview-wortleiter.png' },
+      7: { label: 'Wortcode', headline: 'Welches Wort passt?', image: '../raw-app/preview-wortcode.png' },
+      8: { label: 'Tageskniffe', headline: 'Heute alle drei geschafft', image: '../raw-app/preview-tagesergebnis.png' },
     };
     const number = new URLSearchParams(location.search).get('shot') || '1';
     const selected = shots[number] || shots[1];
