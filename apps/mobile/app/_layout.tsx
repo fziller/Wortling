@@ -17,7 +17,6 @@ import { initSentry } from "@/monitoring/sentry";
 import { posthogConfig } from "@/analytics/posthog";
 import { captureEvent } from "@/analytics/events";
 import { configureNotifications } from "@/notifications/configure";
-import { requestNotificationPermission } from "@/notifications/register";
 import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { syncHintWalletFullReminder } from "@/hints/reminder";
 import { closeAbandonedSessions } from "@/stats/repository";
@@ -44,12 +43,7 @@ function RootLayoutInner() {
       // Notifications are nice-to-have; startup must stay offline-safe.
     }
 
-    requestNotificationPermission()
-      .then(async (granted) => {
-        captureEvent(posthog, "notification_permission_result", { granted, source: "startup" });
-        await syncHintWalletFullReminder();
-      })
-      .catch(() => {});
+    syncHintWalletFullReminder().catch(() => {});
 
     scheduleDailyReminder().catch(() => {});
 

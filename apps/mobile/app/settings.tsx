@@ -1,9 +1,10 @@
 import { getBuildLabel } from "@/config/buildInfo";
 import { isDebugBuild } from "@/config/runtime";
 import { useRouter } from "expo-router";
+import * as Notifications from "expo-notifications";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useMemo, useState } from "react";
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, AppState, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown, FadeOut, LinearTransition, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
 import { AppCard } from "@/components/AppCard";
@@ -41,6 +42,7 @@ export default function SettingsScreen() {
     minute: 0,
     unfinishedEnabled: true,
   });
+  const [notificationsGranted, setNotificationsGranted] = useState(false);
   const [bucketSettings, setBucketSettings] = useState<WordBucketSettings>({ erweitert: false, hart: false });
   const [dailyKniffeSeedOverride, setDailyKniffeSeedOverride] = useState<number | undefined>();
   const [hintWallet, setHintWallet] = useState<HintWallet | null>(null);
@@ -57,7 +59,12 @@ export default function SettingsScreen() {
 
   useEffect(() => {
     captureEvent(posthog, "screen_viewed", { screen: "settings", params: { dateKey } });
-    loadNotificationSettings().then(setSettings);
+    Promise.all([loadNotificationSettings(), Notifications.getPermissionsAsync()])
+      .then(([stored, permission]) => {
+        setSettings(stored);
+        setNotificationsGranted(permission.status === "granted");
+      })
+      .catch(() => {});
     loadWordBucketSettings().then(setBucketSettings);
     if (isDebugBuild) {
       loadDailyKniffeSeedOverride().then(setDailyKniffeSeedOverride);
@@ -66,6 +73,15 @@ export default function SettingsScreen() {
     }
   }, [dateKey, posthog]);
 
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        Notifications.getPermissionsAsync().then((permission) => setNotificationsGranted(permission.status === "granted")).catch(() => {});
+      }
+    });
+    return () => subscription.remove();
+  }, []);
+
   async function updateAndReschedule(next: NotificationSettings) {
     setSettings(next);
     await saveNotificationSettings(next);
@@ -73,7 +89,7 @@ export default function SettingsScreen() {
   }
 
   async function toggleEnabled() {
-    if (!settings.enabled) {
+    if (!settings.enabled || !notificationsGranted) {
       const granted = await requestNotificationPermission();
       captureEvent(posthog, "notification_permission_result", { granted, source: "settings" });
       if (!granted) {
@@ -83,8 +99,9 @@ export default function SettingsScreen() {
         ]);
         return;
       }
+      setNotificationsGranted(true);
     }
-    const enabled = !settings.enabled;
+    const enabled = !settings.enabled || !notificationsGranted;
     await updateAndReschedule({ ...settings, enabled });
     captureEvent(posthog, "settings_changed", { key: "daily_reminder", value: String(enabled) });
   }
@@ -96,7 +113,7 @@ export default function SettingsScreen() {
   }
 
   async function toggleHintWalletEnabled() {
-    if (!settings.hintWalletEnabled) {
+    if (!settings.hintWalletEnabled || !notificationsGranted) {
       const granted = await requestNotificationPermission();
       captureEvent(posthog, "notification_permission_result", { granted, source: "settings" });
       if (!granted) {
@@ -106,8 +123,9 @@ export default function SettingsScreen() {
         ]);
         return;
       }
+      setNotificationsGranted(true);
     }
-    const hintWalletEnabled = !settings.hintWalletEnabled;
+    const hintWalletEnabled = !settings.hintWalletEnabled || !notificationsGranted;
     await updateAndReschedule({ ...settings, hintWalletEnabled });
     const wallet = await loadHintWallet();
     await scheduleHintWalletFullReminder(hintWalletEnabled ? fullHintsAt(wallet, Date.now(), debugHintRegenerationMs) : null);
@@ -233,9 +251,9 @@ export default function SettingsScreen() {
             </Text>
             <View style={styles.toggleRow}>
               <Text style={styles.toggleLabel}>Tägliche Erinnerung</Text>
-              <AnimatedSwitch label="Tägliche Erinnerung" checked={settings.enabled} onPress={toggleEnabled} />
+              <AnimatedSwitch label="Tägliche Erinnerung" checked={settings.enabled && notificationsGranted} onPress={toggleEnabled} />
             </View>
-            {settings.enabled ? (
+            {settings.enabled && notificationsGranted ? (
               <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOut.duration(180)} style={styles.timeRow}>
                 <Text style={styles.timeLabel}>Uhrzeit</Text>
                 <Text style={styles.timeValue}>{timeLabel}</Text>
@@ -277,7 +295,7 @@ export default function SettingsScreen() {
                 <Text style={styles.toggleLabel}>Hinweise wieder voll</Text>
                 <Text style={styles.bucketDesc}>Erinnert dich, sobald alle drei Hinweise wieder verfügbar sind.</Text>
               </View>
-              <AnimatedSwitch label="Hinweise wieder voll" checked={settings.hintWalletEnabled} onPress={toggleHintWalletEnabled} />
+              <AnimatedSwitch label="Hinweise wieder voll" checked={settings.hintWalletEnabled && notificationsGranted} onPress={toggleHintWalletEnabled} />
             </View>
           </AppCard>
         </Animated.View>

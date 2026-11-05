@@ -18,7 +18,7 @@ hint_used,game,Hinweis erfolgreich genutzt,gameId|dateKey|source?,No guesses or 
 news_dismissed,engagement,News-Modal geschlossen,id,No gameplay content
 news_viewed,engagement,News-Modal angezeigt,id,No gameplay content
 notification_opened,notification,Push-Notification geöffnet,kind|url?,No personal content in URL
-notification_permission_result,notification,Berechtigungsdialog beantwortet,granted|source,No gameplay content
+notification_permission_result,notification,Berechtigungsanfrage in Einstellungen oder Entwicklermenü beantwortet,granted|source,No gameplay content
 notification_tested,notification,Dev-Testnotification ausgelöst,kind,Development only
 onboarding_completed,onboarding,Onboarding gestartet geschlossen oder zurückgesetzt,dateKey|action,No gameplay content
 ota_update_available,release,OTA-Update verfügbar,None,No gameplay content

@@ -24,6 +24,7 @@ export async function scheduleDailyReminder(): Promise<void> {
   }
 
   await cancelDailyReminder();
+  if ((await Notifications.getPermissionsAsync()).status !== "granted") return;
 
   const now = new Date();
   for (let dayOffset = 0; dayOffset < SCHEDULE_DAYS; dayOffset += 1) {
@@ -91,6 +92,7 @@ export async function scheduleHintWalletFullReminder(fullAt: number | null): Pro
     .filter((notification) => notification.identifier === HINT_WALLET_IDENTIFIER)
     .map((notification) => Notifications.cancelScheduledNotificationAsync(notification.identifier).catch(() => {})));
   if (!settings.hintWalletEnabled || fullAt === null || fullAt <= Date.now()) return;
+  if ((await Notifications.getPermissionsAsync()).status !== "granted") return;
   await Notifications.scheduleNotificationAsync({
     identifier: HINT_WALLET_IDENTIFIER,
     content: {
