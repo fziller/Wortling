@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Wortkniff Store Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: #211a13; }
+    .shot { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #f9d9b7; }
+    .shot[data-shot="2"] { background: #ffe294; }
+    .shot[data-shot="3"] { background: #cce8d4; }
+    .label { position: absolute; top: 5%; left: 7%; color: #b84727; font-size: 2.4vw; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    h1 { position: absolute; top: 9%; left: 7%; right: 7%; margin: 0; font-size: 8.2vw; line-height: 1.05; letter-spacing: -.05em; }
+    .phone { position: absolute; width: 91%; left: 4.5%; top: 25%; border: 1.2vw solid #252019; border-radius: 6.5vw; overflow: hidden; background: #f8f2e8; box-shadow: 0 2vw 4vw #61452b33; transform: rotate(-1deg); }
+    .phone img { display: block; width: 100%; }
+    .shot[data-shot="2"] .phone { width: 91%; left: 4.5%; top: 25%; transform: rotate(1deg); }
+    .shot[data-shot="3"] .phone { width: 91%; left: 4.5%; top: 25%; transform: rotate(-1deg); }
+  </style>
+</head>
+<body>
+  <main class="shot" id="shot">
+    <div class="label" id="label"></div>
+    <h1 id="headline"></h1>
+    <div class="phone"><img id="screen" alt=""></div>
+  </main>
+  <script>
+    const shots = {
+      1: { label: 'Anagramm', headline: 'Welches Wort steckt hier drin?', image: '../raw-app/preview-anagramm.png' },
+      2: { label: 'Tageskniffe', headline: 'Jeden Tag drei neue Rätsel', image: '../raw-app/preview-tageskniffe.png' },
+      3: { label: 'Worttreffer', headline: 'Welches Wort wird gesucht?', image: '../raw-app/preview-worttreffer.png' },
+    };
+    const number = new URLSearchParams(location.search).get('shot') || '1';
+    const selected = shots[number] || shots[1];
+    document.getElementById('shot').dataset.shot = number;
+    document.getElementById('label').textContent = selected.label;
+    document.getElementById('headline').textContent = selected.headline;
+    document.getElementById('screen').src = selected.image;
+  </script>
+</body>
+</html>
