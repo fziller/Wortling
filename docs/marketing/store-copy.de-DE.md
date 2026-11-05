@@ -4,80 +4,76 @@ Draft store metadata for German app-store listings. Keep final character limits 
 
 ## Core Positioning
 
-**One-liner:** Deine tägliche Portion deutsche Wortspiele – kurz, abwechslungsreich und clever.
+**One-liner:** Wortspiele auf Deutsch, für jeden Tag und zwischendurch.
 
-**Short pitch:** Wortkniff bündelt kurze, moderne Worträtsel auf Deutsch: jeden Tag neue Aufgaben, elf abwechslungsreiche Spielideen, klare Regeln und kein unnötiger Ballast.
+**Short pitch:** In Wortkniff sortierst du Buchstaben, setzt Silben zusammen und suchst nach Wörtern. Jeden Tag warten drei neue Tageskniffe auf dich.
 
-**Primary promise:** Ein smarter täglicher Rätselmoment in 2 bis 5 Minuten.
+**Primary promise:** Verschiedene Wortspiele auf Deutsch, jeden Tag und auch offline.
 
 ## Apple App Store Subtitle Ideas
 
 Apple limit: 30 characters.
 
-- Tägliche Wortspiele (20)
-- Deutsche Rätsel. Jeden Tag. (26)
-- Wortspiele für zwischendurch (29)
-- Dein täglicher Rätselkniff (27)
-- Kurz rätseln. Clever lösen. (29)
+- Wortspiele für jeden Tag
+- Worträtsel auf Deutsch
+- Wörter finden und knobeln
+- Wortspiele für zwischendurch
 
 ## Apple App Store Promotional Text
 
 Apple limit: 170 characters. This field can be changed without a new app review.
 
-Elf deutsche Wortspiele, ein täglicher Rätselmoment: von Anagrammen über Wortcodes bis Silbenmix. Kurz starten, clever knobeln, wiederkommen.
+Jeden Tag drei neue Rätsel: Sortiere Buchstaben, setze Silben zusammen und finde das gesuchte Wort. Danach kannst du einfach weiterspielen.
 
 ## Apple App Store Description
 
-Wortkniff ist deine tägliche App für kurze, clevere Wortspiele auf Deutsch.
+Manchmal sieht man das Wort sofort. Manchmal erst nach dem dritten Kaffee.
 
-Eine Runde in der Bahn, beim Kaffee oder vor dem Schlafen: Wähle dein Spiel, löse das Rätsel und hol dir deinen täglichen Rätselkniff. Ohne Account, ohne endloses Scrollen, ohne unnötigen Ballast.
+Wortkniff versammelt verschiedene Wortspiele auf Deutsch. Sortiere Buchstaben, setze Silben zusammen oder finde mit jedem Versuch mehr über ein gesuchtes Wort heraus.
 
-ELF SPIELIDEEN. EIN TÄGLICHER RÄTSELMOMENT.
+JEDEN TAG DREI NEUE RÄTSEL
 
-- Finde versteckte Wörter und ordne Buchstaben neu
-- Knacke Anagramme und Wortcodes mit Logik
-- Kombiniere Silben zu passenden Wörtern
-- Finde das fehlende Wort in Waben und Wortketten
-- Taste dich Buchstabe für Buchstabe an die Lösung heran
+Jeden Tag warten drei neue Tageskniffe auf dich. Wenn du alle drei löst, wächst deine Serie. Nicht abgeschlossene Tageskniffe kannst du im Archiv nachholen.
 
-Jedes Spiel hat klare Regeln, einen eigenen Kniff und passt in wenige Minuten. Wenn du festhängst, helfen Hinweise weiter – sie laden sich mit der Zeit wieder auf.
+WORAUF HAST DU LUST?
 
-DEINE RÄTSELROUTINE
+- Bei Anagramm bringst du Buchstaben in die richtige Reihenfolge.
+- Bei Worttreffer helfen dir Farben bei der Suche nach dem richtigen Wort.
+- Bei Silbenmix setzt du mehrere Wörter aus gemischten Silben zusammen.
+- Bei Wabenwort suchst du möglichst viele Wörter aus sieben Buchstaben.
+- Bei Wortleiter änderst du Schritt für Schritt einen Buchstaben, bis du beim Zielwort bist.
+- Bei Wortcode findest du mit Logik heraus, welche Buchstaben wohin gehören.
 
-Jeden Tag warten ausgewählte Tageskniffe auf dich. Schaffst du alle drei, wächst deine Serie. Dein Fortschritt, deine Bestwerte und deine Spielstatistiken bleiben dabei auf deinem Gerät.
+Nach den Tageskniffen kannst du weiterspielen und neue Runden starten. Wenn du nicht weiterkommst, helfen dir Hinweise.
 
-WORTKNIFF IST FÜR DICH, WENN DU …
-
-- deutsche Wörter und clevere Sprachspiele liebst
-- kurze Denkpausen statt stundenlangem Grind suchst
-- Abwechslung willst, statt jeden Tag dieselbe Spielidee zu spielen
-- direkt losrätseln möchtest – auch offline
-
-Ob schnelle Pause oder feste Abendroutine: Wortkniff macht aus ein paar Minuten einen kleinen Denksport-Moment.
+Wortkniff funktioniert auch offline und braucht kein Konto. Dein Fortschritt und deine persönlichen Statistiken bleiben auf deinem Gerät.
 
 ## Google Play Short Description
 
-Tägliche deutsche Wortspiele: kurze Rätsel, klare Regeln, cleverer Wortspaß.
+Wörter finden, Buchstaben sortieren und jeden Tag drei Rätsel lösen.
 
 ## Google Play Full Description
 
-Wortkniff bringt tägliche Wortspiele auf Deutsch in eine moderne, kompakte App.
+Manchmal sieht man das Wort sofort. Manchmal erst nach dem dritten Kaffee.
 
-Jeden Tag bekommst du neue kurze Rätsel, die schnell verstanden sind und trotzdem clever bleiben. Statt endlosem Grind oder komplizierten Menüs geht es direkt los: App öffnen, heutiges Spiel wählen, rätseln.
+Wortkniff versammelt verschiedene Wortspiele auf Deutsch. Sortiere Buchstaben, setze Silben zusammen oder finde mit jedem Versuch mehr über ein gesuchtes Wort heraus.
 
-Spiele mit deutschen Wörtern, Buchstaben, Komposita und Wortlogik. Grenze Zielwörter alphabetisch ein, finde verbindende Begriffe und löse Wortcodes mit Mastermind-Logik.
+Jeden Tag drei neue Rätsel
 
-Warum Wortkniff?
+Jeden Tag warten drei neue Tageskniffe auf dich. Wenn du alle drei löst, wächst deine Serie. Nicht abgeschlossene Tageskniffe kannst du im Archiv nachholen.
 
-- Deutsche Worträtsel für jeden Tag
-- Mehrere Spielideen statt nur einer Mechanik
-- Kurze Runden von etwa 2 bis 5 Minuten
-- Verständliche Regeln und direkte Interaktion
-- Kuratierte Wörter und hochwertige Rätsel
-- Kein Account-Zwang
-- Offline spielbar
+Worauf hast du Lust?
 
-Wortkniff ist ideal für Fans von Wordle, Wörterspielen, Daily Puzzles, Buchstabenrätseln und cleveren Sprachspielen. Perfekt für die kurze Pause, den Weg zur Arbeit oder den täglichen Rätselmoment auf dem Sofa.
+- Bei Anagramm bringst du Buchstaben in die richtige Reihenfolge.
+- Bei Worttreffer helfen dir Farben bei der Suche nach dem richtigen Wort.
+- Bei Silbenmix setzt du mehrere Wörter aus gemischten Silben zusammen.
+- Bei Wabenwort suchst du möglichst viele Wörter aus sieben Buchstaben.
+- Bei Wortleiter änderst du Schritt für Schritt einen Buchstaben, bis du beim Zielwort bist.
+- Bei Wortcode findest du mit Logik heraus, welche Buchstaben wohin gehören.
+
+Nach den Tageskniffen kannst du weiterspielen und neue Runden starten. Wenn du nicht weiterkommst, helfen dir Hinweise.
+
+Wortkniff funktioniert auch offline und braucht kein Konto. Dein Fortschritt und deine persönlichen Statistiken bleiben auf deinem Gerät.
 
 ## Keyword Pool
 
