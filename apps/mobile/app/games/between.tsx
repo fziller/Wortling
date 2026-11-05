@@ -475,7 +475,7 @@ export default function BetweenScreen() {
         durationMs={elapsedSeconds * 1000}
         gameId="between"
         guesses={state.guesses.map((guess) => guess.word)}
-        message={state.status === "won" ? "Ziel sauber eingegrenzt." : "Die Lösung ist raus. Noch eins?"}
+        message={state.status === "won" ? "Wort gefunden." : "Die Lösung wird angezeigt."}
         onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "between", dateKey, rating, outcome: state.status })}
         onHome={() => router.replace("/")}
         actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined}

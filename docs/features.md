@@ -34,6 +34,8 @@ Wortkniff is an offline-first German word-game app. It provides short daily puzz
 | **Wortcode** | Five letters / 7 guesses / easy, six / 8 / medium, seven / 9 / hard. | Mastermind-style counts show exact matches, letters found in another position, and absent letters, without revealing their positions. Fully absent or fully misplaced guesses are marked automatically; players can add manual letter notes. |
 | **Doppel** *(currently hidden from Home)* | Curated compound-word puzzles; all current entries are easy. | Find a middle word that forms a valid compound with both shown sides, for example KINDER + SPIEL + PLATZ. Hints unlock length, first letter, then a definition. |
 
+Game instructions and result messages use concise language and reflect the configured attempt limits.
+
 ## Hints and round outcomes
 
 - A new installation starts with **three hints**. Hints are global across games and regenerate one every 30 minutes until the balance reaches three. Development and Preview builds can select a shorter debug-only interval; Production always uses 30 minutes.

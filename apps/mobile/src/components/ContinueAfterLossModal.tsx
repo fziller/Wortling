@@ -25,7 +25,7 @@ export function ContinueAfterLossModal({ onContinue, onGiveUp, showGiveUp = true
           </Pressable>
           {showGiveUp ? (
             <Pressable accessibilityRole="button" onPress={onGiveUp} style={[styles.button, styles.secondary]}>
-              <Text style={styles.secondaryText}>Aufgeben & Lösung ansehen</Text>
+              <Text style={styles.secondaryText}>Aufgeben und Lösung zeigen</Text>
             </Pressable>
           ) : null}
         </Animated.View>

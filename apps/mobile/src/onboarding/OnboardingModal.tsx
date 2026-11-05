@@ -16,7 +16,7 @@ export function OnboardingModal({ onClose, onStart, visible }: OnboardingModalPr
         <Animated.View entering={FadeInDown.duration(tokens.motion.quick).withInitialValues({ transform: [{ translateY: 10 }] })} style={styles.card}>
           <Text style={styles.kicker}>Tageskniffe</Text>
           <Text style={styles.title}>Jeden Tag 3 kurze Worträtsel.</Text>
-          <Text style={styles.body}>Spiel eins an, löse alle drei und halte deine Serie am Leben. Kein Account, kein Stress.</Text>
+          <Text style={styles.body}>Löse jeden Tag drei Rätsel und baue deine Serie aus.</Text>
           <View style={styles.steps}>
             <Text style={styles.step}>1 · Tageskniff auswählen</Text>
             <Text style={styles.step}>2 · Rätsel lösen</Text>

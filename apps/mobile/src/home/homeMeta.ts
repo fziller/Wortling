@@ -53,7 +53,7 @@ export const gameMeta = {
   worttreffer: {
     color: tokens.gameAccent.worttreffer,
     dot: tokens.semantic.brandAccent,
-    description: "Errate das Wort in sechs Versuchen.",
+    description: "Errate das Wort mithilfe der Farbhinweise.",
     rotate: "1deg",
     tape: "bottomRight",
   },
@@ -88,7 +88,7 @@ export const gameMeta = {
   wortleiter: {
     color: tokens.gameAccent.wortleiter,
     dot: tokens.gameAccent.wortleiter,
-    description: "Schritt für Schritt.",
+    description: "Verwandle ein Wort Schritt für Schritt in ein anderes.",
     rotate: "1deg",
     tape: "bottomCenter",
   },

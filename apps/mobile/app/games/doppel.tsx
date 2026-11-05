@@ -305,7 +305,7 @@ export default function DoppelScreen() {
       </View>
       <ConfirmModal
         confirmLabel="Lösung zeigen"
-        message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft."
+        message="Die Runde wird beendet und zählt nicht als gewonnen."
         onCancel={() => setGiveUpVisible(false)}
         onConfirm={reveal}
         title="Lösung anzeigen?"
@@ -318,7 +318,7 @@ export default function DoppelScreen() {
         durationMs={elapsedSeconds * 1000}
         gameId="doppel"
         guesses={state.guesses}
-        message={state.status === "won" ? `${solution.leftCompound} · ${solution.rightCompound}` : "Die Lösung ist raus. Noch eins?"}
+        message={state.status === "won" ? `${solution.leftCompound} · ${solution.rightCompound}` : "Die Lösung wird angezeigt."}
         onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "doppel", dateKey, rating, outcome: state.status })}
         onHome={() => router.replace("/")}
         onNext={startNextGame}

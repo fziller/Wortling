@@ -4,7 +4,7 @@ export const games = [
   {
     id: "anagramm",
     title: "Anagramm",
-    shortDescription: "Sortiere durcheinandergewürfelte Buchstaben zum Wort.",
+    shortDescription: "Ordne die Buchstaben zu einem Wort.",
     route: "/games/anagramm",
     estimatedMinutes: 2,
     badge: "4-8 Buchstaben",
@@ -22,7 +22,7 @@ export const games = [
   {
     id: "doppel",
     title: "Doppel",
-    shortDescription: "Finde das Wort, das zwei Komposita verbindet.",
+    shortDescription: "Finde das Wort zwischen zwei zusammengesetzten Wörtern.",
     route: "/games/doppel",
     estimatedMinutes: 2,
     badge: "Komposita",
@@ -31,7 +31,7 @@ export const games = [
   {
     id: "galgenwort",
     title: "Galgenwort",
-    shortDescription: "Errate ein deutsches Wort, bevor die Fehler ausgehen.",
+    shortDescription: "Errate das Wort, bevor du zu viele Fehler machst.",
     route: "/games/galgenwort",
     estimatedMinutes: 2,
     badge: "Buchstaben",
@@ -49,7 +49,7 @@ export const games = [
   {
     id: "worttreffer",
     title: "Worttreffer",
-    shortDescription: "Errate ein Wort mit grün-gelb-grauem Feedback.",
+    shortDescription: "Errate das Wort mithilfe der Farbhinweise.",
     route: "/games/worttreffer",
     estimatedMinutes: 3,
     badge: "4-7 Buchstaben",
@@ -58,7 +58,7 @@ export const games = [
   {
     id: "wortschmelze",
     title: "Wortschmelze",
-    shortDescription: "Errate zwei überlappende Wörter als eine Schmelze.",
+    shortDescription: "Finde zwei Wörter, die sich überlappen.",
     route: "/games/wortschmelze",
     estimatedMinutes: 3,
     badge: "5+5 Wörter",
@@ -67,7 +67,7 @@ export const games = [
   {
     id: "wabenwort",
     title: "Wabenwort",
-    shortDescription: "Finde Wörter aus sieben Buchstaben und knacke Gold.",
+    shortDescription: "Finde Wörter aus sieben Buchstaben und erreiche Gold.",
     route: "/games/wabenwort",
     estimatedMinutes: 3,
     badge: "7 Buchstaben",
@@ -76,7 +76,7 @@ export const games = [
   {
     id: "wortkasten",
     title: "Wortkasten",
-    shortDescription: "Bilde eine Wortkette aus vier Kanten. Alle 12 Buchstaben nutzen.",
+    shortDescription: "Bilde eine Wortkette und nutze alle zwölf Buchstaben.",
     route: "/games/wortkasten",
     estimatedMinutes: 3,
     badge: "12 Buchstaben",
@@ -103,7 +103,7 @@ export const games = [
   {
     id: "wortcode",
     title: "Wortcode",
-    shortDescription: "Knacke ein Wort mit Mastermind-Logik.",
+    shortDescription: "Finde das Wort mithilfe von Zahlenhinweisen.",
     route: "/games/wortcode",
     estimatedMinutes: 3,
     badge: "5-7 Buchstaben",

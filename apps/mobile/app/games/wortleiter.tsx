@@ -444,7 +444,7 @@ export default function WortleiterScreen() {
       </View>
       <ConfirmModal
         confirmLabel="Lösung zeigen"
-        message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft."
+        message="Die Runde wird beendet und zählt nicht als gewonnen."
         onCancel={() => setRevealVisible(false)}
         onConfirm={reveal}
         title="Lösung anzeigen?"

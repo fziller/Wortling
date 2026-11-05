@@ -310,7 +310,7 @@ export default function GalgenwortScreen() {
         </View>
 
       </View>
-      <ConfirmModal confirmLabel="Lösung zeigen" message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
+      <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde wird beendet und zählt nicht als gewonnen." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
         attempts={state.guessedLetters.length}
@@ -318,7 +318,7 @@ export default function GalgenwortScreen() {
         durationMs={elapsedSeconds * 1000}
         gameId="galgenwort"
         guesses={state.guessedLetters}
-        message={state.status === "won" ? "Nice, das Wort ist frei." : "Die Lösung ist raus. Weiteres Wort?"}
+        message={state.status === "won" ? "Wort gefunden." : "Die Lösung wird angezeigt."}
         onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "galgenwort", dateKey, rating, outcome: state.status })}
         onHome={() => router.replace("/")}
         actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined}

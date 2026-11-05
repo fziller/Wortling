@@ -25,6 +25,8 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 | Wortleiter | Transform a 4-letter start word into a target word. | Each accepted German word changes exactly one letter; moves, hints, and shortest paths share one dictionary. Familiar start/target pairs are checked offline for at least three differing positions and a shortest distance of three to six moves; detours remain unlimited. Results show the player's route alongside one optimal route. |
 | Wortcode | Crack a 5- to 7-letter word with Mastermind-style logic. | Each guess returns positional and non-positional match counts; fully absent or fully misplaced guesses are marked automatically, and manual notes can mark letters as included, exact, or absent. |
 
+Game instructions, descriptions, and result messages use concise language and reflect each game's rules.
+
 ## Current Features
 
 - Wortkasten: freies Letter-Boxed-ähnliches Spiel (12 Kantenbuchstaben, Wortkette mit Kanten- und Anschlussregel). Wörter brauchen mindestens vier Buchstaben; die Validierung nutzt das vollständige statische 4- bis 12-Buchstaben-Wörterbuch statt einer Board-Teilliste. Keine Tageskniff-Zuordnung zum Launch; Generator liefert immutable Boards und kanonische Lösungen.

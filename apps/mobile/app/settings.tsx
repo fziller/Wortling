@@ -318,7 +318,7 @@ export default function SettingsScreen() {
         <Animated.View entering={FadeInDown.delay(120).duration(tokens.motion.normal)}>
           <AppCard>
             <Text style={styles.cardTitle}>Wortschatz</Text>
-            <Text style={styles.body}>Wähle, welche Wortarten als Lösung vorkommen. Gilt für alle Spiele und Tageskniffe. Klassisch ist immer aktiv.</Text>
+            <Text style={styles.body}>Wähle, welche Wortformen in freien Runden vorkommen können. Tageskniffe sind für alle gleich. Klassisch ist immer aktiv.</Text>
             <View style={styles.toggleRow}>
               <View style={{ flex: 1, paddingRight: 12 }}>
                 <Text style={styles.toggleLabel}>Klassisch</Text>
@@ -353,7 +353,7 @@ export default function SettingsScreen() {
               <View style={styles.premiumBadge}><Text style={styles.premiumBadgeText}>Bald</Text></View>
             </View>
             <Text style={styles.body}>
-              Themenpakete bringen später frische Lösungswörter in alle Spiele. Die Technik ist vorbereitet, die Auswahl bleibt bis zum Launch noch kuratiert.
+                Themenpakete mit zusätzlichen Lösungswörtern sind geplant.
             </Text>
             <View style={styles.packGrid}>
               <PackPreview title="Biologie" body="Pflanzen, Tiere, Körper, Labor." />
@@ -368,7 +368,7 @@ export default function SettingsScreen() {
           <AppCard>
             <Text style={styles.cardTitle}>Über Wortkniff</Text>
             <Text style={styles.body}>
-              Wortkniff ist eine mobile Wortspiel-App für deutsche Wörter. Jeden Tag warten kurze Rätsel wie
+              Wortkniff versammelt verschiedene deutsche Worträtsel, darunter
               Dazwischen, Doppel, Galgenwort, Formwort, Worttreffer und Wortcode.
             </Text>
             <Text style={styles.versionText}>

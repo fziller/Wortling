@@ -221,7 +221,7 @@ export default function FormwortScreen() {
       startStats();
       stats.recordHint({ source: "ad", gameId: "formwort" });
       captureEvent(posthog, "hint_used", { gameId: "formwort", dateKey, source: "ad" });
-      setMessage("Hinweis aufgedeckt.");
+      setMessage("Buchstabe aufgedeckt.");
       return;
     }
     if (!hintWallet.canConsume) {
@@ -424,7 +424,7 @@ export default function FormwortScreen() {
 
         </View>
       </ScrollView>
-      <ConfirmModal confirmLabel="Lösung zeigen" message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
+      <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde wird beendet und zählt nicht als gewonnen." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
         attempts={state.guesses.length}
@@ -432,7 +432,7 @@ export default function FormwortScreen() {
         durationMs={elapsedSeconds * 1000}
         gameId="formwort"
         guesses={state.guesses.map((guess) => guess.value)}
-        message={state.status === "won" ? "Alle Formen sitzen." : "Die Lösung ist raus. Weiteres Wort?"}
+        message={state.status === "won" ? "Wort gefunden." : "Die Lösung wird angezeigt."}
         onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "formwort", dateKey, rating, outcome: state.status })}
         onHome={() => router.replace("/")}
         actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined}

@@ -2,28 +2,28 @@ export const gameHelp = {
   anagramm: {
     title: "So geht Anagramm",
     paragraphs: [
-      "Sortiere die gemischten Buchstaben zum gesuchten Wort.",
+      "Ordne die Buchstaben zu einem Wort.",
       "Ziehe einen Buchstaben in die Lösungszeile oder tippe ihn an. Dort kannst du ihn verschieben oder wieder entfernen.",
       "Du hast fünf falsche Lösungsversuche. Mehrere gültige Anagramme zählen als Lösung.",
-      "Ein Hinweis fixiert einen noch ungelösten Buchstaben an seiner richtigen Stelle."
+      "Ein Hinweis setzt einen Buchstaben an die richtige Stelle."
     ]
   },
   between: {
     title: "So geht Dazwischen",
     paragraphs: [
-      "Finde das Zielwort im Alphabet.",
-      "Jeder Versuch sagt dir, ob das Zielwort alphabetisch davor oder danach liegt.",
-      "Ein Hinweis zeigt einen Zielbuchstaben als Platzhalter, schränkt deine Eingabe aber nicht ein.",
+      "Finde das gesuchte Wort mithilfe der alphabetischen Reihenfolge.",
+      "Nach jedem Versuch siehst du, ob das gesuchte Wort davor oder danach steht.",
+      "Ein Hinweis zeigt einen Buchstaben des Lösungsworts. Du kannst trotzdem andere Buchstaben eingeben.",
       "Die Zahlen zeigen, wie viele Wörter zwischen den Grenzen und dem Zielwort stehen.",
-      "Der Buchstabenstreifen zeigt für das aktuelle Eingabefeld, welche Buchstaben noch in den offenen Bereich passen."
+      "Der Buchstabenstreifen zeigt, welche Buchstaben an der ausgewählten Stelle noch möglich sind."
     ]
   },
   doppel: {
     title: "So geht Doppel",
     paragraphs: [
-      "Finde ein Wort, das mit beiden Seiten ein deutsches Wort bildet.",
+      "Finde ein Wort, das mit dem linken und dem rechten Wort je ein neues Wort bildet.",
       "Beispiel: KINDER + SPIEL + PLATZ ergibt Kinderspiel und Spielplatz.",
-      "Hinweise helfen dir Schritt für Schritt. Wenn du die Lösung zeigst, zählt das Rätsel nicht als geschafft."
+      "Hinweise zeigen nacheinander die Länge, den ersten Buchstaben und eine Bedeutung des gesuchten Wortes. Wenn du die Lösung zeigst, zählt das Rätsel nicht als geschafft."
     ]
   },
   galgenwort: {
@@ -31,36 +31,36 @@ export const gameHelp = {
     paragraphs: [
       "Errate das gesuchte Wort Buchstabe für Buchstabe.",
       "Richtige Buchstaben werden überall im Wort aufgedeckt.",
-      "Falsche Buchstaben zählen als Fehler. Sind alle Fehler aufgebraucht, ist die Runde verloren.",
+      "Jeder falsche Buchstabe zählt als Fehler. Bei zu vielen Fehlern ist die Runde verloren.",
       "Ein Hinweis deckt einen passenden Buchstaben auf."
     ]
   },
   formwort: {
     title: "So geht Formwort",
     paragraphs: [
-      "Errate das Wort in sechs Versuchen.",
-      "Oben siehst du Formen für die Buchstaben des Lösungsworts. Gleiche Formen bedeuten gleiche Buchstaben, unterschiedliche Formen unterschiedliche Buchstaben.",
+      "Errate das gesuchte Wort. Deine Versuche siehst du oben.",
+      "Oben siehst du Formen für die Buchstaben des Lösungsworts. Gleiche Formen stehen für gleiche Buchstaben. Verschiedene Formen stehen für verschiedene Buchstaben.",
       "Nach jedem Versuch zeigt Grün die richtige Stelle, Gelb einen enthaltenen Buchstaben und Grau einen falschen Buchstaben.",
-      "Ein Hinweis zeigt einen Lösungsbuchstaben als Platzhalter, schränkt deine Eingabe aber nicht ein."
+      "Ein Hinweis zeigt einen Buchstaben des Lösungsworts. Du kannst trotzdem andere Buchstaben eingeben."
     ]
   },
   worttreffer: {
     title: "So geht Worttreffer",
     paragraphs: [
-      "Errate das gesuchte Wort in sechs Versuchen.",
+      "Errate das gesuchte Wort. Deine Versuche siehst du oben.",
       "Grün heißt: Buchstabe richtig und an der richtigen Stelle.",
       "Gelb heißt: Buchstabe kommt vor, aber an einer anderen Stelle.",
-      "Grau heißt: Der Buchstabe kommt nicht im Wort vor. Die Tastatur merkt sich diese Hinweise.",
-      "Ein Hinweis zeigt einen Lösungsbuchstaben als Platzhalter, schränkt deine Eingabe aber nicht ein."
+      "Grau heißt: Dieser Buchstabe zählt nicht als Treffer. Bei mehrfachen Buchstaben können andere Vorkommen trotzdem im Wort stehen. Die Tastatur merkt sich die Hinweise.",
+      "Ein Hinweis zeigt einen Buchstaben des Lösungsworts. Du kannst trotzdem andere Buchstaben eingeben."
     ]
   },
   wortschmelze: {
     title: "So geht Wortschmelze",
     paragraphs: [
-      "Errate die Schmelze aus zwei Wörtern in sechs Versuchen.",
+      "Finde das Wort, das aus zwei überlappenden Wörtern entsteht. Du hast sechs Versuche.",
       "Beide Wörter haben fünf Buchstaben. Die letzten zwei Buchstaben des ersten Wortes sind die ersten zwei Buchstaben des zweiten Wortes.",
-      "Beispiel: WALZE + ZEBRA wird zu WALZEBRA. Grün, Gelb und Grau funktionieren wie bei Worttreffer.",
-      "Ein Hinweis zeigt einen Lösungsbuchstaben als Platzhalter, schränkt deine Eingabe aber nicht ein."
+      "Beispiel: WALZE + ZEBRA wird zu WALZEBRA. Grün zeigt einen Buchstaben an der richtigen Stelle, Gelb an einer anderen Stelle. Grau zählt nicht als Treffer.",
+      "Ein Hinweis zeigt einen Buchstaben des Lösungsworts. Du kannst trotzdem andere Buchstaben eingeben."
     ]
   },
   wortkasten: {
@@ -69,7 +69,7 @@ export const gameHelp = {
       "Bilde eine Kette aus gültigen deutschen Wörtern mit mindestens vier Buchstaben und nutze dabei alle zwölf Buchstaben am Rand.",
       "Zwei Buchstaben von derselben Kante dürfen innerhalb eines Wortes nie direkt aufeinander folgen.",
       "Jedes neue Wort beginnt mit dem letzten Buchstaben des vorherigen Worts.",
-      "Ein Hinweis fügt ein gültiges nächstes Wort ein. Erreiche alle zwölf Buchstaben, damit die Runde zählt."
+      "Ein Hinweis fügt ein gültiges nächstes Wort ein. Die Runde ist geschafft, sobald du alle zwölf Buchstaben verwendet hast."
     ]
   },
   wabenwort: {
@@ -78,14 +78,14 @@ export const gameHelp = {
       "Finde so viele Wörter wie möglich aus der Wabe. Jedes Wort braucht mindestens vier Buchstaben.",
       "Der Buchstabe in der Mitte muss immer vorkommen. Alle Buchstaben dürfen sich wiederholen.",
       "Über der Wabe siehst du, wie viele Wörter du für Bronze, Silber und Gold brauchst. Erreiche Gold, damit die Runde zählt.",
-      "Ein Hinweis deckt ein komplettes noch fehlendes Wort auf."
+      "Ein Hinweis zeigt ein Wort, das du noch nicht gefunden hast."
     ]
   },
   silbenmix: {
     title: "So geht Silbenmix",
     paragraphs: [
-      "Setze aus dem gemischten Silbenpool alle gesuchten Wörter zusammen.",
-      "Ziehe Silben in dein Wort oder tippe sie an. In der Wortzeile kannst du sie verschieben oder zurück in den Pool ziehen.",
+      "Setze aus den Silben alle gesuchten Wörter zusammen.",
+      "Ziehe Silben in dein Wort oder tippe sie an. In der Wortzeile kannst du sie verschieben oder wieder entfernen.",
       "Prüfe dein Wort, sobald es fertig ist. Richtige Wörter bleiben gefunden und ihre Silben verschwinden aus dem Pool.",
       "Hinweise markieren eine Startsilbe oder ein Silbenpaar – oder decken ein fehlendes Wort auf."
     ]
@@ -94,19 +94,19 @@ export const gameHelp = {
     title: "So geht Wortleiter",
     paragraphs: [
       "Verwandle das Startwort in das Zielwort.",
-      "Jeder Schritt muss ein gültiges deutsches Wort sein und genau einen Buchstaben ändern.",
-      "Du darfst Wörter in derselben Leiter nicht wiederholen. Mit Zurück nimmst du den letzten Schritt raus.",
+      "Ändere bei jedem Schritt genau einen Buchstaben. Das neue Wort muss gültig sein.",
+      "Du darfst Wörter in derselben Leiter nicht wiederholen. Mit Zurück machst du den letzten Schritt rückgängig.",
       "Ein Hinweis sucht vom aktuellen Wort einen nächsten Schritt Richtung Ziel. Führt von hier kein Weg weiter, geh mit Zurück einen Schritt zurück."
     ]
   },
   wortcode: {
     title: "So geht Wortcode",
     paragraphs: [
-      "Knacke das gesuchte Wort.",
-      "Neben jedem Versuch zeigen drei Kästchen: Grün = exakt richtig, Gelb = im Wort enthalten, Rot = nicht im Wort. Die Zahlen sagen dir wie viele.",
-      "Du siehst nicht, welche Positionen richtig sind.",
-      "Tippe auf Buchstaben in alten Versuchen um sie zu markieren: Gelb vielleicht enthalten, Grün vielleicht exakt, Rot sicher falsch. Deine Notizen werden passend auf gleiche Buchstaben übertragen.",
-      "Ein Hinweis zeigt einen Lösungsbuchstaben als Platzhalter, schränkt deine Eingabe aber nicht ein."
+      "Finde das gesuchte Wort mithilfe der Zahlenhinweise.",
+      "Die Zahlen zeigen: Grün steht richtig, Gelb kommt an anderer Stelle vor, Rot zählt nicht als Treffer. Welche Buchstaben das sind, findest du selbst heraus.",
+      "Tippe auf Buchstaben, um sie zu markieren. Rot gilt für denselben Buchstaben überall, Grün an derselben Stelle.",
+      "Ist ein neuer Versuch vollständig gelb oder rot, markiert das Spiel ihn automatisch.",
+      "Ein Hinweis zeigt einen Lösungsbuchstaben. Du kannst trotzdem andere Buchstaben eingeben."
     ]
   }
 } as const;

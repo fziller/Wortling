@@ -209,7 +209,7 @@ export default function WortcodeScreen() {
       startStats();
       stats.recordHint({ source: "ad", gameId: "wortcode" });
       captureEvent(posthog, "hint_used", { gameId: "wortcode", dateKey, source: "ad" });
-      setMessage("Hinweis aufgedeckt.");
+      setMessage("Buchstabe aufgedeckt.");
       return;
     }
     if (!hintWallet.canConsume) {
@@ -453,7 +453,7 @@ export default function WortcodeScreen() {
       </View>
       <ConfirmModal
         confirmLabel="Lösung zeigen"
-        message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft."
+        message="Die Runde wird beendet und zählt nicht als gewonnen."
         onCancel={() => setGiveUpVisible(false)}
         onConfirm={reveal}
         title="Lösung anzeigen?"
@@ -466,7 +466,7 @@ export default function WortcodeScreen() {
         durationMs={elapsedSeconds * 1000}
         gameId="wortcode"
         guesses={state.guesses.map((guess) => guess.value)}
-        message={continuedAfterLoss && state.status === "won" ? "Nach der Niederlage doch noch geknackt." : state.status === "won" ? "Sauber kombiniert." : "Die Lösung ist raus. Weiteres Wort?"}
+        message={continuedAfterLoss && state.status === "won" ? "Nachträglich gelöst." : state.status === "won" ? "Wort gefunden." : "Die Lösung wird angezeigt."}
         onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "wortcode", dateKey, rating, outcome: state.status })}
         onHome={() => router.replace("/")}
         actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined}

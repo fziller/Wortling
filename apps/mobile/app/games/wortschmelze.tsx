@@ -354,7 +354,7 @@ export default function WortschmelzeScreen() {
           })}
         </GrowingGuessBoard>
       </View>
-      <ConfirmModal confirmLabel="Lösung zeigen" message="Die Lösung wird angezeigt und die Runde zählt nicht als geschafft." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
+      <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde wird beendet und zählt nicht als gewonnen." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} visible={lossVisible} />
       <GameResultModal
         attempts={state.guesses.length}
@@ -362,7 +362,7 @@ export default function WortschmelzeScreen() {
         durationMs={elapsedSeconds * 1000}
         gameId={GAME_ID}
         guesses={state.guesses.map((guess) => guess.value)}
-        message={state.status === "won" ? "Sauber, die Wörter sind verschmolzen." : "Die Lösung ist raus. Noch eins?"}
+        message={state.status === "won" ? "Beide Wörter gefunden." : "Die Lösung wird angezeigt."}
         onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })}
         onHome={() => router.replace("/")}
         actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined}
@@ -380,7 +380,7 @@ export default function WortschmelzeScreen() {
         solution={solution}
         success={state.status === "won"}
         stats={[{ label: "Versuche", value: state.guesses.length }, { label: "Zeit", value: `${elapsedSeconds} Sek.` }]}
-        title={state.status === "won" ? "Stark geschmolzen." : state.status === "lost" ? "Nicht geschmolzen." : "Aufgelöst."}
+        title={state.status === "won" ? "Gelöst!" : state.status === "lost" ? "Nicht gelöst." : "Aufgelöst."}
         visible={resultVisible && state.status !== "playing"}
       />
       <HelpModal {...gameHelp.wortschmelze} onClose={help.close} visible={help.visible} />

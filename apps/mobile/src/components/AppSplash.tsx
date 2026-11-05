@@ -52,7 +52,7 @@ export function AppSplash() {
       </LinearGradient>
       <Animated.View entering={FadeInDown.delay(1600).duration(tokens.motion.slow)} style={[styles.copy, { bottom: copyBottom }]}>
         <Text style={styles.title}>Wortkniff</Text>
-        <Text style={styles.subtitle}>Deutsche Wörter, clever gerätselt.</Text>
+        <Text style={styles.subtitle}>Jeden Tag neue Worträtsel.</Text>
       </Animated.View>
       <Text style={[styles.buildLabel, { bottom: buildLabelBottom }]}>{getSplashBuildLabel()}</Text>
     </Animated.View>

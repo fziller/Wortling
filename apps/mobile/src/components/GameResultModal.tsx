@@ -242,13 +242,13 @@ export function GameResultModal({
             </View>
             {onFeedback ? (
               <View style={styles.feedback}>
-                <Text style={styles.feedbackTitle}>Wie fühlte sich die Runde an?</Text>
+                <Text style={styles.feedbackTitle}>Wie schwer war die Runde?</Text>
                 <View style={styles.feedbackButtons}>
                   <FeedbackButton label="zu leicht" rating="too_easy" selected={selectedFeedback === "too_easy"} onPress={submitFeedback} />
                   <FeedbackButton label="passt" rating="ok" selected={selectedFeedback === "ok"} onPress={submitFeedback} />
                   <FeedbackButton label="zu schwer" rating="too_hard" selected={selectedFeedback === "too_hard"} onPress={submitFeedback} />
                 </View>
-                {selectedFeedback ? <Text style={styles.feedbackThanks}>Danke, hilft beim Feinschliff.</Text> : null}
+                {selectedFeedback ? <Text style={styles.feedbackThanks}>Danke für dein Feedback!</Text> : null}
               </View>
             ) : null}
           </View>
@@ -277,7 +277,7 @@ function ReviewPromptModal({ onDecline, onRate, visible }: { onDecline: () => vo
       <View style={styles.reviewPromptBackdrop}>
         <Animated.View style={[styles.reviewPromptCard, cardStyle]}>
           <Text style={styles.reviewPromptTitle}>Gefällt dir Wortkniff?</Text>
-          <Text style={styles.reviewPromptBody}>Dann bewerte uns bitte. Das hilft, noch mehr Wortspiel-Fans zu erreichen.</Text>
+          <Text style={styles.reviewPromptBody}>Wenn dir Wortkniff gefällt, freuen wir uns über deine Bewertung.</Text>
           <Pressable accessibilityRole="button" onPress={onRate} style={[styles.reviewPromptButton, styles.reviewPromptPrimary]}>
             <Text style={styles.reviewPromptPrimaryText}>Jetzt bewerten</Text>
           </Pressable>
