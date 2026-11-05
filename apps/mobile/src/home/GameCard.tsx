@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { tokens } from "@/design/tokens";
 import type { GameDefinition, GameStatus } from "@/games/types";
@@ -11,28 +11,28 @@ type GameCardProps = {
   hasDailyKniff: boolean;
   inProgress: boolean;
   game: GameDefinition;
+  index: number;
   onPress: () => void;
   status?: GameStatus;
 };
 
-export function GameCard({ dailyKniffComplete, game, hasDailyKniff, inProgress, onPress }: GameCardProps) {
+export function GameCard({ dailyKniffComplete, game, hasDailyKniff, inProgress, index, onPress }: GameCardProps) {
   const gameId = game.id as HomeGameId;
   const meta = gameMeta[gameId];
   const showResume = inProgress;
   const showDailyChip = hasDailyKniff && !inProgress;
   const showDailySubtle = hasDailyKniff && inProgress;
-  const pressed = useSharedValue(0);
-  const pressStyle = useAnimatedStyle(() => ({ opacity: 1 - pressed.value * 0.12 }));
 
   return (
-    <Animated.View style={pressStyle}>
+    <Animated.View entering={FadeInDown.delay(90 + index * 45).duration(tokens.motion.slow)}>
       <Pressable
         accessibilityLabel={`${game.title} öffnen`}
         accessibilityRole="button"
         onPress={onPress}
-        onPressIn={() => { pressed.value = withTiming(1, { duration: tokens.motion.quick }); }}
-        onPressOut={() => { pressed.value = withTiming(0, { duration: tokens.motion.quick }); }}
-        style={styles.card}
+        style={({ pressed }) => [
+          styles.card,
+          { transform: [{ rotate: meta.rotate }, { scale: pressed ? 0.98 : 1 }] },
+        ]}
       >
         <View style={styles.cardHeader}>
           <View style={styles.titleRow}>
@@ -60,9 +60,9 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: tokens.surface.raised,
     borderRadius: tokens.radius.surface,
-    minHeight: 140,
+    minHeight: 158,
     overflow: "visible",
-    padding: 16,
+    padding: 20,
     shadowColor: tokens.color.shadow,
     shadowOffset: { height: 5, width: 0 },
     shadowOpacity: 0.05,

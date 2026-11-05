@@ -371,7 +371,6 @@ export default function WortcodeScreen() {
        progressLabel={continuedAfterLoss ? `${state.guesses.length} Versuche · frei` : `${state.guesses.length}/${puzzle.maxAttempts} Versuche`}
       subtitle={`${puzzle.wordLength} Buchstaben`}
       title="Wortcode"
-      videoBackground={false}
     >
       <View style={styles.wrap}>
         <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
@@ -522,8 +521,8 @@ const styles = StyleSheet.create({
   guessRow: { flexDirection: "row", alignItems: "center", gap: tokens.space.sm },
   inputRow: { gap: tokens.space.sm },
   letterRow: { flexDirection: "row" },
-  letterTile: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center", borderRadius: tokens.radius.sm, backgroundColor: tokens.surface.raised, borderWidth: 2, borderColor: tokens.color.line },
-  activeTile: { borderColor: tokens.color.primaryDark, backgroundColor: tokens.color.primaryLight },
+  letterTile: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center", borderRadius: tokens.radius.sm, backgroundColor: tokens.surface.control, borderWidth: 2, borderColor: tokens.color.line },
+  activeTile: { borderColor: tokens.color.primary, backgroundColor: tokens.color.primaryLight },
   includedTile: { backgroundColor: tokens.semantic.partial, borderColor: tokens.semantic.partial },
   exactTile: { backgroundColor: tokens.semantic.correct, borderColor: tokens.semantic.correct },
   excludedTile: { backgroundColor: tokens.semantic.wrong, borderColor: tokens.semantic.wrong },

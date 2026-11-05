@@ -34,7 +34,6 @@ type GameScreenFrameProps = {
   progressLabel?: string;
   subtitle?: string;
   title: string;
-  videoBackground?: boolean;
 };
 
 export function GameScreenFrame({
@@ -48,7 +47,6 @@ export function GameScreenFrame({
   progressLabel,
   subtitle,
   title,
-  videoBackground = true,
 }: GameScreenFrameProps) {
   // Measure the box the parent bounds, never the content itself — inside a ScrollView the
   // content is allowed to outgrow the viewport, and reporting that back would feed
@@ -63,7 +61,7 @@ export function GameScreenFrame({
     <Screen
       header={<GameHeader onBack={onBack} onHelp={onHelp} progressLabel={progressLabel} subtitle={subtitle} title={title} />}
       headerBackgroundColor={GAME_HEADER_BACKGROUND}
-      videoBackground={videoBackground}
+      videoBackground
     >
       <View style={styles.shell}>
         {contentScroll ? (

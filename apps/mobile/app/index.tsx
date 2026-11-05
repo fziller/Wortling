@@ -1,7 +1,7 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 import { Screen } from "@/components/Screen";
 import { captureEvent } from "@/analytics/events";
@@ -176,8 +176,7 @@ export default function HomeScreen() {
         />
 
         <View style={styles.gameList}>
-          <Text accessibilityRole="header" style={styles.sectionTitle}>Alle Spiele</Text>
-          {orderedGames.map((game) => {
+          {orderedGames.map((game, index) => {
             const dailyKniff = dailyKniffeByGame.get(game.id);
 
             return (
@@ -186,6 +185,7 @@ export default function HomeScreen() {
                 game={game}
                 hasDailyKniff={Boolean(dailyKniff)}
                 inProgress={isStartedProgress(progressByGame[game.id])}
+                index={index}
                 key={game.id}
                 onPress={() => router.push(game.route as never)}
                 status={progressByGame[game.id]?.status}
@@ -223,7 +223,6 @@ const styles = StyleSheet.create({
     paddingTop: tokens.space.lg,
   },
   gameList: {
-    gap: tokens.space.sm,
+    gap: tokens.space.lg,
   },
-  sectionTitle: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: tokens.type.h2, marginBottom: tokens.space.xs },
 });
