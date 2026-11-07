@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createAnagrammPuzzle, getAnagrammDifficulty, restoreAnagrammPuzzle } from "./daily";
+import { createAnagrammPuzzle, getAnagrammDifficulty, restoreAnagrammPuzzle, restoreScheduledAnagrammPuzzle } from "./daily";
 import { applyAnagrammHint, createAnagrammState, getAnagrammDraft, getAnagrammHintPosition, moveAnagrammTile, placeAnagrammTile, removeAnagrammTile, shuffleAnagrammLetters, submitAnagrammGuess } from "./engine";
 import type { AnagrammPuzzle } from "./types";
 
@@ -117,5 +117,16 @@ describe("Anagramm engine", () => {
     expect(getAnagrammDifficulty(6)).toBe("medium");
     expect(getAnagrammDifficulty(8)).toBe("hard");
     expect(restoreAnagrammPuzzle({ id: "saved", answer: "blume", shuffledLetters: ["m", "l", "e", "b", "u"], acceptedAnswers: ["blume"] })).toMatchObject({ id: "saved", wordLength: 5 });
+  });
+
+  it("restores the scheduled puzzle's original tile order and hint", () => {
+    const entry = { gameId: "anagramm" as const, puzzleId: puzzle.id, answer: puzzle.answer, wordLength: 5 as const, difficulty: "easy" as const, contentVersion: 1 };
+    const state = applyAnagrammHint(puzzle, createAnagrammState(puzzle), () => 0);
+    const restored = restoreScheduledAnagrammPuzzle(puzzle, entry);
+    expect(restored?.shuffledLetters).toEqual(puzzle.shuffledLetters);
+    expect(getAnagrammDraft(restored!, state)).toBe("b");
+    expect(restoreScheduledAnagrammPuzzle(puzzle, { ...entry, puzzleId: "other" })).toBeNull();
+    expect(restoreScheduledAnagrammPuzzle(puzzle, { ...entry, answer: "beule" })).toBeNull();
+    expect(restoreScheduledAnagrammPuzzle({ ...puzzle, shuffledLetters: ["x", "l", "e", "b", "u"] }, entry)).toBeNull();
   });
 });

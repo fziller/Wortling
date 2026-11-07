@@ -70,6 +70,15 @@ export function restoreAnagrammPuzzle(value: unknown): AnagrammPuzzle | null {
   }
 }
 
+export function restoreScheduledAnagrammPuzzle(value: unknown, entry: ScheduledDailyPuzzle): AnagrammPuzzle | null {
+  const saved = value as Partial<AnagrammPuzzle> | null | undefined;
+  if (!Array.isArray(saved?.shuffledLetters) || saved.shuffledLetters.some((letter) => typeof letter !== "string")) return null;
+  const puzzle = restoreAnagrammPuzzle(value);
+  return entry.gameId === "anagramm" && puzzle?.id === entry.puzzleId && puzzle.answer === normalizeAnagrammWord(entry.answer)
+    && saved.shuffledLetters.length === puzzle.wordLength
+    && [...puzzle.shuffledLetters].sort().join("") === Array.from(puzzle.answer).sort().join("") ? puzzle : null;
+}
+
 function pickLength(targetsByLength: Record<AnagrammWordLength, readonly string[]>): AnagrammWordLength {
   const available = selectableLengths.filter((length) => targetsByLength[length]?.length);
   const total = available.reduce((sum, length) => sum + weights[length], 0);

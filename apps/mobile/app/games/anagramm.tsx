@@ -19,7 +19,7 @@ import { getBerlinDateKey } from "@/daily/date";
 import { useNextOpenDailyKniff } from "@/dailyKniffe/continuation";
 import { getScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import { tokens } from "@/design/tokens";
-import { createNextAnagrammGame, createScheduledAnagrammGame, restoreAnagrammPuzzle } from "@/games/anagramm/daily";
+import { createNextAnagrammGame, createScheduledAnagrammGame, restoreAnagrammPuzzle, restoreScheduledAnagrammPuzzle } from "@/games/anagramm/daily";
 import { applyAnagrammHint, getAnagrammDraft, getAnagrammHintPosition, moveAnagrammTile, placeAnagrammTile, removeAnagrammTile, revealAnagrammSolution, submitAnagrammGuess } from "@/games/anagramm/engine";
 import type { AnagrammState } from "@/games/anagramm/types";
 import { gameHelp } from "@/games/help";
@@ -101,7 +101,7 @@ export default function AnagrammScreen() {
       officialOutcomeRef.current = undefined;
       setContinuedAfterLoss(false);
       const restoredPuzzle = dailyScope && scheduledPuzzle
-        ? createScheduledAnagrammGame(requestedDateKey, scheduledPuzzle).puzzle
+        ? restoreScheduledAnagrammPuzzle(progress?.puzzle, scheduledPuzzle)
         : restoreAnagrammPuzzle(progress?.puzzle);
       if (restoredPuzzle && isRestorableRound(progress, restoredPuzzle.id)) {
         officialOutcomeRef.current = getStoredOfficialOutcome(progress);

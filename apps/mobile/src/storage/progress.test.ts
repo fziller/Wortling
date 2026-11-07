@@ -4,6 +4,13 @@ import { isDailyKniffCompleted } from "@/dailyKniffe";
 import { isRestorableRound, isStartedProgress, resolveOfficialOutcome } from "./progress";
 
 describe("isStartedProgress", () => {
+  it("restores Anagramm tiles and hints before the first guess, including tile zero", () => {
+    const progress = { gameId: "anagramm", dateKey: "2026-10-28", puzzleId: "board", puzzleVersion: 1, status: "playing" as const, puzzle: { id: "board" } };
+    expect(isStartedProgress({ ...progress, state: { placedTileIndices: [null, 0], fixedIndices: [] } })).toBe(true);
+    expect(isStartedProgress({ ...progress, state: { placedTileIndices: [null, null], fixedIndices: [0] } })).toBe(true);
+    expect(isStartedProgress({ ...progress, state: { placedTileIndices: [null, null], fixedIndices: [] } })).toBe(false);
+  });
+
   it("restores an in-progress Wortkasten word chain", () => {
     expect(isStartedProgress({
       gameId: "wortkasten",
