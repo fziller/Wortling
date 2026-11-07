@@ -1,5 +1,6 @@
 ---
 description: Implements a narrowly scoped code change and validates it
+model: openrouter/thinkingmachines/inkling-small:free
 mode: subagent
 ---
 
