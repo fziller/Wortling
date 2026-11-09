@@ -26,7 +26,7 @@ export type GameRecorder = {
   recordRejectedGuess: (reason: string, word?: string, gameData?: Record<string, unknown>) => void;
   recordHint: (metadata?: Record<string, unknown>) => void;
   recordEvent: (type: StatsEventType, metadata?: Record<string, unknown>) => void;
-  finish: (outcome: GameOutcome) => void;
+  finish: (outcome: GameOutcome, onSaved?: (sessionId: string) => void) => void;
   continueAfterLoss: (officialLossAttemptCount: number) => void;
   finishAfterLoss: (completion: "solved" | "revealed") => void;
 };
@@ -219,7 +219,7 @@ export function useGameRecorder(): GameRecorder {
     });
   };
 
-  const finish = (outcome: GameOutcome) => {
+  const finish = (outcome: GameOutcome, onSaved?: (sessionId: string) => void) => {
     const state = stateRef.current;
     if (!state.input || state.finished) return;
 
@@ -232,6 +232,7 @@ export function useGameRecorder(): GameRecorder {
       if (!sessionId) return;
 
         await finishSession(sessionId, outcome, countersOf(state));
+        onSaved?.(sessionId);
       });
   };
 

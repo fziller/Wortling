@@ -58,6 +58,7 @@ import {
 import { BucketPreset } from "@/games/wordBuckets";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
+import { usePersonalBest } from "@/stats/usePersonalBest";
 import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { buildMarkedGridShareText } from "@/games/share/grid";
 import { rejectMessage } from "@/games/rejectMessages";
@@ -98,6 +99,7 @@ export default function WorttrefferScreen() {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));
   }, []);
   const { dateKey, puzzle } = game;
+  const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "worttreffer", dateKey);
   const [state, setState] = useState<WorttrefferState>(game.state);
   const [inputLetters, setInputLetters] = useState(() =>
@@ -313,7 +315,7 @@ export default function WorttrefferScreen() {
 
       if (outcome === "lost") stats.finish("lost");
       else if (continuedAfterLoss && outcome === "won") stats.finishAfterLoss("solved");
-      else stats.finish(outcome);
+      else stats.finish(outcome, outcome === "won" ? personalBest.check : undefined);
       if (continuedAfterLoss && outcome === "won") captureEvent(posthog, "game_solved_after_loss", { gameId: "worttreffer", dateKey, attempts: result.state.guesses.length });
       const revealDuration = puzzle.wordLength * TILE_REVEAL_DELAY_MS + TILE_REVEAL_DURATION_MS;
 
@@ -507,6 +509,7 @@ export default function WorttrefferScreen() {
       />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
+        personalBest={personalBest.best}
         attempts={state.guesses.length}
         dateKey={dateKey}
         durationMs={elapsedSeconds * 1000}

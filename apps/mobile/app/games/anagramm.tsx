@@ -38,6 +38,7 @@ import { rejectMessage } from "@/games/rejectMessages";
 import { getStoredOfficialOutcome, isRestorableRound, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
+import { usePersonalBest } from "@/stats/usePersonalBest";
 
 type AnagrammGame = ReturnType<typeof createNextAnagrammGame>;
 type DropRect = { height: number; width: number; x: number; y: number };
@@ -68,6 +69,7 @@ export default function AnagrammScreen() {
     ? createScheduledAnagrammGame(requestedDateKey, scheduledPuzzle)
     : createNextAnagrammGame(undefined, today));
   const { dateKey, puzzle } = game;
+  const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "anagramm", dateKey);
   const [state, setState] = useState<AnagrammState>(game.state);
   const [message, setMessage] = useState("");
@@ -209,7 +211,7 @@ export default function AnagrammScreen() {
       setFinishedAt(Date.now());
       setLossVisible(true);
     } else if (isFinishedGameStatus(outcome)) {
-      if (continuedAfterLoss && outcome === "won") stats.finishAfterLoss("solved"); else stats.finish(outcome);
+      if (continuedAfterLoss && outcome === "won") stats.finishAfterLoss("solved"); else stats.finish(outcome, outcome === "won" ? personalBest.check : undefined);
       setFinishedAt(Date.now());
       setResultVisible(true);
     }
@@ -298,7 +300,7 @@ export default function AnagrammScreen() {
       </View>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde wird beendet und zählt nicht als gewonnen." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
-      <GameResultModal attempts={state.guesses.length} dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId="anagramm" guesses={state.guesses} message={state.status === "won" ? "Wort gefunden." : "Die Lösung wird angezeigt."} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "anagramm", dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined} onNext={() => { setResultVisible(false); if (nextDailyKniffRoute) setTimeout(() => router.replace(nextDailyKniffRoute as never), 0); else nextGame(); }} onShare={() => captureEvent(posthog, "result_shared", { gameId: "anagramm", dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: "anagramm", dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Anagramm", dateKey, state.status, `${state.guesses.length} Versuche · ${elapsedSeconds} Sek.`)} solution={displayedSolution} stats={[{ label: "Versuche", value: state.guesses.length }, { label: "Hinweise", value: state.fixedIndices.length }, { label: "Zeit", value: `${elapsedSeconds} Sek.` }]} success={state.status === "won"} title={state.status === "won" ? "Gelöst." : state.status === "lost" ? "Heute nicht gelöst." : "Aufgelöst."} visible={resultVisible && state.status !== "playing"} />
+      <GameResultModal personalBest={personalBest.best} attempts={state.guesses.length} dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId="anagramm" guesses={state.guesses} message={state.status === "won" ? "Wort gefunden." : "Die Lösung wird angezeigt."} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: "anagramm", dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : undefined} onNext={() => { setResultVisible(false); if (nextDailyKniffRoute) setTimeout(() => router.replace(nextDailyKniffRoute as never), 0); else nextGame(); }} onShare={() => captureEvent(posthog, "result_shared", { gameId: "anagramm", dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: "anagramm", dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Anagramm", dateKey, state.status, `${state.guesses.length} Versuche · ${elapsedSeconds} Sek.`)} solution={displayedSolution} stats={[{ label: "Versuche", value: state.guesses.length }, { label: "Hinweise", value: state.fixedIndices.length }, { label: "Zeit", value: `${elapsedSeconds} Sek.` }]} success={state.status === "won"} title={state.status === "won" ? "Gelöst." : state.status === "lost" ? "Heute nicht gelöst." : "Aufgelöst."} visible={resultVisible && state.status !== "playing"} />
       <HelpModal {...gameHelp.anagramm} onClose={help.close} visible={help.visible} />
     </GameScreenFrame>
   );

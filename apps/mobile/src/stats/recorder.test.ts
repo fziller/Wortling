@@ -37,6 +37,16 @@ describe("game recorder queue", () => {
     expect(repository.addGuess.mock.invocationCallOrder[0]).toBeLessThan(repository.finishSession.mock.invocationCallOrder[0]);
   });
 
+  it("notifies the caller only after the winning session is saved", async () => {
+    const recorder = useGameRecorder();
+    const onSaved = vi.fn();
+    recorder.start(round);
+    recorder.recordAcceptedGuess("nest");
+    recorder.finish("won", onSaved);
+    await vi.waitFor(() => expect(onSaved).toHaveBeenCalledWith(1));
+    expect(repository.finishSession.mock.invocationCallOrder[0]).toBeLessThan(onSaved.mock.invocationCallOrder[0]);
+  });
+
   it("persists a finishing hint before the completed session", async () => {
     const recorder = useGameRecorder();
     recorder.start(round);

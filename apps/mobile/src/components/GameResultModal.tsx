@@ -2,7 +2,7 @@ import * as Sharing from "expo-sharing";
 import { usePostHog } from "posthog-react-native";
 import { RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
 import { captureRef } from "react-native-view-shot";
 
 import { captureEvent } from "@/analytics/events";
@@ -12,6 +12,7 @@ import { markEmoji, type ShareGuessRow } from "@/games/share/grid";
 import { successHaptic, warningHaptic } from "@/haptics";
 import { ResultReminderPrompt } from "@/notifications/ResultReminderPrompt";
 import { prepareResultReminder } from "@/notifications/resultReminder";
+import type { PersonalBest } from "@/stats/personalBest";
 import { markStoreReviewPromptSeen, openStoreReviewPage, requestStoreReview, shouldShowStoreReviewPrompt } from "@/review/storeReview";
 
 export type GameResultStat = {
@@ -36,6 +37,7 @@ type GameResultModalProps = {
   onNext: () => void;
   onShare?: () => void;
   onViewed?: () => void;
+  personalBest?: PersonalBest | null;
   outcome?: GameResultOutcome;
   shareRows?: readonly ShareGuessRow[];
   shareText?: string;
@@ -69,6 +71,7 @@ export function GameResultModal({
   onNext,
   onShare,
   onViewed,
+  personalBest,
   outcome,
   shareRows = [],
   shareText,
@@ -220,6 +223,12 @@ export function GameResultModal({
             {outcome !== "revealed" ? <Text style={styles.title}>{title}</Text> : null}
             {solution ? <AnimatedSolution value={solution} win={showConfetti} /> : null}
             {message ? <Text style={styles.message}>{message}</Text> : null}
+            {personalBest ? (
+              <Animated.View entering={FadeIn.duration(200)} accessibilityRole="summary">
+                <Text style={styles.title}>Neue Bestleistung!</Text>
+                <Text style={styles.message}>{personalBest.wordLength} Buchstaben · {personalBest.value} {personalBest.gameId === "anagramm" ? "Fehlversuche" : "Versuche"} · bisher {personalBest.previous}</Text>
+              </Animated.View>
+            ) : null}
             {reminderPromptVisible ? <ResultReminderPrompt onDismiss={() => setReminderPromptVisible(false)} /> : null}
             {wortleiterPaths ? <WortleiterPathComparison paths={wortleiterPaths} /> : null}
             {guesses.length > 0 && !wortleiterPaths ? (
