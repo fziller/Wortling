@@ -39,6 +39,7 @@ import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { getStoredOfficialOutcome, isRestorableRound, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
+import { usePersonalBest } from "@/stats/usePersonalBest";
 import { buildMarkedGridShareText } from "@/games/share/grid";
 import { rejectMessage } from "@/games/rejectMessages";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
@@ -71,6 +72,7 @@ export default function WortschmelzeScreen() {
   const [bucketPreset, setBucketPreset] = useState<BucketPreset>("klassisch");
   const [game, setGame] = useState<WortschmelzeGame>(() => createNextWortschmelzeGame(undefined, today, "klassisch"));
   const { dateKey, puzzle } = game;
+  const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, GAME_ID, dateKey);
   const [state, setState] = useState<WortschmelzeState>(game.state);
   const [inputLetters, setInputLetters] = useState(() => createEmptyInput(game.puzzle.wordLength));
@@ -236,7 +238,7 @@ export default function WortschmelzeScreen() {
         setLossVisible(true);
         captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts: result.state.guesses.length, outcome: "lost", success: false });
       } else if (isFinishedGameStatus(result.state.status)) {
-        if (continuedAfterLoss && result.state.status === "won") stats.finishAfterLoss("solved"); else stats.finish(result.state.status);
+        if (continuedAfterLoss && result.state.status === "won") stats.finishAfterLoss("solved"); else stats.finish(result.state.status, result.state.status === "won" ? personalBest.check : undefined);
         if (result.state.status === "won") {
           if (continuedAfterLoss) captureEvent(posthog, "game_solved_after_loss", { gameId: GAME_ID, dateKey, attempts: result.state.guesses.length });
         }
@@ -357,6 +359,7 @@ export default function WortschmelzeScreen() {
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde wird beendet und zählt nicht als gewonnen." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} visible={lossVisible} />
       <GameResultModal
+        personalBest={personalBest.best}
         attempts={state.guesses.length}
         dateKey={dateKey}
         durationMs={elapsedSeconds * 1000}

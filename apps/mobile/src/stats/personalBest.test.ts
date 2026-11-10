@@ -39,6 +39,19 @@ describe("personal best", () => {
     expect(findPersonalBest([first, daily], "2")).toMatchObject({ value: 1, previous: 3 });
   });
 
+  it.each(["formwort", "wortcode", "wortschmelze"])("tracks %s wins separately by word length", (gameId) => {
+    const first = session("1", { gameId, puzzleId: `${gameId}-next-1` });
+    const next = session("2", { gameId, puzzleId: `${gameId}-next-2`, attemptCount: 2 });
+    expect(findPersonalBest([first, next], "2")).toMatchObject({ gameId, value: 2, previous: 4 });
+    expect(computePersonalBests([first, next])).toMatchObject([{ gameId, value: 2 }]);
+  });
+
+  it("accepts Dazwischen's word-based free puzzle IDs", () => {
+    const first = session("1", { gameId: "between", puzzleId: "between-alter" });
+    const next = session("2", { gameId: "between", puzzleId: "between-boden", attemptCount: 2 });
+    expect(findPersonalBest([first, next], "2")).toMatchObject({ gameId: "between", value: 2, previous: 4 });
+  });
+
   it("summarizes the same eligible wins by game and word length, including the first win", () => {
     const rows = [session("1"), session("2", { attemptCount: 2 }), session("3", { wordLength: 6, attemptCount: 3 }), session("4", { attemptCount: 1, hintCount: 1 }), session("5", { gameId: "anagramm", puzzleId: "anagramm-next-5", attemptCount: 1 })];
     expect(computePersonalBests(rows)).toEqual([

@@ -41,6 +41,7 @@ import { useActiveTimer } from "@/hooks/useActiveTimer";
 import { getStoredOfficialOutcome, isRestorableRound, loadProgress, loadProgressForGames, mergeCompletedStatus, resolveOfficialOutcome, saveProgress, type StoredProgress } from "@/storage/progress";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
+import { usePersonalBest } from "@/stats/usePersonalBest";
 import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { useHintWallet } from "@/hints/useHintWallet";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
@@ -106,6 +107,7 @@ export default function FormwortScreen() {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));
   }, []);
   const { dateKey, puzzle } = game;
+  const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "formwort", dateKey);
   const [state, setState] = useState<FormwortState>(game.state);
   const [inputLetters, setInputLetters] = useState(() => createEmptyInput(game.puzzle.wordLength));
@@ -264,7 +266,7 @@ export default function FormwortScreen() {
       setLossVisible(true);
       captureEvent(posthog, "game_completed", { gameId: "formwort", dateKey, durationMs: elapsedSeconds * 1000, attempts: result.state.guesses.length, outcome: "lost", success: false });
     } else if (result.ok && isFinishedGameStatus(result.state.status)) {
-      if (continuedAfterLoss && result.state.status === "won") stats.finishAfterLoss("solved"); else stats.finish(result.state.status);
+      if (continuedAfterLoss && result.state.status === "won") stats.finishAfterLoss("solved"); else stats.finish(result.state.status, result.state.status === "won" ? personalBest.check : undefined);
       if (result.state.status === "won") {
         if (continuedAfterLoss) captureEvent(posthog, "game_solved_after_loss", { gameId: "formwort", dateKey, attempts: result.state.guesses.length });
       }
@@ -427,6 +429,7 @@ export default function FormwortScreen() {
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde wird beendet und zählt nicht als gewonnen." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
+        personalBest={personalBest.best}
         attempts={state.guesses.length}
         dateKey={dateKey}
         durationMs={elapsedSeconds * 1000}

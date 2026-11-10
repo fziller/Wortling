@@ -42,6 +42,7 @@ import { BucketPreset } from "@/games/wordBuckets";
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isStartedProgress, loadProgress, loadProgressForGames, mergeCompletedStatus, saveProgress, type StoredProgress } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
+import { usePersonalBest } from "@/stats/usePersonalBest";
 import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { buildSimpleShareText } from "@/games/share/grid";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
@@ -114,6 +115,7 @@ export default function BetweenScreen() {
   const centerWord = state.status === "revealed" || state.status === "won" ? state.targetWord : undefined;
   const showScaleHints = Boolean(lastGuess);
   const puzzleId = `between-${state.targetWord}`;
+  const personalBest = usePersonalBest(puzzleId);
   const trackGameStarted = useGameStarted(posthog, "between", dateKey);
   const hintPlaceholders = getBetweenRevealedHintLetters(state);
   const help = useFirstGameHelp({
@@ -253,7 +255,7 @@ export default function BetweenScreen() {
     stats.recordAcceptedGuess(result.guess.word, getBetweenGuessMetrics(state, result.guess));
 
     if (result.state.status === "won") {
-      stats.finish("won");
+      stats.finish("won", personalBest.check);
       hintWallet.onWin().then((granted) => {
         if (granted) {
           // Preserve the result modal message; the wallet indicator updates after returning.
@@ -470,6 +472,7 @@ export default function BetweenScreen() {
         visible={modal === "reveal"}
       />
       <GameResultModal
+        personalBest={personalBest.best}
         attempts={state.guesses.length}
         dateKey={dateKey}
         durationMs={elapsedSeconds * 1000}

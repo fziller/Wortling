@@ -41,6 +41,7 @@ import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { updateBadgeCount } from "@/notifications/badge";
 import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
+import { usePersonalBest } from "@/stats/usePersonalBest";
 import { rejectMessage } from "@/games/rejectMessages";
 import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { useHintWallet } from "@/hints/useHintWallet";
@@ -78,6 +79,7 @@ export default function WortcodeScreen() {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));
   }, []);
   const { dateKey, puzzle } = game;
+  const personalBest = usePersonalBest(puzzle.id);
   const [state, setState] = useState<WortcodeState>(game.state);
   const [inputLetters, setInputLetters] = useState(() => createEmptyInput(game.puzzle.wordLength));
   const [cursorIndex, setCursorIndex] = useState(0);
@@ -255,7 +257,7 @@ export default function WortcodeScreen() {
       captureEvent(posthog, "game_completed", { gameId: "wortcode", dateKey, durationMs: elapsedSeconds * 1000, attempts: result.state.guesses.length, outcome: "lost", success: false });
     } else if (result.ok && isFinishedGameStatus(result.state.status)) {
       if (continuedAfterLoss && result.state.status === "won") stats.finishAfterLoss("solved");
-      else stats.finish(result.state.status);
+      else stats.finish(result.state.status, result.state.status === "won" ? personalBest.check : undefined);
       if (result.state.status === "won") {
         if (continuedAfterLoss) captureEvent(posthog, "game_solved_after_loss", { gameId: "wortcode", dateKey, attempts: result.state.guesses.length });
       }
@@ -461,6 +463,7 @@ export default function WortcodeScreen() {
       />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />
       <GameResultModal
+        personalBest={personalBest.best}
         attempts={state.guesses.length}
         dateKey={dateKey}
         durationMs={elapsedSeconds * 1000}
