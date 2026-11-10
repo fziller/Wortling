@@ -2,11 +2,12 @@ import * as Sharing from "expo-sharing";
 import { usePostHog } from "posthog-react-native";
 import { RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, Share, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
 import { captureRef } from "react-native-view-shot";
 
 import { captureEvent } from "@/analytics/events";
 import { WortleiterPathComparison, type WortleiterResultPaths } from "@/components/WortleiterPathComparison";
+import { ResultAchievement } from "@/components/ResultAchievement";
 import { tokens } from "@/design/tokens";
 import { markEmoji, type ShareGuessRow } from "@/games/share/grid";
 import { successHaptic, warningHaptic } from "@/haptics";
@@ -225,13 +226,7 @@ export function GameResultModal({
             {outcome !== "revealed" ? <Text style={styles.title}>{title}</Text> : null}
             {solution ? <AnimatedSolution value={solution} win={showConfetti} /> : null}
             {message ? <Text style={styles.message}>{message}</Text> : null}
-            {achievement ? <Animated.View entering={FadeIn.duration(200)}><Text style={styles.title}>Erfolg freigeschaltet!</Text><Text style={styles.message}>{achievement}</Text></Animated.View> : null}
-            {personalBest ? (
-              <Animated.View entering={FadeIn.duration(200)} accessibilityRole="summary">
-                <Text style={styles.title}>Neue Bestleistung!</Text>
-                <Text style={styles.message}>{personalBest.wordLength} Buchstaben · {personalBest.value} {personalBest.gameId === "anagramm" || personalBest.gameId === "galgenwort" ? "Fehler" : "Versuche"} · bisher {personalBest.previous}</Text>
-              </Animated.View>
-            ) : null}
+            <ResultAchievement achievement={achievement} personalBest={personalBest} />
             {reminderPromptVisible ? <ResultReminderPrompt onDismiss={() => setReminderPromptVisible(false)} /> : null}
             {wortleiterPaths ? <WortleiterPathComparison paths={wortleiterPaths} /> : null}
             {guesses.length > 0 && !wortleiterPaths ? (

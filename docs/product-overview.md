@@ -40,6 +40,7 @@ Game instructions, descriptions, and result messages use concise language and re
 - Personal statistics stored locally in SQLite (`expo-sqlite`): every round is recorded as raw data (sessions, guesses with order/timing, hint events) via the central `StatsRecorder`. The Home streak and the `/stats` screen (lifetime summary, outcomes, streaks, per-game counts, word/letter stats, personal records, and Anagramm-specific free metrics) are computed from that raw data. Stats are strictly local; no guess words or answers reach PostHog.
 - Worttreffer, Anagramm, Formwort, Wortcode, Wortschmelze, and Dazwischen result screens celebrate a new personal best for a given word length, using local eligible wins without hints. Daily retries and ambiguous historical sessions are excluded; existing stats and streaks are unchanged.
 - The statistics screen lists those eligible personal bests by game and word length; the first eligible win establishes the baseline.
+- Result screens highlight personal bests and first-time achievements in a compact animated card.
 - Word-ladder and word-box rounds can unlock a local achievement for matching the optimal path or minimum word count without hints; the statistics screen lists unlocked achievements.
 - Galgenwort records personal bests for fewest wrong letters by word length. Wabenwort and Silbenmix unlock achievements for a hint-free Gold win with a pangram or a hint-free five-word mix; all use verifiable local data.
 - Saved in-progress rounds with draft input and a Home `Weiterspielen` chip.
