@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { findPersonalBest } from "./personalBest";
+import { computePersonalBests, findPersonalBest } from "./personalBest";
 import type { GameSessionRow } from "./types";
 
 function session(id: string, patch: Partial<GameSessionRow> = {}): GameSessionRow {
@@ -30,12 +30,22 @@ describe("personal best", () => {
     const later = session("3", { attemptCount: 2 });
     expect(findPersonalBest([lost, retry, later], "2")).toBeNull();
     expect(findPersonalBest([lost, retry, later], "3")).toBeNull();
+    expect(computePersonalBests([lost, retry, later])).toEqual([{ gameId: "worttreffer", wordLength: 5, value: 2 }]);
   });
 
   it("counts anagram wrong attempts and allows a first daily win", () => {
     const first = session("1", { gameId: "anagramm", puzzleId: "anagramm-next-1", attemptCount: 4 });
     const daily = session("2", { gameId: "anagramm", roundScope: "daily", puzzleId: "scheduled", attemptCount: 2 });
     expect(findPersonalBest([first, daily], "2")).toMatchObject({ value: 1, previous: 3 });
+  });
+
+  it("summarizes the same eligible wins by game and word length, including the first win", () => {
+    const rows = [session("1"), session("2", { attemptCount: 2 }), session("3", { wordLength: 6, attemptCount: 3 }), session("4", { attemptCount: 1, hintCount: 1 }), session("5", { gameId: "anagramm", puzzleId: "anagramm-next-5", attemptCount: 1 })];
+    expect(computePersonalBests(rows)).toEqual([
+      { gameId: "anagramm", wordLength: 5, value: 0 },
+      { gameId: "worttreffer", wordLength: 5, value: 2 },
+      { gameId: "worttreffer", wordLength: 6, value: 3 },
+    ]);
   });
 
   it("uses existing history without changing any session", () => {

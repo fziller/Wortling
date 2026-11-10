@@ -151,10 +151,17 @@ export default function StatsScreen() {
               )}
             </TapeSection>
 
+            <TapeSection delay={285}>
+              <Text style={styles.cardTitle}>Deine Bestleistungen</Text>
+              <Text style={styles.body}>Reguläre Siege ohne Hinweis, getrennt nach Spiel und Wortlänge.</Text>
+              {stats.personalBests.length === 0 ? <Text style={styles.body}>Noch keine Bestleistung. Gewinne Worttreffer oder Anagramm ohne Hinweis.</Text> : stats.personalBests.map((best) => (
+                <RecordRow key={`${best.gameId}-${best.wordLength}`} label={`${gameRegistry[best.gameId].title} · ${best.wordLength} Buchstaben`} value={`${best.value} ${best.gameId === "anagramm" ? "Fehler" : best.value === 1 ? "Versuch" : "Versuche"}`} />
+              ))}
+            </TapeSection>
+
             <TapeSection delay={290}>
               <Text style={styles.cardTitle}>Rekorde</Text>
               <RecordRow label="Schnellster Sieg" value={formatDuration(stats.records.fastestWinMs ?? 0)} />
-              <RecordRow label="Wenigste Versuche (Sieg)" value={stats.records.fewestAttemptsWin === null ? "–" : String(stats.records.fewestAttemptsWin)} />
               <RecordRow label="Meiste Runden an einem Tag" value={stats.records.mostGamesInADay === null ? "–" : String(stats.records.mostGamesInADay)} />
               <RecordRow label="Meiste Siege an einem Tag" value={stats.records.mostWinsInADay === null ? "–" : String(stats.records.mostWinsInADay)} />
             </TapeSection>

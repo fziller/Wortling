@@ -1,6 +1,19 @@
 import type { GameSessionRow } from "./types";
 
 export type PersonalBest = { value: number; previous: number; wordLength: number; gameId: "worttreffer" | "anagramm" };
+export type PersonalBestSummary = Omit<PersonalBest, "previous">;
+
+export function computePersonalBests(sessions: readonly GameSessionRow[]): PersonalBestSummary[] {
+  const bests = new Map<string, PersonalBestSummary>();
+  for (const session of sessions) {
+    if ((session.gameId !== "worttreffer" && session.gameId !== "anagramm") || !session.completedAt || !eligible(session, sessions)) continue;
+    const key = `${session.gameId}:${session.wordLength}`;
+    const value = score(session);
+    const previous = bests.get(key);
+    if (!previous || value < previous.value) bests.set(key, { gameId: session.gameId, wordLength: session.wordLength!, value });
+  }
+  return [...bests.values()].sort((a, b) => a.gameId.localeCompare(b.gameId) || a.wordLength - b.wordLength);
+}
 
 export function findPersonalBest(sessions: readonly GameSessionRow[], sessionId: string): PersonalBest | null {
   const current = sessions.find((session) => session.id === sessionId);

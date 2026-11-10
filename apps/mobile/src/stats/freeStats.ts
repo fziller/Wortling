@@ -12,6 +12,7 @@ import { computeSilbenmixStats, type SilbenmixStats } from "./engine/silbenmix";
 import { computeWortkastenStats, type WortkastenStats } from "./engine/wortkasten";
 import { getAllSessions, getGameEventData, getGameGuessData, getRecentSessions, getValidWordGuesses } from "./repository";
 import type { GameSessionRow } from "./types";
+import { computePersonalBests, type PersonalBestSummary } from "./personalBest";
 
 export type FreeStats = {
   activityStreak: StreakSummary;
@@ -19,6 +20,7 @@ export type FreeStats = {
   lifetime: LifetimeStats;
   words: WordStats;
   records: PersonalRecords;
+  personalBests: PersonalBestSummary[];
   anagramm: AnagrammStats;
   silbenmix: SilbenmixStats;
   wortkasten: WortkastenStats;
@@ -35,6 +37,7 @@ export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<Free
     lifetime: computeLifetimeStats(sessions),
     words: computeWordStats(guesses),
     records: computePersonalRecords(sessions),
+    personalBests: computePersonalBests(sessions),
     anagramm: computeAnagrammStats(sessions),
     silbenmix: computeSilbenmixStats(sessions, silbenmixGuesses),
     wortkasten: computeWortkastenStats(sessions, wortkastenEvents),
