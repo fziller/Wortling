@@ -84,13 +84,13 @@ Wortkniff is an Expo + React Native + TypeScript mobile app for German daily wor
 - Never send guess words, answers, target words, or other personal gameplay content to PostHog; keep that data local in SQLite.
 - Source maps are uploaded to Sentry during EAS production builds.
 
-## News / Update Modal
+## News / Update Banner
 
-- A versioned one-time news modal already exists under `apps/mobile/src/news`.
-- Keep it inactive by default with `currentNews = null` in `apps/mobile/src/news/current.ts`.
-- To announce an update, set `currentNews` to a new `{ id, title, body, bullets }` object. Use a new `id` for each user-facing announcement.
-- Home shows onboarding before news and never stacks both modals.
-- Development builds can reset the seen state from Settings; do not expose this in production.
+- The versioned Home news banner and optional details modal live under `apps/mobile/src/news`.
+- For each user-facing change, decide whether it deserves a news announcement. Reserve announcements for new games, major features, and substantial rule changes; small fixes and technical changes normally do not qualify. Ask when uncertain.
+- Keep at most one active announcement in `currentNews` in `apps/mobile/src/news/current.ts`; replace it with a unique ID for a new announcement, or use `null` when there is no news. Do not add an announcement for every commit.
+- Show news after onboarding. Opening or closing the details modal must not dismiss the banner; only dismissing the banner saves its ID locally.
+- Development builds can reset the dismissed state from Settings; do not expose this in production.
 
 ## Skills
 

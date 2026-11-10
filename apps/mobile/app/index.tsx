@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, ScrollView, StyleSheet, View } from "react-native";
+import Animated from "react-native-reanimated";
 
 import { Screen } from "@/components/Screen";
 import { captureEvent } from "@/analytics/events";
@@ -18,6 +19,7 @@ import { homeOrder } from "@/home/homeMeta";
 import { updateBadgeCount } from "@/notifications/badge";
 import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { currentNews } from "@/news/current";
+import { NewsBanner, newsLayout } from "@/news/NewsBanner";
 import { NewsModal } from "@/news/NewsModal";
 import { hasSeenNews, markNewsSeen } from "@/news/storage";
 import { OnboardingModal } from "@/onboarding/OnboardingModal";
@@ -37,12 +39,15 @@ export default function HomeScreen() {
   const [dailyRewardVisible, setDailyRewardVisible] = useState(false);
   const [onboardingVisible, setOnboardingVisible] = useState(false);
   const [newsVisible, setNewsVisible] = useState(false);
+  const [newsAvailable, setNewsAvailable] = useState(false);
   const [winDayStreak, setWinDayStreak] = useState({ current: 0, longest: 0, todayIsWinDay: false });
   const [seedOverride, setSeedOverride] = useState<number | undefined>();
   const [dailyRewardSeen, setDailyRewardSeen] = useState(true);
   const [hasUnfinishedArchive, setHasUnfinishedArchive] = useState(false);
   const completedEventIds = useRef(new Set<string>());
   const celebratedDateKeys = useRef(new Set<string>());
+  const dismissedNews = useRef<string | null>(null);
+  const viewedNews = useRef<string | null>(null);
   const orderedGames = homeOrder
     .map((id) => games.find((game) => game.id === id))
     .filter((game): game is (typeof games)[number] => Boolean(game));
@@ -94,10 +99,7 @@ export default function HomeScreen() {
       updateBadgeCount(progress, dateKey, nextSeedOverride);
       scheduleDailyReminder().catch(() => {});
       if (!seenOnboarding) setOnboardingVisible(true);
-      else if (currentNews && !seenNews) {
-        setNewsVisible(true);
-        captureEvent(posthog, "news_viewed", { id: currentNews.id });
-      }
+      setNewsAvailable(Boolean(currentNews && !seenNews && dismissedNews.current !== currentNews.id));
     }).catch(() => {
       // Streak display is nice-to-have; home must stay offline-safe.
     });
@@ -107,6 +109,12 @@ export default function HomeScreen() {
       backSubscription.remove();
     };
   }, [dailyKniffe, dateKey, posthog]));
+
+  useEffect(() => {
+    if (!currentNews || !newsAvailable || onboardingVisible || viewedNews.current === currentNews.id) return;
+    viewedNews.current = currentNews.id;
+    captureEvent(posthog, "news_viewed", { id: currentNews.id });
+  }, [newsAvailable, onboardingVisible, posthog]);
 
   useEffect(() => {
     for (const kniff of dailyKniffe) {
@@ -147,18 +155,20 @@ export default function HomeScreen() {
     await markOnboardingSeen();
     setOnboardingVisible(false);
     captureEvent(posthog, "onboarding_completed", { dateKey, action });
-    if (currentNews && !await hasSeenNews(currentNews.id)) {
-      setNewsVisible(true);
-      captureEvent(posthog, "news_viewed", { id: currentNews.id });
-    }
   }
 
-  async function closeNews() {
+  function dismissNews() {
     if (!currentNews) return;
-
-    await markNewsSeen(currentNews.id);
-    setNewsVisible(false);
+    dismissedNews.current = currentNews.id;
+    setNewsAvailable(false);
+    void markNewsSeen(currentNews.id);
     captureEvent(posthog, "news_dismissed", { id: currentNews.id });
+  }
+
+  function openNews() {
+    if (!currentNews) return;
+    setNewsVisible(true);
+    captureEvent(posthog, "news_opened", { id: currentNews.id });
   }
 
   function openNextDailyKniff() {
@@ -169,6 +179,10 @@ export default function HomeScreen() {
   return (
     <Screen header={<HomeTopBar onHelp={() => setOnboardingVisible(true)} />} headerBackgroundColor={HOME_HEADER_BACKGROUND}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        {currentNews && newsAvailable && !onboardingVisible ? (
+          <NewsBanner news={currentNews} onDismiss={dismissNews} onOpen={openNews} />
+        ) : null}
+        <Animated.View layout={newsLayout} style={styles.homeContent}>
         <DailyKniffeCard
           completedGames={dailyKniffCompletedGames}
           difficulties={dailyKniffDifficulties}
@@ -198,6 +212,7 @@ export default function HomeScreen() {
             );
           })}
         </View>
+        </Animated.View>
       </ScrollView>
       <DailyKniffeRewardModal
         dateKey={dateKey}
@@ -216,17 +231,17 @@ export default function HomeScreen() {
         }}
         visible={onboardingVisible}
       />
-      {currentNews ? <NewsModal news={currentNews} onClose={closeNews} visible={newsVisible && !onboardingVisible} /> : null}
+      {currentNews ? <NewsModal news={currentNews} onClose={() => setNewsVisible(false)} visible={newsVisible && !onboardingVisible} /> : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   scrollContent: {
-    gap: tokens.space.lg,
     paddingBottom: tokens.space.xl,
     paddingTop: tokens.space.lg,
   },
+  homeContent: { gap: tokens.space.lg },
   gameList: {
     gap: tokens.space.lg,
   },

@@ -31,6 +31,7 @@ export type WortkniffEvents = {
   notification_reminder_prompt_shown: Record<string, never>;
   notification_reminder_prompt_responded: { response: "accepted" | "declined" };
   news_viewed: { id: string };
+  news_opened: { id: string };
   news_dismissed: { id: string };
   store_review_prompt_shown: { source: "first_result" };
   store_review_prompt_responded: { source: "first_result"; response: "accepted" | "declined" };

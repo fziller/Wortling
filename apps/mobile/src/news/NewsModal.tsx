@@ -12,7 +12,7 @@ type NewsModalProps = {
 
 export function NewsModal({ news, onClose, visible }: NewsModalProps) {
   return (
-    <Modal animationType="none" transparent visible={visible}>
+    <Modal animationType="none" onRequestClose={onClose} transparent visible={visible}>
       <Animated.View entering={FadeIn.duration(tokens.motion.quick)} exiting={FadeOut.duration(tokens.motion.quick)} style={styles.backdrop}>
         <Animated.View entering={ZoomIn.springify().damping(18).stiffness(220)} style={styles.card}>
           <Text style={styles.kicker}>Update</Text>

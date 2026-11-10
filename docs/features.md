@@ -56,6 +56,7 @@ Game instructions and result messages use concise language and reflect the confi
 ## Onboarding, help, and feedback
 
 - First-run onboarding explains the Tageskniffe loop.
+- Home can show one dismissible news banner after onboarding. `Mehr erfahren` opens details without dismissing the banner; a later announcement with a new ID can appear after dismissal. The current announcement explains personal bests.
 - Each game opens its rules modal once for players with no local history in that game. The help button in every game header remains available afterwards.
 - After a visible game result, Wortkniff asks once in its own modal whether players enjoy the app and want to rate it. If the reminder offer is shown first, the review prompt waits for a later result. The response is saved locally, including `Nein, danke`, so the result prompt appears only once. An accepted request tries the native review UI and falls back to the store review page when native review is unavailable. Settings always offers `App bewerten`, which directly opens the App Store or Play Store review page.
 - Result screens support spoiler-safe sharing and lightweight difficulty feedback.

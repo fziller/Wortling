@@ -15,8 +15,9 @@ game_started,game,Erste semantische Aktion der Runde,gameId|dateKey,No guesses o
 help_opened,engagement,Hilfe automatisch oder manuell geöffnet,gameId?|screen?|dateKey?|source?,No gameplay content
 hint_unavailable,game,Hinweis kann nicht genutzt werden,gameId|dateKey|reason,No guesses or answers
 hint_used,game,Hinweis erfolgreich genutzt,gameId|dateKey|source?,No guesses or answers
-news_dismissed,engagement,News-Modal geschlossen,id,No gameplay content
-news_viewed,engagement,News-Modal angezeigt,id,No gameplay content
+news_dismissed,engagement,News-Banner ausgeblendet,id,No gameplay content
+news_viewed,engagement,News-Banner auf Home angezeigt,id,No gameplay content
+news_opened,engagement,News-Details über Banner geöffnet,id,No gameplay content
 notification_opened,notification,Push-Notification geöffnet,kind|url?,No personal content in URL
 notification_permission_result,notification,Berechtigungsanfrage in Einstellungen oder Ergebnishinweis oder Entwicklermenü beantwortet,granted|source,No gameplay content
 notification_reminder_prompt_shown,notification,Einmaliger Erinnerungshinweis im Spielergebnis angezeigt,,No gameplay content
