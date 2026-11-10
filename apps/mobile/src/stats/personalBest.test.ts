@@ -52,6 +52,18 @@ describe("personal best", () => {
     expect(findPersonalBest([first, next], "2")).toMatchObject({ gameId: "between", value: 2, previous: 4 });
   });
 
+  it("uses only recorded Galgenwort error counts and lengths", () => {
+    const old = session("1", { gameId: "galgenwort", puzzleId: "galgenwort-1", wordLength: null });
+    const current = session("2", { gameId: "galgenwort", puzzleId: "galgenwort-2", wordLength: null });
+    const events = [
+      { sessionId: "1", type: "round_finished", timestamp: "", metadata: { wordLength: 5, wrongLetters: 3 } },
+      { sessionId: "2", type: "round_finished", timestamp: "", metadata: { wordLength: 5, wrongLetters: 0 } },
+    ];
+    expect(findPersonalBest([old, current], "2", events)).toMatchObject({ gameId: "galgenwort", wordLength: 5, value: 0, previous: 3 });
+    expect(findPersonalBest([old, current], "2", events.slice(1))).toBeNull();
+    expect(computePersonalBests([old, current], events)).toMatchObject([{ gameId: "galgenwort", value: 0 }]);
+  });
+
   it("summarizes the same eligible wins by game and word length, including the first win", () => {
     const rows = [session("1"), session("2", { attemptCount: 2 }), session("3", { wordLength: 6, attemptCount: 3 }), session("4", { attemptCount: 1, hintCount: 1 }), session("5", { gameId: "anagramm", puzzleId: "anagramm-next-5", attemptCount: 1 })];
     expect(computePersonalBests(rows)).toEqual([

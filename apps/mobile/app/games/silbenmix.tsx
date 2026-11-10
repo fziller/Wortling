@@ -32,6 +32,7 @@ import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { rejectMessage } from "@/games/rejectMessages";
 import { isStartedProgress, loadProgress, loadProgressForGames, mergeCompletedStatus, saveProgress, type StoredProgress } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
+import { useAchievement } from "@/stats/useAchievement";
 
 const GAME_ID = "silbenmix";
 type SilbenmixGame = ReturnType<typeof createDailySilbenmixGame>;
@@ -64,6 +65,7 @@ export default function SilbenmixScreen() {
   const selectedTileRefs = useRef(new Map<string, View>());
   const [game, setGame] = useState<SilbenmixGame>(() => createDailySilbenmixGame());
   const { dateKey, puzzle } = game;
+  const achievement = useAchievement("silbenmix", puzzle.id);
   const trackGameStarted = useGameStarted(posthog, GAME_ID, dateKey);
   const [state, setState] = useState<SilbenmixState>(game.state);
   const [message, setMessage] = useState("");
@@ -127,7 +129,7 @@ export default function SilbenmixScreen() {
   function finish(next: SilbenmixState, attempts: number) {
     if (next.status === "playing") return;
     const outcome = next.status === "won" ? "won" : "revealed";
-    stats.finish(outcome);
+    stats.finish(outcome, outcome === "won" ? achievement.check : undefined);
     setFinishedAt(Date.now());
     setResultVisible(true);
     captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts, outcome, success: outcome === "won", foundWordCount: next.solvedTargetIds.length, totalWords: puzzle.targets.length });
@@ -288,7 +290,7 @@ export default function SilbenmixScreen() {
         </ScrollView>
       </View>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Alle fehlenden Wörter werden aufgedeckt. Die Runde zählt nicht als geschafft." onCancel={() => setRevealVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={revealVisible} />
-      <GameResultModal actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : "Neuer Mix"} attempts={state.solvedTargetIds.length} dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId={GAME_ID} guesses={state.solvedTargetIds.map((id) => getSilbenmixTarget(puzzle, id)?.word ?? "")} message={state.status === "won" ? "Alle Wörter gefunden." : "Die fehlenden Wörter sind aufgedeckt."} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} onNext={() => { setResultVisible(false); if (nextDailyKniffRoute) setTimeout(() => router.replace(nextDailyKniffRoute as never), 0); else nextGame(); }} onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Silbenmix", dateKey, state.status, `${state.solvedTargetIds.length}/${puzzle.targets.length} selbst gefunden · ${formatElapsedTime(elapsedSeconds)}`)} solution={puzzle.targets.map((target) => target.word).join(" · ")} stats={[{ label: "Wörter", value: `${state.solvedTargetIds.length}/${puzzle.targets.length}` }, { label: "Hinweise", value: state.hintedTileIds.length ? "genutzt" : "–" }, { label: "Zeit", value: formatElapsedTime(elapsedSeconds) }]} success={state.status === "won"} title={state.status === "won" ? "Geschafft!" : "Aufgedeckt."} visible={resultVisible && state.status !== "playing"} wordList={puzzle.targets.map((target) => ({ word: target.word, found: solvedIds.has(target.id) }))} />
+      <GameResultModal achievement={achievement.achievement} actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : "Neuer Mix"} attempts={state.solvedTargetIds.length} dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId={GAME_ID} guesses={state.solvedTargetIds.map((id) => getSilbenmixTarget(puzzle, id)?.word ?? "")} message={state.status === "won" ? "Alle Wörter gefunden." : "Die fehlenden Wörter sind aufgedeckt."} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} onNext={() => { setResultVisible(false); if (nextDailyKniffRoute) setTimeout(() => router.replace(nextDailyKniffRoute as never), 0); else nextGame(); }} onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Silbenmix", dateKey, state.status, `${state.solvedTargetIds.length}/${puzzle.targets.length} selbst gefunden · ${formatElapsedTime(elapsedSeconds)}`)} solution={puzzle.targets.map((target) => target.word).join(" · ")} stats={[{ label: "Wörter", value: `${state.solvedTargetIds.length}/${puzzle.targets.length}` }, { label: "Hinweise", value: state.hintedTileIds.length ? "genutzt" : "–" }, { label: "Zeit", value: formatElapsedTime(elapsedSeconds) }]} success={state.status === "won"} title={state.status === "won" ? "Geschafft!" : "Aufgedeckt."} visible={resultVisible && state.status !== "playing"} wordList={puzzle.targets.map((target) => ({ word: target.word, found: solvedIds.has(target.id) }))} />
       <HelpModal {...gameHelp.silbenmix} onClose={help.close} visible={help.visible} />
     </GameScreenFrame>
   );

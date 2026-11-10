@@ -156,7 +156,7 @@ export default function StatsScreen() {
               <Text style={styles.cardTitle}>Deine Bestleistungen</Text>
               <Text style={styles.body}>Reguläre Siege ohne Hinweis, getrennt nach Spiel und Wortlänge.</Text>
               {stats.personalBests.length === 0 ? <Text style={styles.body}>Noch keine Bestleistung. Gewinne Worttreffer oder Anagramm ohne Hinweis.</Text> : stats.personalBests.map((best) => (
-                <RecordRow key={`${best.gameId}-${best.wordLength}`} label={`${gameRegistry[best.gameId].title} · ${best.wordLength} Buchstaben`} value={`${best.value} ${best.gameId === "anagramm" ? "Fehler" : best.value === 1 ? "Versuch" : "Versuche"}`} />
+                <RecordRow key={`${best.gameId}-${best.wordLength}`} label={`${gameRegistry[best.gameId].title} · ${best.wordLength} Buchstaben`} value={`${best.value} ${best.gameId === "anagramm" || best.gameId === "galgenwort" ? "Fehler" : best.value === 1 ? "Versuch" : "Versuche"}`} />
               ))}
             </TapeSection>
 

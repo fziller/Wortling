@@ -30,7 +30,7 @@ export type FreeStats = {
 };
 
 export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<FreeStats> {
-  const [sessions, guesses, silbenmixGuesses, wortkastenEvents, wortleiterEvents, recent, migration] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getGameEventData("wortkasten"), getGameEventData("wortleiter"), getRecentSessions(5), migrateLegacyDailyStreak(todayKey)]);
+  const [sessions, guesses, silbenmixGuesses, wabenwortGuesses, wortkastenEvents, wortleiterEvents, galgenwortEvents, recent, migration] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getGameGuessData("wabenwort"), getGameEventData("wortkasten"), getGameEventData("wortleiter"), getGameEventData("galgenwort"), getRecentSessions(5), migrateLegacyDailyStreak(todayKey)]);
   const exactDailyStreak = summarizeWinDays(sessions.filter((session) => session.roundScope === "daily"), todayKey, resolveDailyGameIds);
 
   return {
@@ -39,8 +39,8 @@ export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<Free
     lifetime: computeLifetimeStats(sessions),
     words: computeWordStats(guesses),
     records: computePersonalRecords(sessions),
-    personalBests: computePersonalBests(sessions),
-    achievements: (["wortleiter", "wortkasten"] as const).filter((game) => achievementSessions(game, sessions, game === "wortleiter" ? wortleiterEvents : wortkastenEvents).length > 0),
+    personalBests: computePersonalBests(sessions, galgenwortEvents),
+    achievements: (["wortleiter", "wortkasten", "wabenwort", "silbenmix"] as const).filter((game) => achievementSessions(game, sessions, game === "wortleiter" ? wortleiterEvents : wortkastenEvents, game === "wabenwort" ? wabenwortGuesses : game === "silbenmix" ? silbenmixGuesses : []).length > 0),
     anagramm: computeAnagrammStats(sessions),
     silbenmix: computeSilbenmixStats(sessions, silbenmixGuesses),
     wortkasten: computeWortkastenStats(sessions, wortkastenEvents),

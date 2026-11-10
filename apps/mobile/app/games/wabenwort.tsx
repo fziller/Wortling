@@ -30,6 +30,7 @@ import { updateBadgeCount } from "@/notifications/badge";
 import { scheduleDailyReminder } from "@/notifications/scheduler";
 import { isStartedProgress, loadProgress, loadProgressForGames, mergeCompletedStatus, saveProgress, type StoredProgress } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
+import { useAchievement } from "@/stats/useAchievement";
 
 const GAME_ID = "wabenwort";
 type WabenwortGame = ReturnType<typeof createNextWabenwortGame>;
@@ -63,6 +64,7 @@ export default function WabenwortScreen() {
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
   const [activeLetterTick, setActiveLetterTick] = useState(0);
   const { dateKey, puzzle } = game;
+  const achievement = useAchievement("wabenwort", puzzle.id);
   const trackGameStarted = useGameStarted(posthog, GAME_ID, dateKey);
   const { elapsedSeconds, reset: resetTimer } = useActiveTimer(state.status === "playing", finishedAt);
   const nextDailyKniffRoute = useNextOpenDailyKniff(GAME_ID, dateKey, state.status === "won");
@@ -180,7 +182,7 @@ export default function WabenwortScreen() {
     stats.recordAcceptedGuess(result.word.word, { wordLength: result.word.word.length, isPangram: result.word.isPangram, foundWordCount: nextFound, totalWords: puzzle.allowedWords.length });
     setMessage(result.word.isPangram ? `Pangramm! Wort ${nextFound} von ${puzzle.goldWords}` : `Wort ${nextFound} von ${puzzle.goldWords}`);
     if (result.state.status === "won") {
-      stats.finish("won");
+      stats.finish("won", achievement.check);
       hintWallet.onWin().then((granted) => { if (granted) setMessage("Gold! Hinweis erhalten! 💡"); });
       setFinishedAt(Date.now());
       setResultVisible(true);
@@ -255,7 +257,7 @@ export default function WabenwortScreen() {
         </ScrollView>
       </View>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Alle verfügbaren Wörter werden angezeigt. Die Runde zählt nicht als geschafft." onCancel={() => setRevealVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={revealVisible} />
-      <GameResultModal actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : "Neue Wabe"} dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId={GAME_ID} message={state.status === "won" ? "Gold erreicht!" : "Alle verfügbaren Wörter sind aufgedeckt."} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} onNext={() => { setResultVisible(false); if (nextDailyKniffRoute) setTimeout(() => router.replace(nextDailyKniffRoute as never), 0); else startNextPuzzle(); }} onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Wabenwort", dateKey, state.status, `${rankLabel(rank)} · ${foundCount}/${puzzle.goldWords} für Gold`)} stats={[{ label: "Wörter", value: `${foundCount}/${puzzle.goldWords} für Gold` }, { label: "Pangramme", value: pangramCount }, { label: "Zeit", value: formatElapsedTime(elapsedSeconds) }]} success={state.status === "won"} title={state.status === "won" ? "Gold!" : "Aufgelöst."} visible={resultVisible && state.status !== "playing"} wordList={resultWordList} />
+      <GameResultModal achievement={achievement.achievement} actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : "Neue Wabe"} dateKey={dateKey} durationMs={elapsedSeconds * 1000} gameId={GAME_ID} message={state.status === "won" ? "Gold erreicht!" : "Alle verfügbaren Wörter sind aufgedeckt."} onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })} onHome={() => router.replace("/")} onNext={() => { setResultVisible(false); if (nextDailyKniffRoute) setTimeout(() => router.replace(nextDailyKniffRoute as never), 0); else startNextPuzzle(); }} onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })} onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })} outcome={state.status === "playing" ? undefined : state.status} shareText={buildSimpleShareText("Wabenwort", dateKey, state.status, `${rankLabel(rank)} · ${foundCount}/${puzzle.goldWords} für Gold`)} stats={[{ label: "Wörter", value: `${foundCount}/${puzzle.goldWords} für Gold` }, { label: "Pangramme", value: pangramCount }, { label: "Zeit", value: formatElapsedTime(elapsedSeconds) }]} success={state.status === "won"} title={state.status === "won" ? "Gold!" : "Aufgelöst."} visible={resultVisible && state.status !== "playing"} wordList={resultWordList} />
       <HelpModal {...gameHelp.wabenwort} onClose={help.close} visible={help.visible} />
     </GameScreenFrame>
   );

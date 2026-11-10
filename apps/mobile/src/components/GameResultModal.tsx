@@ -229,7 +229,7 @@ export function GameResultModal({
             {personalBest ? (
               <Animated.View entering={FadeIn.duration(200)} accessibilityRole="summary">
                 <Text style={styles.title}>Neue Bestleistung!</Text>
-                <Text style={styles.message}>{personalBest.wordLength} Buchstaben · {personalBest.value} {personalBest.gameId === "anagramm" ? "Fehlversuche" : "Versuche"} · bisher {personalBest.previous}</Text>
+                <Text style={styles.message}>{personalBest.wordLength} Buchstaben · {personalBest.value} {personalBest.gameId === "anagramm" || personalBest.gameId === "galgenwort" ? "Fehler" : "Versuche"} · bisher {personalBest.previous}</Text>
               </Animated.View>
             ) : null}
             {reminderPromptVisible ? <ResultReminderPrompt onDismiss={() => setReminderPromptVisible(false)} /> : null}
