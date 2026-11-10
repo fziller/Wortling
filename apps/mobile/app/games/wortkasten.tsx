@@ -25,6 +25,7 @@ import { getHintPolicy, requestAdHint } from "@/hints/policy";
 import { useHintWallet } from "@/hints/useHintWallet";
 import { isStartedProgress, loadProgress, mergeCompletedStatus, saveProgress, type StoredProgress } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
+import { useAchievement } from "@/stats/useAchievement";
 
 const GAME_ID = "wortkasten";
 type WortkastenGame = ReturnType<typeof createNextWortkastenGame>;
@@ -47,6 +48,7 @@ export default function WortkastenScreen() {
   const [resultVisible, setResultVisible] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
   const { puzzle, dateKey } = game;
+  const achievement = useAchievement("wortkasten", puzzle.id);
   const trackGameStarted = useGameStarted(posthog, GAME_ID, dateKey);
   const help = useFirstGameHelp({
     enabled: progressLoaded && state.status === "playing",
@@ -137,7 +139,7 @@ export default function WortkastenScreen() {
       finalCoverage,
       revealed: outcome === "revealed",
     });
-    stats.finish(outcome);
+    stats.finish(outcome, outcome === "won" ? achievement.check : undefined);
     setFinishedAt(Date.now());
     setResultVisible(true);
     captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts: next.chain.length, outcome, success: outcome === "won" });
@@ -283,6 +285,7 @@ export default function WortkastenScreen() {
 
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde zählt nicht als geschafft." onCancel={() => setRevealVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={revealVisible} />
       <GameResultModal
+        achievement={achievement.achievement}
         actionLabel="Neuer Kasten"
         dateKey={dateKey}
         durationMs={elapsedSeconds * 1000}

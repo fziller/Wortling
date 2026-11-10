@@ -13,6 +13,7 @@ import { tokens } from "@/design/tokens";
 import { gameRegistry } from "@/games/registry";
 import { HomeTape, type TapePosition } from "@/home/HomeTape";
 import { loadFreeStats, type FreeStats } from "@/stats/freeStats";
+import { achievementLabels } from "@/stats/achievements";
 import type { GameSessionRow } from "@/stats/types";
 
 export default function StatsScreen() {
@@ -157,6 +158,11 @@ export default function StatsScreen() {
               {stats.personalBests.length === 0 ? <Text style={styles.body}>Noch keine Bestleistung. Gewinne Worttreffer oder Anagramm ohne Hinweis.</Text> : stats.personalBests.map((best) => (
                 <RecordRow key={`${best.gameId}-${best.wordLength}`} label={`${gameRegistry[best.gameId].title} · ${best.wordLength} Buchstaben`} value={`${best.value} ${best.gameId === "anagramm" ? "Fehler" : best.value === 1 ? "Versuch" : "Versuche"}`} />
               ))}
+            </TapeSection>
+
+            <TapeSection delay={290}>
+              <Text style={styles.cardTitle}>Besondere Erfolge</Text>
+              {stats.achievements.length ? stats.achievements.map((game) => <View key={game}><Text style={styles.listLabel}>{gameRegistry[game].title}</Text><Text style={styles.body}>{achievementLabels[game]}</Text></View>) : <Text style={styles.body}>Noch keine besonderen Erfolge.</Text>}
             </TapeSection>
 
             <TapeSection delay={290}>

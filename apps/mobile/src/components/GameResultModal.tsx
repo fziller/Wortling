@@ -38,6 +38,7 @@ type GameResultModalProps = {
   onShare?: () => void;
   onViewed?: () => void;
   personalBest?: PersonalBest | null;
+  achievement?: string | null;
   outcome?: GameResultOutcome;
   shareRows?: readonly ShareGuessRow[];
   shareText?: string;
@@ -72,6 +73,7 @@ export function GameResultModal({
   onShare,
   onViewed,
   personalBest,
+  achievement,
   outcome,
   shareRows = [],
   shareText,
@@ -223,6 +225,7 @@ export function GameResultModal({
             {outcome !== "revealed" ? <Text style={styles.title}>{title}</Text> : null}
             {solution ? <AnimatedSolution value={solution} win={showConfetti} /> : null}
             {message ? <Text style={styles.message}>{message}</Text> : null}
+            {achievement ? <Animated.View entering={FadeIn.duration(200)}><Text style={styles.title}>Erfolg freigeschaltet!</Text><Text style={styles.message}>{achievement}</Text></Animated.View> : null}
             {personalBest ? (
               <Animated.View entering={FadeIn.duration(200)} accessibilityRole="summary">
                 <Text style={styles.title}>Neue Bestleistung!</Text>

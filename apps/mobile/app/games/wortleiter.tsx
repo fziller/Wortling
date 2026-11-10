@@ -54,6 +54,7 @@ import {
   type StoredProgress,
 } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
+import { useAchievement } from "@/stats/useAchievement";
 import { rejectMessage } from "@/games/rejectMessages";
 
 type WortleiterGame = ReturnType<typeof createNextWortleiterGame>;
@@ -82,6 +83,7 @@ export default function WortleiterScreen() {
   const completedStatusRef = useRef<StoredProgress["status"] | undefined>(undefined);
   const [game, setGame] = useState<WortleiterGame>(() => createNextWortleiterGame(undefined, today));
   const { dateKey, puzzle } = game;
+  const achievement = useAchievement("wortleiter", puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "wortleiter", dateKey);
   const [state, setState] = useState<WortleiterState>(game.state);
   const playerWords = state.status === "revealed" ? (state.playerWords ?? state.words) : state.words;
@@ -233,7 +235,11 @@ export default function WortleiterScreen() {
     if (result.ok && result.state.status === "won") {
       const now = Date.now();
 
-      stats.finish("won");
+      const path = getWortleiterOptimalPath(puzzle);
+      if (path?.length && path[0] === puzzle.startWord && path.at(-1) === puzzle.targetWord) {
+        stats.recordEvent("round_finished", { moves: result.state.words.length - 1, minimumMoves: path.length - 1 });
+      }
+      stats.finish("won", achievement.check);
       hintWallet.onWin().then((granted) => {
         if (granted) setMessage("Hinweis erhalten! 💡");
       });
@@ -451,6 +457,7 @@ export default function WortleiterScreen() {
         visible={revealVisible}
       />
       <GameResultModal
+        achievement={achievement.achievement}
         actionLabel={nextDailyKniffRoute ? "Nächster Tageskniff" : "Neue Leiter"}
          attempts={playedSteps}
         dateKey={dateKey}

@@ -13,6 +13,7 @@ import { computeWortkastenStats, type WortkastenStats } from "./engine/wortkaste
 import { getAllSessions, getGameEventData, getGameGuessData, getRecentSessions, getValidWordGuesses } from "./repository";
 import type { GameSessionRow } from "./types";
 import { computePersonalBests, type PersonalBestSummary } from "./personalBest";
+import { achievementSessions, type AchievementGame } from "./achievements";
 
 export type FreeStats = {
   activityStreak: StreakSummary;
@@ -21,6 +22,7 @@ export type FreeStats = {
   words: WordStats;
   records: PersonalRecords;
   personalBests: PersonalBestSummary[];
+  achievements: AchievementGame[];
   anagramm: AnagrammStats;
   silbenmix: SilbenmixStats;
   wortkasten: WortkastenStats;
@@ -28,7 +30,7 @@ export type FreeStats = {
 };
 
 export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<FreeStats> {
-  const [sessions, guesses, silbenmixGuesses, wortkastenEvents, recent, migration] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getGameEventData("wortkasten"), getRecentSessions(5), migrateLegacyDailyStreak(todayKey)]);
+  const [sessions, guesses, silbenmixGuesses, wortkastenEvents, wortleiterEvents, recent, migration] = await Promise.all([getAllSessions(), getValidWordGuesses(), getGameGuessData("silbenmix"), getGameEventData("wortkasten"), getGameEventData("wortleiter"), getRecentSessions(5), migrateLegacyDailyStreak(todayKey)]);
   const exactDailyStreak = summarizeWinDays(sessions.filter((session) => session.roundScope === "daily"), todayKey, resolveDailyGameIds);
 
   return {
@@ -38,6 +40,7 @@ export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<Free
     words: computeWordStats(guesses),
     records: computePersonalRecords(sessions),
     personalBests: computePersonalBests(sessions),
+    achievements: (["wortleiter", "wortkasten"] as const).filter((game) => achievementSessions(game, sessions, game === "wortleiter" ? wortleiterEvents : wortkastenEvents).length > 0),
     anagramm: computeAnagrammStats(sessions),
     silbenmix: computeSilbenmixStats(sessions, silbenmixGuesses),
     wortkasten: computeWortkastenStats(sessions, wortkastenEvents),
