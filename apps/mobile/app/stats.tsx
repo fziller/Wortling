@@ -248,7 +248,7 @@ function TapeSection({ children, delay, tape }: { children: React.ReactNode; del
 
 function TapeCard({ children, tape }: { children: React.ReactNode; tape?: TapePosition }) {
   return (
-    <View style={styles.tapeCard}>
+    <View style={tape ? styles.tapeCard : styles.statSection}>
       {tape ? <HomeTape position={tape} /> : null}
       <View style={styles.tapeCardContent}>{children}</View>
     </View>
@@ -393,6 +393,7 @@ function formatDurationShort(ms: number): string {
 const styles = StyleSheet.create({
   scroll: { gap: 20, paddingBottom: 34, paddingTop: 16 },
   tapeCard: { backgroundColor: tokens.surface.raised, borderRadius: tokens.radius.surface, overflow: "visible" as const, padding: 20, shadowColor: tokens.shadow.raised.color, shadowOffset: tokens.shadow.raised.offset, shadowOpacity: tokens.shadow.raised.opacity, shadowRadius: tokens.shadow.raised.radius, elevation: tokens.shadow.raised.elevation },
+  statSection: { borderTopColor: tokens.border.subtle, borderTopWidth: 1, paddingHorizontal: 4, paddingTop: 20 },
   tapeCardContent: { gap: 12 },
   cardTitle: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 22 },
   sectionTitle: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 20 },

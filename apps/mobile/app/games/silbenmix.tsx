@@ -257,7 +257,7 @@ export default function SilbenmixScreen() {
         <SmallGameAction disabled={hintDisabled} label={`${hintLabel}: Start`} onPress={() => consumeHint("start")} />
         <SmallGameAction disabled={hintDisabled} label="💡 Paar" onPress={() => consumeHint("pair")} />
         <SmallGameAction disabled={hintDisabled} label="💡 Wort" onPress={() => consumeHint("word")} />
-        <SmallGameAction label="Lösung anzeigen" onPress={() => setRevealVisible(true)} size="large" variant="reveal" />
+        <SmallGameAction label="Lösung anzeigen" onPress={() => setRevealVisible(true)} variant="tertiary" />
       </View> : null}
       keyboard={{ disabled: state.status !== "playing", onBackspace: () => undefined, onLetter: () => undefined, onSubmit: submit, showBackspace: false, showLetters: false, showSubmit: true, submitDisabled: !state.selectedTileIds.length }}
       onBack={goBack}

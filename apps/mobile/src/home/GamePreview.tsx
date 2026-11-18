@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 8,
     justifyContent: "center",
-    marginTop: 25,
+    marginTop: 12,
   },
   bigTile: {
     alignItems: "center",
@@ -215,7 +215,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 6,
     justifyContent: "center",
-    marginTop: 30,
+    marginTop: 12,
   },
   smallTile: {
     alignItems: "center",
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "center",
-    marginTop: 27,
+    marginTop: 12,
     rowGap: 8,
   },
   wordChipWide: {
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 12,
     justifyContent: "center",
-    marginTop: 28,
+    marginTop: 12,
   },
   dashedLine: {
     borderBottomWidth: 2,
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   doppelPreview: {
     alignItems: "center",
     gap: 8,
-    marginTop: 26,
+    marginTop: 12,
   },
   formulaRow: {
     alignItems: "center",
@@ -324,12 +324,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 11,
     justifyContent: "center",
-    marginTop: 28,
+    marginTop: 12,
   },
   wabenPreview: {
     alignSelf: "center",
     height: 100,
-    marginTop: 18,
+    marginTop: 12,
     width: 100,
   },
   wabenSpot: {
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 8,
     justifyContent: "center",
-    marginTop: 24,
+    marginTop: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
@@ -373,12 +373,12 @@ const styles = StyleSheet.create({
   leiterPreview: {
     alignItems: "center",
     gap: 4,
-    marginTop: 22,
+    marginTop: 12,
   },
   schmelzePreview: {
     alignItems: "center",
     gap: 5,
-    marginTop: 24,
+    marginTop: 12,
   },
   schmelzeRow: {
     flexDirection: "row",

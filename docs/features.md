@@ -6,6 +6,8 @@ This is the human-readable reference for current player-facing behavior. Keep it
 
 Wortkniff is an offline-first German word-game app. It provides short daily puzzles and free follow-up rounds without accounts or required network access. Progress, hint balance, and personal statistics stay on the device.
 
+Home features the Tageskniffe above compact game previews. Statistics highlight the lifetime summary above grouped details; Silbenmix presents solution reveal as a secondary action.
+
 ## Puzzle selection and word difficulty
 
 - A round is restored when it is still in progress; otherwise opening a game selects a new curated puzzle.

@@ -195,7 +195,7 @@ export default function HomeScreen() {
         />
 
         <View style={styles.gameList}>
-          {orderedGames.map((game, index) => {
+          {orderedGames.map((game) => {
             const dailyKniff = dailyKniffeByGame.get(game.id);
 
             return (
@@ -204,7 +204,6 @@ export default function HomeScreen() {
                 game={game}
                 hasDailyKniff={Boolean(dailyKniff)}
                 inProgress={isStartedProgress(progressByGame[game.id])}
-                index={index}
                 key={game.id}
                 onPress={() => router.push(game.route as never)}
                 status={progressByGame[game.id]?.status}
@@ -243,6 +242,6 @@ const styles = StyleSheet.create({
   },
   homeContent: { gap: tokens.space.lg },
   gameList: {
-    gap: tokens.space.lg,
+    gap: tokens.space.sm,
   },
 });
