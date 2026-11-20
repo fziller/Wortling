@@ -11,6 +11,7 @@
   "include": [
     "app/**/*.ts",
     "app/**/*.tsx",
+    "web-prototype/**/*.tsx",
     "src/**/*.ts",
     "src/**/*.tsx",
     ".expo/types/**/*.ts",

@@ -21,6 +21,7 @@
     "android:prod": "yarn android",
     "content:generate:quick": "node scripts/content-generate-if-needed.mjs",
     "web": "expo start --web",
+    "web:prototype": "WORTKNIFF_WEB_PROTOTYPE=1 expo start --web",
     "words:import": "yarn words:import:4 && yarn words:import:5 && yarn words:import:6 && yarn words:import:7 && yarn words:import:8 && yarn words:import:9 && yarn words:import:10 && yarn words:import:11 && yarn words:import:12",
     "words:import:4": "node scripts/import-dwds-words.mjs --length=4 --output=src/games/wortleiter/generated/allowedGuesses.ts",
     "words:import:5": "node scripts/import-dwds-words.mjs --length=5 --output=src/games/between/generated/allowedGuesses.ts",

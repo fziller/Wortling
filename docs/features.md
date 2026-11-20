@@ -77,3 +77,6 @@ Game instructions and result messages use concise language and reflect the confi
 - Optional daily and unfinished-Tageskniffe reminders are local notifications. A separate `Hinweise wieder voll` setting controls the reminder when the three-hint wallet has regenerated. A one-time result-screen offer lets players activate the daily reminder; declining or leaving it alone never prompts again. Permission is requested only after accepting that offer or enabling a reminder in Settings, not during startup. The app remains playable without permission or network access.
 - When notification permission is denied, Settings explains the issue and offers a link to system settings. The evening reminder depends on the daily reminder.
 - Development and Preview builds provide an isolated Settings debug menu for daily, unfinished-day, and full-hint-wallet notification tests. It is absent from Production.
+# Web prototype
+
+An isolated React Native Web prototype offers five-letter Worttreffer with six attempts and a small test vocabulary. It does not save progress or collect statistics. Run `yarn web:prototype` from `apps/mobile`.

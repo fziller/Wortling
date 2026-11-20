@@ -19,7 +19,14 @@ const appName = (): string => {
 export default ({ config }: { config: ExpoConfig }): ExpoConfig => ({
   ...config,
   name: appName(),
-  extra: { ...config.extra, appVariant: variant },
+  experiments: process.env.WORTKNIFF_WEB_PROTOTYPE === "1"
+    ? { ...config.experiments, typedRoutes: false }
+    : config.experiments,
+  extra: {
+    ...config.extra,
+    appVariant: variant,
+    ...(process.env.WORTKNIFF_WEB_PROTOTYPE === "1" ? { router: { root: "web-prototype/app" } } : {}),
+  },
   plugins: [...(config.plugins ?? []), "expo-sqlite", "./plugins/withGradleCache.js"],
   ios: {
     ...config.ios,
