@@ -35,5 +35,12 @@ export default ({ config }: { config: ExpoConfig }): ExpoConfig => ({
   android: {
     ...config.android,
     package: bundleIdentifier(),
+    ...(variant === "preview" ? {
+      icon: "./assets/preview-icon.png",
+      adaptiveIcon: {
+        ...config.android?.adaptiveIcon,
+        foregroundImage: "./assets/preview-adaptive-foreground.png",
+      },
+    } : {}),
   },
 });
