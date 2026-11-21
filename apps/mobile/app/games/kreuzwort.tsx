@@ -224,7 +224,8 @@ function CrosswordScreen() {
       message={state.status === "won" ? "Du hast das Kreuzworträtsel gelöst." : "Die Lösung wurde aufgedeckt."}
       stats={[{ label: "Wörter", value: puzzle.words.length }, { label: "Geprüft", value: state.attempts }]}
       actionLabel="Neues Rätsel"
-      onHome={() => { setResultVisible(false); router.replace("/"); }}
+      secondaryLabel="Gitter ansehen"
+      onHome={() => setResultVisible(false)}
       onNext={next}
       onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })}
       onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })}

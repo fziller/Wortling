@@ -26,7 +26,7 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 | Wortcode | Crack a 5- to 7-letter word with Mastermind-style logic. | Each guess returns positional and non-positional match counts; fully absent or fully misplaced guesses are marked automatically, and manual notes can mark letters as included, exact, or absent. |
 | Mini-Kreuzwort | Fill a small crossword using clues. | Four or five intersecting words are generated ahead of time from Open Crossword Bank. Select a clue or cell, enter letters, and complete the grid; a correct grid wins automatically. |
 
-Mini-Kreuzwort clue quality and data provenance still require review.
+After a Mini-Kreuzwort result, players can return to the completed grid. Clue quality and data provenance still require review.
 
 Game instructions, descriptions, and result messages use concise language and reflect each game's rules.
 

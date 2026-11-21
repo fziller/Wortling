@@ -42,7 +42,7 @@ Game instructions and result messages use concise language and reflect the confi
 
 ## Hints and round outcomes
 
-- Mini-Kreuzwort grids use AI-assisted clues from Open Crossword Bank and are generated ahead of time. An unfinished grid is restored when the game is reopened. Its rounds and checks are recorded locally.
+- Mini-Kreuzwort grids use AI-assisted clues from Open Crossword Bank and are generated ahead of time. An unfinished grid is restored when the game is reopened. After a result, players can return to the completed grid. Its rounds and checks are recorded locally.
 
 - A new installation starts with **three hints**. Hints are global across games and regenerate one every 30 minutes until the balance reaches three. Development and Preview builds can select a shorter debug-only interval; Production always uses 30 minutes.
 - Hint behavior is game-specific: most word games reveal a target-letter placeholder; Anagramm locks one correct unresolved position in the same green Worttreffer-style input tile and keeps it there across further attempts; Galgenwort reveals a correct letter; Wortleiter finds a next step from the current position without reusing played words (and does not spend a hint if no path exists); Wabenwort reveals a missing word; Silbenmix marks a start syllable or adjacent pair, or reveals one missing word; Doppel reveals its staged clues.
