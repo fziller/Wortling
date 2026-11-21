@@ -11,5 +11,5 @@ export function solved(puzzle: CrosswordPuzzle, cells: CrosswordCells): boolean 
 }
 
 export function writeCell(cells: CrosswordCells, key: string, value: string): CrosswordCells {
-  return { ...cells, [key]: value };
+  return { ...cells, [key]: value.toLocaleUpperCase("de-DE") };
 }

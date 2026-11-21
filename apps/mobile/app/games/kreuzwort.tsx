@@ -59,6 +59,7 @@ function CrosswordScreen() {
   const [confirm, setConfirm] = useState(false);
   const startTime = useRef(Date.now());
   const hintPending = useRef(false);
+  const finishedPuzzle = useRef<string | null>(null);
   const help = useFirstGameHelp({ enabled: loaded && state.status === "playing", gameId: GAME_ID, onAutomaticOpen: () => captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "automatic" }) });
   const activeWord = puzzle.words[selectedWord] ?? puzzle.words[0]!;
   const activeCells = wordCells(activeWord);
@@ -90,7 +91,7 @@ function CrosswordScreen() {
   function letter(value: string) {
     if (!loaded || state.status !== "playing") return;
     start();
-    setState((previous) => ({ ...previous, cells: writeCell(previous.cells, activeCells[cursor]!, value.toLocaleUpperCase("de-DE")) }));
+    setState((previous) => ({ ...previous, cells: writeCell(previous.cells, activeCells[cursor]!, value) }));
     setCursor(Math.min(cursor + 1, activeCells.length - 1));
   }
   function backspace() {
@@ -100,12 +101,18 @@ function CrosswordScreen() {
     setCursor(position);
   }
   function finish(outcome: "won" | "revealed", cells: CrosswordCells, attempts: number) {
+    finishedPuzzle.current = puzzle.id;
     stats.finish(outcome);
     setState((previous) => ({ ...previous, cells, status: outcome, attempts }));
     if (outcome === "won") void wallet.onWin().catch(() => {});
     captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: Date.now() - startTime.current, attempts, outcome, success: outcome === "won" });
     setMessage(outcome === "won" ? "Geschafft! Das Rätsel ist gelöst." : "Die Lösung wird angezeigt.");
   }
+  useEffect(() => {
+    if (!loaded || state.status !== "playing" || finishedPuzzle.current === puzzle.id || !solved(puzzle, state.cells)) return;
+    start();
+    finish("won", state.cells, state.attempts);
+  }, [loaded, puzzle, state]);
   function submit() {
     if (!loaded || state.status !== "playing") return;
     start();
@@ -157,6 +164,7 @@ function CrosswordScreen() {
   function next() {
     const choices = crosswordPuzzles.filter((item) => item.id !== puzzle.id);
     const nextPuzzle = choices[Math.floor(Math.random() * choices.length)] as CrosswordPuzzle;
+    finishedPuzzle.current = null;
     setPuzzle(nextPuzzle); setState(initial(nextPuzzle)); setSelectedWord(0); setCursor(0); setMessage(""); startTime.current = Date.now();
   }
 
@@ -184,7 +192,7 @@ function CrosswordScreen() {
         {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
       </View>
     </GameScreenFrame>
-    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus. Tippe ein Feld an oder wechsle zwischen den Hinweisen.", "Überschneidungen teilen sich einen Buchstaben. Prüfe das letzte Wort, um das Rätsel abzuschließen."]} onClose={help.close} />
+    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus. Tippe ein Feld an oder wechsle zwischen den Hinweisen.", "Überschneidungen teilen sich einen Buchstaben. Das Rätsel endet automatisch, sobald alle Buchstaben stimmen."]} onClose={help.close} />
     <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
   </>;
 }
@@ -194,7 +202,7 @@ const styles = StyleSheet.create({
   board: { alignItems: "center" },
   row: { flexDirection: "row" },
   cell: { alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#a8a196", borderRadius: 3 },
-  letter: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold },
+  letter: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, minWidth: 12, textAlign: "center" },
   clue: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 16, textAlign: "center" },
   actions: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 6 },
   message: { color: tokens.color.muted, textAlign: "center" },

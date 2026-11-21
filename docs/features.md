@@ -41,7 +41,7 @@ Game instructions and result messages use concise language and reflect the confi
 
 ## Hints and round outcomes
 
-- Development builds include an experimental Mini-Kreuzwort: fill crossed words from hints, check words, reveal a letter with a global hint, and resume an unfinished round. Its grids are generated automatically from Open Crossword Bank data and are excluded from Tageskniffe. It is not available in production.
+- Development builds include an experimental Mini-Kreuzwort: fill crossed words from hints, check words, reveal a letter with a global hint, and resume an unfinished round. The round ends automatically when every letter is correct. Its grids are generated automatically from Open Crossword Bank data and are excluded from Tageskniffe. It is not available in production.
 
 - A new installation starts with **three hints**. Hints are global across games and regenerate one every 30 minutes until the balance reaches three. Development and Preview builds can select a shorter debug-only interval; Production always uses 30 minutes.
 - Hint behavior is game-specific: most word games reveal a target-letter placeholder; Anagramm locks one correct unresolved position in the same green Worttreffer-style input tile and keeps it there across further attempts; Galgenwort reveals a correct letter; Wortleiter finds a next step from the current position without reusing played words (and does not spend a hint if no path exists); Wabenwort reveals a missing word; Silbenmix marks a start syllable or adjacent pair, or reveals one missing word; Doppel reveals its staged clues.

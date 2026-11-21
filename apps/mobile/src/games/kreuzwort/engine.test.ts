@@ -3,6 +3,17 @@ import { crosswordPuzzles } from "./generated/puzzles";
 import { solved, wordCells, writeCell } from "./engine";
 
 describe("crossword puzzles", () => {
+  it("recognizes lowercase i and completes only when every crossing is correct", () => {
+    const puzzle = { id: "test", version: 1, rows: 2, cols: 2, words: [
+      { word: "IM", clue: "", row: 0, col: 0, vertical: false },
+      { word: "IN", clue: "", row: 0, col: 0, vertical: true },
+    ] };
+    const cells = writeCell(writeCell(writeCell({}, "0,0", "i"), "0,1", "m"), "1,0", "n");
+    expect(cells["0,0"]).toBe("I");
+    expect(solved(puzzle, cells)).toBe(true);
+    expect(solved(puzzle, writeCell(cells, "0,0", ""))).toBe(false);
+  });
+
   it("contains connected, bounded words without invalid overlaps or adjacent stray words", () => {
     expect(crosswordPuzzles.length).toBeGreaterThanOrEqual(100);
     for (const puzzle of crosswordPuzzles) {
