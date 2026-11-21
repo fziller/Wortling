@@ -32,11 +32,13 @@ export default function CrosswordRoute() {
   return <CrosswordScreen />;
 }
 
-function Cell({ value, active, selected, size, onPress, label }: { value: string; active: boolean; selected: boolean; size: number; onPress: () => void; label: string }) {
+function Cell({ value, active, selected, verified, size, onPress, label }: { value: string; active: boolean; selected: boolean; verified: boolean; size: number; onPress: () => void; label: string }) {
   const progress = useSharedValue(selected ? 1 : 0);
+  const correct = useSharedValue(verified ? 1 : 0);
   useEffect(() => { progress.value = withTiming(selected ? 1 : 0, { duration: 200 }); }, [progress, selected]);
+  useEffect(() => { correct.value = withTiming(verified ? 1 : 0, { duration: 200 }); }, [correct, verified]);
   const animatedStyle = useAnimatedStyle(() => ({
-    backgroundColor: interpolateColor(progress.value, [0, 1], [active ? "#e8e1d5" : "#ffffff", "#eed798"]),
+    backgroundColor: interpolateColor(correct.value, [0, 1], [interpolateColor(progress.value, [0, 1], [active ? "#e8e1d5" : "#ffffff", "#eed798"]), "#b9e8d5"]),
   }));
   return <Pressable accessibilityLabel={label} accessibilityRole="button" onPress={onPress}>
     <Animated.View style={[styles.cell, { width: size, height: size }, animatedStyle]}><Text style={[styles.letter, { fontSize: Math.min(22, size * 0.52) }]}>{value}</Text></Animated.View>
@@ -57,6 +59,7 @@ function CrosswordScreen() {
   const [loaded, setLoaded] = useState(false);
   const [selectedWord, setSelectedWord] = useState(0);
   const [cursor, setCursor] = useState(0);
+  const [checkedWords, setCheckedWords] = useState<number[]>([]);
   const [message, setMessage] = useState("");
   const [confirm, setConfirm] = useState(false);
   const [resultVisible, setResultVisible] = useState(false);
@@ -139,6 +142,7 @@ function CrosswordScreen() {
       return;
     }
     stats.recordAcceptedGuess(guess, { wordIndex: selectedWord });
+    setCheckedWords((previous) => previous.includes(selectedWord) ? previous : [...previous, selectedWord]);
     if (solved(puzzle, state.cells)) finish("won", state.cells, attempts);
     else {
       setState((previous) => ({ ...previous, attempts }));
@@ -185,7 +189,7 @@ function CrosswordScreen() {
     const nextPuzzle = choices[Math.floor(Math.random() * choices.length)] as CrosswordPuzzle;
     finishedPuzzle.current = null;
     setResultVisible(false); setFinishedAt(null); resetTimer();
-    setPuzzle(nextPuzzle); setState(initial(nextPuzzle)); setSelectedWord(0); setCursor(0); setMessage("");
+    setPuzzle(nextPuzzle); setState(initial(nextPuzzle)); setSelectedWord(0); setCursor(0); setCheckedWords([]); setMessage("");
   }
 
   return <>
@@ -198,10 +202,15 @@ function CrosswordScreen() {
             {Array.from({ length: puzzle.cols }, (_, col) => {
               const key = `${row},${col}`;
               if (!boardCells.has(key)) return <View key={key} style={{ width: cellSize, height: cellSize }} />;
-              const wordIndex = puzzle.words.findIndex((word) => wordCells(word).includes(key));
-              return <Cell key={key} value={state.cells[key] ?? ""} size={cellSize} active={activeCells.includes(key)} selected={activeCells[cursor] === key} label={`Zeile ${row + 1}, Spalte ${col + 1}, ${state.cells[key] || "leer"}`} onPress={() => {
+              const wordIndices = puzzle.words.flatMap((word, index) => wordCells(word).includes(key) ? [index] : []);
+              const verified = checkedWords.some((index) => {
+                const word = puzzle.words[index]!;
+                const keys = wordCells(word);
+                return keys.includes(key) && keys.every((cell, position) => state.cells[cell] === word.word[position]);
+              });
+              return <Cell key={key} value={state.cells[key] ?? ""} size={cellSize} active={activeCells.includes(key)} selected={activeCells[cursor] === key} verified={verified} label={`Zeile ${row + 1}, Spalte ${col + 1}, ${state.cells[key] || "leer"}`} onPress={() => {
                 const current = activeCells.indexOf(key);
-                const target = current < 0 ? wordIndex : selectedWord;
+                const target = current < 0 ? wordIndices[0]! : wordIndices.length > 1 ? wordIndices.find((index) => index !== selectedWord)! : selectedWord;
                 select(target, wordCells(puzzle.words[target]!).indexOf(key));
               }} />;
             })}
