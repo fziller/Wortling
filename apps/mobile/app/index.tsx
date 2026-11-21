@@ -13,7 +13,6 @@ import { gameRegistry, games } from "@/games/registry";
 import { DailyKniffeCard } from "@/home/DailyKniffeCard";
 import { DailyKniffeRewardModal } from "@/home/DailyKniffeRewardModal";
 import { GameCard } from "@/home/GameCard";
-import { SmallGameAction } from "@/components/SmallGameAction";
 import { HOME_HEADER_BACKGROUND, HomeTopBar } from "@/home/HomeTopBar";
 import { successHaptic } from "@/haptics";
 import { homeOrder } from "@/home/homeMeta";
@@ -37,6 +36,7 @@ export default function HomeScreen() {
   const posthog = usePostHog();
   const dateKey = getBerlinDateKey();
   const [progressByGame, setProgressByGame] = useState<Record<string, StoredProgress | null>>({});
+  const [crosswordProgress, setCrosswordProgress] = useState<StoredProgress | null>(null);
   const [dailyRewardVisible, setDailyRewardVisible] = useState(false);
   const [onboardingVisible, setOnboardingVisible] = useState(false);
   const [newsVisible, setNewsVisible] = useState(false);
@@ -90,11 +90,13 @@ export default function HomeScreen() {
       hasSeenDailyKniffeReward(dateKey),
       hasUnfinishedArchivedDailyKniffe(dateKey),
       hydrateRecentRounds(),
-    ]).then(([nextSeedOverride, nextStreak, seenOnboarding, seenNews, progress, seenDailyReward, nextHasUnfinishedArchive]) => {
+      loadProgressForGames(["kreuzwort"], dateKey),
+    ]).then(([nextSeedOverride, nextStreak, seenOnboarding, seenNews, progress, seenDailyReward, nextHasUnfinishedArchive, , freeProgress]) => {
       if (!mounted) return;
       setSeedOverride(nextSeedOverride);
       setWinDayStreak(nextStreak);
       setProgressByGame(progress);
+      setCrosswordProgress(freeProgress.kreuzwort ?? null);
       setDailyRewardSeen(seenDailyReward);
       setHasUnfinishedArchive(nextHasUnfinishedArchive);
       updateBadgeCount(progress, dateKey, nextSeedOverride);
@@ -196,7 +198,6 @@ export default function HomeScreen() {
         />
 
         <View style={styles.gameList}>
-          {__DEV__ ? <SmallGameAction label="Mini-Kreuzwort ausprobieren (DEV)" onPress={() => router.push("/games/kreuzwort" as never)} size="large" /> : null}
           {orderedGames.map((game) => {
             const dailyKniff = dailyKniffeByGame.get(game.id);
 
@@ -205,7 +206,7 @@ export default function HomeScreen() {
                 dailyKniffComplete={isDailyKniffCompleted(progressByGame[game.id])}
                 game={game}
                 hasDailyKniff={Boolean(dailyKniff)}
-                inProgress={isStartedProgress(progressByGame[game.id])}
+                inProgress={isStartedProgress(game.id === "kreuzwort" ? crosswordProgress : progressByGame[game.id])}
                 key={game.id}
                 onPress={() => router.push(game.route as never)}
                 status={progressByGame[game.id]?.status}

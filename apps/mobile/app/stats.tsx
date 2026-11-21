@@ -200,6 +200,19 @@ export default function StatsScreen() {
               </TapeSection>
             ) : null}
 
+            {stats.kreuzwort.rounds > 0 ? (
+              <TapeSection delay={325}>
+                <Text style={styles.cardTitle}>Mini-Kreuzwort</Text>
+                <View style={styles.metricsGrid}>
+                  <Metric label="Runden" value={String(stats.kreuzwort.rounds)} />
+                  <Metric label="Lösungsquote" value={formatPercent(stats.kreuzwort.solvedRate)} />
+                  <Metric label="Ø Zeit" value={formatDuration(stats.kreuzwort.averageActiveMs ?? 0)} />
+                  <Metric label="Ø Prüfungen" value={stats.kreuzwort.averageChecks === null ? "–" : formatNumber(stats.kreuzwort.averageChecks)} />
+                  <Metric label="Ø Hinweise" value={stats.kreuzwort.averageHints === null ? "–" : formatNumber(stats.kreuzwort.averageHints)} />
+                </View>
+              </TapeSection>
+            ) : null}
+
             {stats.wortkasten.rounds > 0 ? (
               <TapeSection delay={325}>
                 <Text style={styles.cardTitle}>Wortkasten</Text>

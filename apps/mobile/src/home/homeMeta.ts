@@ -8,6 +8,7 @@ export const homeOrder = [
   "galgenwort",
   "wortcode",
   "formwort",
+  "kreuzwort",
   "wortkasten",
   "wabenwort",
   "silbenmix",
@@ -29,6 +30,13 @@ export const previewWords = {
 } as const;
 
 export const gameMeta = {
+  kreuzwort: {
+    color: tokens.gameAccent.worttreffer,
+    dot: tokens.gameAccent.worttreffer,
+    description: "Löse Hinweise und kreuze Wörter.",
+    rotate: "1deg",
+    tape: "topRight",
+  },
   anagramm: {
     color: tokens.gameAccent.worttreffer,
     dot: tokens.gameAccent.worttreffer,

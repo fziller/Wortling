@@ -74,6 +74,15 @@ export const games = [
     dailyKniffEligible: true
   },
   {
+    id: "kreuzwort",
+    title: "Mini-Kreuzwort",
+    shortDescription: "Löse Hinweise und fülle das Kreuzworträtsel.",
+    route: "/games/kreuzwort",
+    estimatedMinutes: 3,
+    badge: "Kreuzworträtsel",
+    dailyKniffEligible: false
+  },
+  {
     id: "wortkasten",
     title: "Wortkasten",
     shortDescription: "Bilde eine Wortkette und nutze alle zwölf Buchstaben.",

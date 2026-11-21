@@ -10,6 +10,14 @@ type GamePreviewProps = {
 };
 
 export function GamePreview({ color, gameId }: GamePreviewProps) {
+  if (gameId === "kreuzwort") {
+    return (
+      <View style={styles.leiterPreview}>
+        <View style={styles.leiterRow}><MiniTile label="W" /><MiniTile active color={color} label="O" /><MiniTile label="R" /><MiniTile label="T" /></View>
+        <View style={styles.leiterRow}><MiniTile label="R" /><MiniTile label="A" /><MiniTile label="T" /></View>
+      </View>
+    );
+  }
   if (gameId === "anagramm") {
     return (
       <View style={styles.smallTilesRow}>

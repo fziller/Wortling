@@ -24,6 +24,9 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 | Silbenmix | Reassemble several German words from a shared pool of shuffled syllables. | Tap syllables into one word at a time, confirm a complete word, and use every syllable exactly once. Puzzles are generated from common curated words with German orthographic hyphenation patterns; only uniquely solvable complete word groups are included. |
 | Wortleiter | Transform a 4-letter start word into a target word. | Each accepted German word changes exactly one letter; moves, hints, and shortest paths share one dictionary. Familiar start/target pairs are checked offline for at least three differing positions and a shortest distance of three to six moves; detours remain unlimited. Results show the player's route alongside one optimal route. |
 | Wortcode | Crack a 5- to 7-letter word with Mastermind-style logic. | Each guess returns positional and non-positional match counts; fully absent or fully misplaced guesses are marked automatically, and manual notes can mark letters as included, exact, or absent. |
+| Mini-Kreuzwort | Fill a small crossword using clues. | Four or five intersecting words are generated ahead of time from Open Crossword Bank. Select a clue or cell, enter letters, and complete the grid; a correct grid wins automatically. |
+
+Mini-Kreuzwort clue quality and data provenance still require review.
 
 Game instructions, descriptions, and result messages use concise language and reflect each game's rules.
 
@@ -66,7 +69,7 @@ Game instructions, descriptions, and result messages use concise language and re
 - First-run onboarding explains the Tageskniffe loop and can be replayed from Home; development builds can reset it from Settings.
 - Each game opens its rules modal automatically once for players with no local history in that game; the header help remains available at all times. After a visible game result, Wortkniff asks once in its own modal whether they want to rate the app. When the reminder offer appears first, the review prompt waits for a later result. Both choices are saved locally, so a declined prompt does not return. Accepting first attempts the native review request and opens the store review page when native review is unavailable. Settings always offers `App bewerten`, which opens the direct App Store or Play Store review page.
 - Spoiler-safe result sharing renders a dedicated share card image via native sharing, with text fallback when image sharing is unavailable.
-- Home shows the latest versioned announcement as a dismissible banner after onboarding. Opening its details is optional; dismissal is stored locally per news ID, and development builds can reset it from Settings. The current announcement introduces personal bests.
+- Home shows the latest versioned announcement as a dismissible banner after onboarding. Opening its details is optional; dismissal is stored locally per news ID, and development builds can reset it from Settings. The current announcement introduces Mini-Kreuzwort.
 - Lightweight haptic feedback is used for keyboard input, invalid guesses, result moments, and Tageskniffe completion.
 - Sentry and PostHog instrumentation with no-op fallback behavior.
 - The splash screen footer and Settings ("Über Wortkniff") show the app version plus the short EAS Update ID when an OTA update is active, so support cases can identify the exact running build.
@@ -74,7 +77,6 @@ Game instructions, descriptions, and result messages use concise language and re
 
 ## Hidden / Incubating Games
 
-- Mini-Kreuzwort is available only under `__DEV__`: it uses automatically generated offline grids and AI-assisted clues from Open Crossword Bank. A correctly filled grid completes automatically. It is excluded from Tageskniffe and requires clue-quality and licensing review before release.
 - Doppel remains in code, tests, routing, and existing stats support, but is hidden from Home and excluded from Tageskniffe until its curated puzzle pool is strong enough for launch.
 
 ## Maintenance Rule

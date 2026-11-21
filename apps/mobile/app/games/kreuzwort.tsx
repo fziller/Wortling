@@ -1,4 +1,4 @@
-import { Redirect, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
@@ -7,6 +7,7 @@ import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTimin
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
 import { ConfirmModal } from "@/components/ConfirmModal";
+import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
 import { HelpModal } from "@/components/HelpModal";
 import { SmallGameAction } from "@/components/SmallGameAction";
@@ -14,7 +15,9 @@ import { getBerlinDateKey } from "@/daily/date";
 import { tokens } from "@/design/tokens";
 import { solved, wordCells, writeCell, type CrosswordCells, type CrosswordPuzzle } from "@/games/kreuzwort/engine";
 import { crosswordPuzzles } from "@/games/kreuzwort/generated/puzzles";
+import { buildSimpleShareText } from "@/games/share/grid";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
+import { useActiveTimer } from "@/hooks/useActiveTimer";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
 import { useHintWallet } from "@/hints/useHintWallet";
 import { loadProgress, saveProgress } from "@/storage/progress";
@@ -26,7 +29,6 @@ const pick = () => crosswordPuzzles[Math.floor(Math.random() * crosswordPuzzles.
 const initial = (puzzle: CrosswordPuzzle): State => ({ puzzleId: puzzle.id, cells: {}, status: "playing", attempts: 0 });
 
 export default function CrosswordRoute() {
-  if (!__DEV__) return <Redirect href="/" />;
   return <CrosswordScreen />;
 }
 
@@ -57,7 +59,9 @@ function CrosswordScreen() {
   const [cursor, setCursor] = useState(0);
   const [message, setMessage] = useState("");
   const [confirm, setConfirm] = useState(false);
-  const startTime = useRef(Date.now());
+  const [resultVisible, setResultVisible] = useState(false);
+  const [finishedAt, setFinishedAt] = useState<number | null>(null);
+  const { elapsedSeconds, reset: resetTimer } = useActiveTimer(state.status === "playing", finishedAt);
   const hintPending = useRef(false);
   const finishedPuzzle = useRef<string | null>(null);
   const help = useFirstGameHelp({ enabled: loaded && state.status === "playing", gameId: GAME_ID, onAutomaticOpen: () => captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "automatic" }) });
@@ -102,10 +106,19 @@ function CrosswordScreen() {
   }
   function finish(outcome: "won" | "revealed", cells: CrosswordCells, attempts: number) {
     finishedPuzzle.current = puzzle.id;
+    stats.recordEvent("round_finished", {
+      wordCount: puzzle.words.length,
+      filledCellCount: Object.values(state.cells).filter(Boolean).length,
+      correctWordCount: puzzle.words.filter((word) => wordCells(word).every((key, index) => state.cells[key] === word.word[index])).length,
+      checks: attempts,
+      revealed: outcome === "revealed",
+    });
     stats.finish(outcome);
     setState((previous) => ({ ...previous, cells, status: outcome, attempts }));
+    setFinishedAt(Date.now());
+    setResultVisible(true);
     if (outcome === "won") void wallet.onWin().catch(() => {});
-    captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: Date.now() - startTime.current, attempts, outcome, success: outcome === "won" });
+    captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts, outcome, success: outcome === "won" });
     setMessage(outcome === "won" ? "Geschafft! Das Rätsel ist gelöst." : "Die Lösung wird angezeigt.");
   }
   useEffect(() => {
@@ -134,11 +147,17 @@ function CrosswordScreen() {
   }
   async function hint() {
     const index = activeCells.findIndex((key, i) => state.cells[key] !== activeWord.word[i]);
-    if (!loaded || index < 0 || state.status !== "playing" || hintPending.current) return;
+    if (!loaded || state.status !== "playing" || hintPending.current) return;
+    if (index < 0) {
+      captureEvent(posthog, "hint_unavailable", { gameId: GAME_ID, dateKey, reason: "no_hint_available" });
+      setMessage("Für dieses Wort ist kein Hinweis verfügbar.");
+      return;
+    }
     hintPending.current = true;
     const policy = getHintPolicy();
     try {
       if (policy === "ads" ? !await requestAdHint() : !await wallet.tryConsume()) {
+        captureEvent(posthog, "hint_unavailable", { gameId: GAME_ID, dateKey, reason: policy === "ads" ? "ad_unavailable" : "wallet_empty" });
         setMessage("Kein Hinweis verfügbar.");
         return;
       }
@@ -165,11 +184,12 @@ function CrosswordScreen() {
     const choices = crosswordPuzzles.filter((item) => item.id !== puzzle.id);
     const nextPuzzle = choices[Math.floor(Math.random() * choices.length)] as CrosswordPuzzle;
     finishedPuzzle.current = null;
-    setPuzzle(nextPuzzle); setState(initial(nextPuzzle)); setSelectedWord(0); setCursor(0); setMessage(""); startTime.current = Date.now();
+    setResultVisible(false); setFinishedAt(null); resetTimer();
+    setPuzzle(nextPuzzle); setState(initial(nextPuzzle)); setSelectedWord(0); setCursor(0); setMessage("");
   }
 
   return <>
-    <GameScreenFrame title="Mini-Kreuzwort" subtitle="Entwicklungsversion" onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
+    <GameScreenFrame title="Mini-Kreuzwort" onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
       actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}
       keyboard={{ disabled: !loaded || state.status !== "playing", onLetter: letter, onBackspace: backspace, onSubmit: submit }}>
       <View style={styles.content}>
@@ -194,6 +214,23 @@ function CrosswordScreen() {
     </GameScreenFrame>
     <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus. Tippe ein Feld an oder wechsle zwischen den Hinweisen.", "Überschneidungen teilen sich einen Buchstaben. Das Rätsel endet automatisch, sobald alle Buchstaben stimmen."]} onClose={help.close} />
     <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
+    <GameResultModal
+      visible={resultVisible}
+      title="Mini-Kreuzwort"
+      gameId={GAME_ID}
+      dateKey={dateKey}
+      outcome={state.status}
+      success={state.status === "won"}
+      message={state.status === "won" ? "Du hast das Kreuzworträtsel gelöst." : "Die Lösung wurde aufgedeckt."}
+      stats={[{ label: "Wörter", value: puzzle.words.length }, { label: "Geprüft", value: state.attempts }]}
+      actionLabel="Neues Rätsel"
+      onHome={() => { setResultVisible(false); router.replace("/"); }}
+      onNext={next}
+      onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })}
+      onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })}
+      onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })}
+      shareText={buildSimpleShareText("Mini-Kreuzwort", dateKey, state.status, `${puzzle.words.length} Wörter`)}
+    />
   </>;
 }
 

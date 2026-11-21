@@ -10,6 +10,7 @@ import { computeWordStats, type WordStats } from "./engine/words";
 import { computeAnagrammStats, type AnagrammStats } from "./engine/anagramm";
 import { computeSilbenmixStats, type SilbenmixStats } from "./engine/silbenmix";
 import { computeWortkastenStats, type WortkastenStats } from "./engine/wortkasten";
+import { computeKreuzwortStats } from "./engine/kreuzwort";
 import { getAllSessions, getGameEventData, getGameGuessData, getRecentSessions, getValidWordGuesses } from "./repository";
 import type { GameSessionRow } from "./types";
 import { computePersonalBests, type PersonalBestSummary } from "./personalBest";
@@ -26,6 +27,7 @@ export type FreeStats = {
   anagramm: AnagrammStats;
   silbenmix: SilbenmixStats;
   wortkasten: WortkastenStats;
+  kreuzwort: ReturnType<typeof computeKreuzwortStats>;
   recent: GameSessionRow[];
 };
 
@@ -44,6 +46,7 @@ export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<Free
     anagramm: computeAnagrammStats(sessions),
     silbenmix: computeSilbenmixStats(sessions, silbenmixGuesses),
     wortkasten: computeWortkastenStats(sessions, wortkastenEvents),
+    kreuzwort: computeKreuzwortStats(sessions),
     recent,
   };
 }

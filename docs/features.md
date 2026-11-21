@@ -35,13 +35,14 @@ Home features the Tageskniffe above compact game previews. Statistics highlight 
 | **Silbenmix** | New rounds use three words / 10–12 syllables (35%), four / 12–15 (35%), or five / 15–18 (30%). Word lengths always vary; four- and five-word mixes include at least one word with four or more syllables. | Drag or tap mixed syllables into a word row, reorder them there, then check the word. Dragging a selected syllable back into the pool removes it. Correct words consume their tiles; complete every word to win. Start-syllable and pair hints mark tiles, while a word hint reveals one missing word and still lets the remaining words continue. |
 | **Wortleiter** | Familiar four-letter start/target pairs with at least three different letter positions and a true shortest path of three to six steps. | Change exactly one letter per accepted German word until reaching the target. A word cannot repeat in the same ladder; detours are allowed without a move limit. The same accepted dictionary determines valid moves, hints, and the shortest route. At round end, compare the played ladder (or a revealed continuation) with one optimal route. |
 | **Wortcode** | Five letters / 7 guesses / easy, six / 8 / medium, seven / 9 / hard. | Mastermind-style counts show exact matches, letters found in another position, and absent letters, without revealing their positions. Fully absent or fully misplaced guesses are marked automatically; players can add manual letter notes. |
+| **Mini-Kreuzwort** | Automatically generated grids with four or five intersecting words. Not included in Tageskniffe. | Select cells or navigate clues and fill the grid. A correct grid completes automatically. Check a word, reveal a letter with a hint, or reveal the full solution. |
 | **Doppel** *(currently hidden from Home)* | Curated compound-word puzzles; all current entries are easy. | Find a middle word that forms a valid compound with both shown sides, for example KINDER + SPIEL + PLATZ. Hints unlock length, first letter, then a definition. |
 
 Game instructions and result messages use concise language and reflect the configured attempt limits.
 
 ## Hints and round outcomes
 
-- Development builds include an experimental Mini-Kreuzwort: fill crossed words from hints, check words, reveal a letter with a global hint, and resume an unfinished round. The round ends automatically when every letter is correct. Its grids are generated automatically from Open Crossword Bank data and are excluded from Tageskniffe. It is not available in production.
+- Mini-Kreuzwort grids use AI-assisted clues from Open Crossword Bank and are generated ahead of time. An unfinished grid is restored when the game is reopened. Its rounds and checks are recorded locally.
 
 - A new installation starts with **three hints**. Hints are global across games and regenerate one every 30 minutes until the balance reaches three. Development and Preview builds can select a shorter debug-only interval; Production always uses 30 minutes.
 - Hint behavior is game-specific: most word games reveal a target-letter placeholder; Anagramm locks one correct unresolved position in the same green Worttreffer-style input tile and keeps it there across further attempts; Galgenwort reveals a correct letter; Wortleiter finds a next step from the current position without reusing played words (and does not spend a hint if no path exists); Wabenwort reveals a missing word; Silbenmix marks a start syllable or adjacent pair, or reveals one missing word; Doppel reveals its staged clues.
@@ -60,7 +61,7 @@ Game instructions and result messages use concise language and reflect the confi
 ## Onboarding, help, and feedback
 
 - First-run onboarding explains the Tageskniffe loop.
-- Home can show one dismissible news banner after onboarding. `Mehr erfahren` opens details without dismissing the banner; a later announcement with a new ID can appear after dismissal. The current announcement explains personal bests.
+- Home can show one dismissible news banner after onboarding. `Mehr erfahren` opens details without dismissing the banner; a later announcement with a new ID can appear after dismissal. The current announcement introduces Mini-Kreuzwort.
 - Each game opens its rules modal once for players with no local history in that game. The help button in every game header remains available afterwards.
 - After a visible game result, Wortkniff asks once in its own modal whether players enjoy the app and want to rate it. If the reminder offer is shown first, the review prompt waits for a later result. The response is saved locally, including `Nein, danke`, so the result prompt appears only once. An accepted request tries the native review UI and falls back to the store review page when native review is unavailable. Settings always offers `App bewerten`, which directly opens the App Store or Play Store review page.
 - Result screens support spoiler-safe sharing and lightweight difficulty feedback.
