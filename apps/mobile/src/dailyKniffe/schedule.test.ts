@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import { getScheduledDailyKniff, getScheduledDailyPuzzle, getScheduledDailyKniffDates } from "./schedule";
+import { dailyKniffSchedule } from "./generatedSchedule";
 
 describe("Daily Kniff schedule", () => {
+  it("preserves the published schedule through 2026-11-21", async () => {
+    const entries = Object.entries(dailyKniffSchedule)
+      .filter(([date]) => date <= "2026-11-21")
+      .sort(([a], [b]) => a.localeCompare(b));
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(entries)));
+    const digest = Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    expect(entries).toHaveLength(31);
+    expect(digest).toBe("6b89cc063eb0407cb9a5b5b86f74c6b3c8f31abfefd31c8991832752958ef1c7");
+  });
   it("has a stable, three-puzzle bundle for the launch day", () => {
     const bundle = getScheduledDailyKniff("2026-10-22");
 

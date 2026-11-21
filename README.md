@@ -94,6 +94,8 @@ yarn content:generate
 
 `scripts/data/word-review-overrides.tsv` is the checked-in source of manual decisions. `keep-target` permits a word as a solution and guess, `keep-allowed` permits guesses only, and `block` always removes it. Manual decisions override automatic classification. The generated `rejected-english.tsv` and `needs-review.tsv` reports are ignored by Git; do not edit them as source data.
 
+Generated game content is checked in. Run `yarn content:generate` explicitly after changing content inputs, review the generated changes, and commit them together. Builds and OTA updates use the existing generated files and do not regenerate them. Existing Daily Kniffe through the current Berlin date must never change; future entries may change deliberately.
+
 #### Decide a word
 
 Open the generated reports after `yarn words:review:generate`:

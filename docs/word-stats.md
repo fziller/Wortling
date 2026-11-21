@@ -1,13 +1,13 @@
 # Wort-Statistik
 
 > Auto-generated — `yarn words:stats` (oder `yarn content:generate` regeneriert Bio + Core). Quelle: `src/games/**/generated/*.ts` + `src/games/packs/bio/generated/bioTargets.ts`.
-> Letztes Update: 2026-11-05 · Core via DWDS + LanguageTool POS + SUBTLEX-DE Zipf und Englisch-Review, Bio ohne Zipf (alle validen Shapes).
+> Letztes Update: 2026-11-11 · Core via DWDS + LanguageTool POS + SUBTLEX-DE Zipf und Englisch-Review, Bio ohne Zipf (alle validen Shapes).
 
 ## Überblick
 
 | Kategorie | Wörter | Hinweis |
 |---|---|---|
-| Core allowed (alle ratebaren, 4–7) | 45791 | `allowedGuesses` — immer vollständig, auch Bio ist hier drin (Union) |
+| Core allowed (alle ratebaren, 4–7) | 45793 | `allowedGuesses` — immer vollständig, auch Bio ist hier drin (Union) |
 | Core klassisch Targets (Zipf ≥ Threshold, base only) | 2464 | `targetWords` — was ohne Pack als Lösung kommt |
 | Bio Targets (4–7, ohne Zipf) | 76 | `bioTargetWordsByLength` — nur wenn Pack aktiviert |
 
@@ -18,8 +18,8 @@
 | Länge | allowed | klassisch | erweitert | hart | easy | medium | hard | unknown |
 |---|---|---|---|---|---|---|---|
 | 4 | 2366 | 583 | 634 | 991 | 569 | 553 | 215 | 1029 |
-| 5 | 6264 | 530 | 630 | 1504 | 921 | 1219 | 458 | 3666 |
-| 6 | 13421 | 653 | 878 | 2322 | 1157 | 1940 | 835 | 9489 |
+| 5 | 6265 | 530 | 630 | 1504 | 921 | 1219 | 458 | 3667 |
+| 6 | 13422 | 653 | 878 | 2322 | 1157 | 1940 | 835 | 9490 |
 | 7 | 23740 | 698 | 968 | 2957 | 960 | 2238 | 1143 | 19399 |
 
 * Thresholds: 4→2.2, 5–7→2.9 (`wordConfig.ts:WORD_THRESHOLDS_BY_LENGTH`), Tiers: easy ≥3.8, medium ≥2.9, hard ≥2.2. `klassisch=base∩≥thr`, `erweitert=base+plural+verb-finite∩≥thr`, `hart=alle∖genitive∩≥2.2`.*
@@ -29,8 +29,8 @@
 | Länge | base | plural | verb-finite | partizip | konjunktiv | imperativ | adj-flex | genitive |
 |---|---|---|---|---|---|---|---|---|
 | 4 | 1080 | 0 | 77 | 0 | 108 | 544 | 22 | 535 |
-| 5 | 2264 | 35 | 303 | 10 | 859 | 809 | 137 | 1847 |
-| 6 | 4307 | 240 | 1075 | 287 | 2876 | 815 | 410 | 3411 |
+| 5 | 2265 | 35 | 303 | 10 | 859 | 809 | 137 | 1847 |
+| 6 | 4308 | 240 | 1075 | 287 | 2876 | 815 | 410 | 3411 |
 | 7 | 7364 | 572 | 1892 | 1486 | 5720 | 981 | 969 | 4756 |
 
 * Genitive nie Target, aber in allowed für Wortleiter-Graph. *

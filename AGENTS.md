@@ -51,7 +51,7 @@ Wortkniff is an Expo + React Native + TypeScript mobile app for German daily wor
 - **Word-data performance review:** before handoff, inspect every changed game screen's import graph for word-data work. Flag any module-level `new Set`, array spread/merge, `filter`, `sort`, `localeCompare`, or full-dictionary scan that runs when the screen opens. Move it to a generation script unless its input is demonstrably small and document why.
 - **Cold-open acceptance:** for any game that changes word data, puzzle selection, or validation, cold-open the game once on an available simulator after a Metro reload. The screen must become interactive promptly; a loading stall is a release blocker. State the device result in the handoff; if no device exists, report that explicitly.
 - Generated word files must not be edited by hand; change the import script or curated target lists instead.
-- New game word-import or content-generation scripts must be wired into `apps/mobile/package.json` via `content:generate`, so app builds and OTA updates refresh generated game data automatically.
+- New game word-import or content-generation scripts must be wired into `apps/mobile/package.json` via `content:generate`. Generate and commit content explicitly when inputs change; builds and OTA updates use the committed generated files without regenerating them.
 - When word data or rank order changes in a way that affects daily selection or saved progress, bump the affected content version.
 
 ## Statistics

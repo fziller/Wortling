@@ -6,10 +6,18 @@ const root = resolve(import.meta.dirname, "..");
 const startDate = process.env.DAILY_KNIFFE_START ?? "2026-10-22";
 const years = 3;
 const output = resolve(root, "src/dailyKniffe/generatedSchedule.ts");
-const publishedThrough = process.env.DAILY_KNIFFE_PUBLISHED_THROUGH ?? "2026-10-25";
+const legacyPublishedThrough = "2026-10-25";
+const today = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Berlin",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+const requestedPublishedThrough = process.env.DAILY_KNIFFE_PUBLISHED_THROUGH ?? today;
+const publishedThrough = requestedPublishedThrough > today ? requestedPublishedThrough : today;
 
 function readPublishedSchedule() {
-  if (!existsSync(output)) return {};
+  if (!existsSync(output)) throw new Error("Cannot preserve published Daily Kniffe: schedule file is missing.");
   const source = readFileSync(output, "utf8");
   const match = source.match(/export const dailyKniffSchedule = (\{[\s\S]*\}) as const satisfies/u);
   if (!match) throw new Error("Cannot preserve the existing Daily Kniff schedule; generated file format changed.");
@@ -63,10 +71,12 @@ const roles = [
   [7, 5, 6],
 ];
 const difficulties = { 5: "easy", 6: "medium", 7: "hard" };
-const rows = process.env.DAILY_KNIFFE_REBUILD === "1" ? {} : readPublishedSchedule();
+if (process.env.DAILY_KNIFFE_REBUILD === "1") {
+  throw new Error("Rebuilding the Daily Kniffe schedule is disabled to protect published puzzles.");
+}
+const rows = readPublishedSchedule();
 
-// v1 has been published through this date. Keep those entries byte-for-byte
-// stable; future v1 placeholders are replaced once by the v2 rotation.
+// Preserve every existing entry through today; only future placeholders may change.
 for (const [key, row] of Object.entries(rows)) {
   if (key > publishedThrough && row.scheduleVersion === 1) delete rows[key];
 }
@@ -95,7 +105,7 @@ for (let cursor = new Date(start), day = 0; cursor <= end; cursor.setUTCDate(cur
   // Published dates and generated v2 dates are immutable.
   if (rows[key]) continue;
   const lengths = roles[day % roles.length];
-  const games = key <= publishedThrough
+  const games = key <= legacyPublishedThrough
     ? ["worttreffer", "formwort", "wortcode"]
     : gameRotations[day % gameRotations.length];
   const puzzles = games.map((gameId, index) => {
@@ -114,14 +124,14 @@ for (let cursor = new Date(start), day = 0; cursor <= end; cursor.setUTCDate(cur
     recentAnswersByGame.set(gameId, [...recent, answer].slice(-cooldownDays));
     return {
       gameId,
-      puzzleId: `daily-v${key <= publishedThrough ? 1 : 2}:${key}:${gameId}`,
+      puzzleId: `daily-v${key <= legacyPublishedThrough ? 1 : 2}:${key}:${gameId}`,
       answer,
       wordLength,
       difficulty: difficulties[wordLength],
       contentVersion: gameId === "worttreffer" ? 8 : gameId === "anagramm" ? 6 : 7,
     };
   });
-  rows[key] = { dateKey: key, scheduleVersion: key <= publishedThrough ? 1 : 2, puzzles };
+  rows[key] = { dateKey: key, scheduleVersion: key <= legacyPublishedThrough ? 1 : 2, puzzles };
 }
 
 writeFileSync(

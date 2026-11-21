@@ -72,7 +72,7 @@ Key principle: **word import/generation is build-time only; gameplay is runtime 
 - **Morphology buckets** (`WORD_BUCKETS`): `klassisch` = base forms only; `erweitert` adds plurals + finite verbs; `hart` adds participles, conjunctives, imperatives, adjective inflections. Genitives are never targets (but stay guessable, needed for the Wortleiter graph). User picks the preset in Settings.
 - **Domain packs:** `PACKS` in `wordConfig.ts` (currently `bio` = Biologie, 76 targets across 4–7, no Zipf filter). `allowedGuesses` is always the **union of all packs** (guessing never blocked); only target selection is pack-gated. Pipeline is modular (`scripts/pipeline/shared.mjs` + `scripts/sources/*.mjs` adapters); a new pack = 1 adapter + 1 TSV + 1 `PACKS` entry. Packs are premium-gateable (`src/premium/packsAccess.ts`) but the Settings UI currently shows them as coming-soon.
 - **Special pools:** Wortschmelze 8-letter merges and Wortleiter ladder candidates are pre-generated scripts into checked-in files.
-- **Regeneration:** `yarn content:generate` (runs on every build incl. OTA) = word imports + bio + Wortleiter + Wortschmelze + `docs/word-stats.md` (auto counts per length/tier/bucket/pack). Scale today: ~47.6k allowed guesses, ~2.7k classic targets (see `docs/word-stats.md`).
+- **Regeneration:** Run `yarn content:generate` explicitly when content inputs change and commit the generated files. Builds and OTA updates use the existing generated content without regenerating it.
 
 ## 6. Theming and design language
 
@@ -88,7 +88,7 @@ Single light theme, centralized in `src/design/tokens.ts` (no dark mode today):
 
 - **Stack:** Expo SDK 57 + React Native 0.86 + React 19 + TypeScript; `expo-router` (file-based routing in `app/`), Reanimated, Gesture Handler, Safe Area Context, Screens; dev builds via `expo-dev-client` (not Expo Go).
 - **Storage:** AsyncStorage (progress, settings, onboarding/news flags, hint wallet) + `expo-sqlite` (stats raw data). No backend, no accounts, no gameplay network calls.
-- **Services:** Sentry (`@sentry/react-native`, source maps uploaded on EAS production builds) + PostHog (`posthog-react-native`, content-free events) — both wrapped try-catch/no-op. `expo-notifications` (daily + evening reminders, badge), `expo-updates` (OTA; `content:generate` runs before builds/updates so word data refreshes), `expo-sharing` + `view-shot` (share cards), `expo-haptics`, `expo-localization` (Berlin-day logic).
+- **Services:** Sentry (`@sentry/react-native`, source maps uploaded on EAS production builds) + PostHog (`posthog-react-native`, content-free events) — both wrapped try-catch/no-op. `expo-notifications` (daily + evening reminders, badge), `expo-updates` (OTA using generated content already in the project), `expo-sharing` + `view-shot` (share cards), `expo-haptics`, `expo-localization` (Berlin-day logic).
 - **Config:** secrets via `EXPO_PUBLIC_` env + `dotenvx`; never hardcoded. App variants: development/production.
 - **Quality gates** (from `apps/mobile`): `yarn typecheck`, `npx expo-doctor`, `yarn expo install --check`, `yarn test` (vitest; engines have `.test.ts` files). Do not auto-update dependencies to satisfy hygiene checks — report mismatches instead.
 - **Conventions for contributors:** game logic = pure TS functions under `src/games`; screens only render + dispatch; stats via central recorder only; files ~300 lines (soft); keep `docs/product-overview.md` updated on game/rule/feature changes; dependencies only change on explicit request or genuine need.

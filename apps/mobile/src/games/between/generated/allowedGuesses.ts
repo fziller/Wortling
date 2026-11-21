@@ -238,6 +238,7 @@ export const generatedAllowedGuesses = [
   "anbei",
   "anbot",
   "änder",
+  "andin",
   "aneck",
   "aness",
   "anfeg",

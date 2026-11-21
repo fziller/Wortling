@@ -77649,6 +77649,12 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
+    "word": "wurzen",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "würzen",
     "zipf": 2.71,
     "tier": "hard",

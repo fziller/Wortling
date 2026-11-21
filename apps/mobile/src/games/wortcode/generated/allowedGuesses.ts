@@ -12943,6 +12943,7 @@ export const generatedAllowedGuesses = [
   "würste",
   "würstl",
   "wurzel",
+  "wurzen",
   "würzen",
   "würzet",
   "würzig",

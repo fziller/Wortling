@@ -1419,6 +1419,12 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
+    "word": "andin",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "aneck",
     "zipf": 1,
     "tier": "unknown",
