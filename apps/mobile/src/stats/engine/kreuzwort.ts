@@ -2,7 +2,7 @@ import type { GameSessionRow } from "../types";
 
 export function computeKreuzwortStats(sessions: readonly GameSessionRow[]) {
   const rounds = sessions.filter((session) => session.gameId === "kreuzwort");
-  const decided = rounds.filter((session) => session.outcome === "won" || session.outcome === "revealed");
+  const decided = rounds.filter((session) => session.outcome === "won" || session.outcome === "lost" || session.outcome === "revealed");
   const average = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 
   return {

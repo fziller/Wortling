@@ -24,7 +24,7 @@ import { loadProgress, saveProgress } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
 
 const GAME_ID = "kreuzwort";
-type State = { puzzleId: string; cells: CrosswordCells; status: "playing" | "won" | "revealed"; attempts: number };
+type State = { puzzleId: string; cells: CrosswordCells; status: "playing" | "won" | "revealed"; attempts: number; wrongChecks?: number; overtime?: boolean; lossAttemptCount?: number };
 const pick = () => crosswordPuzzles[Math.floor(Math.random() * crosswordPuzzles.length)] as CrosswordPuzzle;
 const initial = (puzzle: CrosswordPuzzle): State => ({ puzzleId: puzzle.id, cells: {}, status: "playing", attempts: 0 });
 
@@ -76,7 +76,10 @@ function CrosswordScreen() {
   useEffect(() => {
     captureEvent(posthog, "screen_viewed", { screen: GAME_ID, params: { dateKey } });
     loadProgress<State>(GAME_ID, dateKey).then((saved) => {
-      const restored = crosswordPuzzles.find((item) => item.id === saved?.puzzleId);
+      const savedPuzzle = saved?.puzzle as CrosswordPuzzle | undefined;
+      const restored = savedPuzzle?.id === saved?.puzzleId && Array.isArray(savedPuzzle?.words) && savedPuzzle.words.length > 0
+        ? savedPuzzle
+        : crosswordPuzzles.find((item) => item.id === saved?.puzzleId);
       if (restored && saved?.status === "playing" && saved.state?.puzzleId === restored.id) {
         setPuzzle(restored);
         setState(saved.state);
@@ -87,7 +90,9 @@ function CrosswordScreen() {
 
   useEffect(() => {
     if (!loaded) return;
-    void saveProgress({ gameId: GAME_ID, dateKey, puzzleId: puzzle.id, puzzleVersion: puzzle.version, puzzle, status: state.status, draft: Object.values(state.cells), state });
+    void saveProgress({ gameId: GAME_ID, dateKey, puzzleId: puzzle.id, puzzleVersion: puzzle.version, puzzle, status: state.status, draft: Object.values(state.cells), state,
+      officialOutcome: state.overtime ? "lost" : undefined, continuedAfterLoss: state.overtime, officialLossAttemptCount: state.lossAttemptCount,
+      solvedAfterLoss: state.overtime && state.status === "won", postLossCompletion: state.overtime && state.status !== "playing" ? (state.status === "won" ? "solved" : "revealed") : undefined });
   }, [dateKey, loaded, puzzle, state]);
 
   function start() {
@@ -109,20 +114,22 @@ function CrosswordScreen() {
   }
   function finish(outcome: "won" | "revealed", cells: CrosswordCells, attempts: number) {
     finishedPuzzle.current = puzzle.id;
-    stats.recordEvent("round_finished", {
+    if (!state.overtime) stats.recordEvent("round_finished", {
       wordCount: puzzle.words.length,
       filledCellCount: Object.values(state.cells).filter(Boolean).length,
       correctWordCount: puzzle.words.filter((word) => wordCells(word).every((key, index) => state.cells[key] === word.word[index])).length,
       checks: attempts,
       revealed: outcome === "revealed",
     });
-    stats.finish(outcome);
+    if (state.overtime) stats.finishAfterLoss(outcome === "won" ? "solved" : "revealed");
+    else stats.finish(outcome);
     setState((previous) => ({ ...previous, cells, status: outcome, attempts }));
     setFinishedAt(Date.now());
     setResultVisible(true);
-    if (outcome === "won") void wallet.onWin().catch(() => {});
-    captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts, outcome, success: outcome === "won" });
-    setMessage(outcome === "won" ? "Geschafft! Das Rätsel ist gelöst." : "Die Lösung wird angezeigt.");
+    if (outcome === "won" && !state.overtime) void wallet.onWin().catch(() => {});
+    if (state.overtime && outcome === "won") captureEvent(posthog, "game_solved_after_loss", { gameId: GAME_ID, dateKey, attempts });
+    if (!state.overtime) captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts, outcome, success: outcome === "won" });
+    setMessage(outcome === "won" ? state.overtime ? "Gelöst nach der Niederlage." : "Geschafft! Das Rätsel ist gelöst." : "Die Lösung wird angezeigt.");
   }
   useEffect(() => {
     if (!loaded || state.status !== "playing" || finishedPuzzle.current === puzzle.id || !solved(puzzle, state.cells)) return;
@@ -137,8 +144,16 @@ function CrosswordScreen() {
     const attempts = state.attempts + 1;
     if (guess !== activeWord.word) {
       stats.recordRejectedGuess("Das Wort stimmt noch nicht.", guess, { wordIndex: selectedWord });
-      setState((previous) => ({ ...previous, attempts }));
-      setMessage("Das Wort stimmt noch nicht.");
+      const wrongChecks = (state.wrongChecks ?? 0) + 1;
+      const lost = !state.overtime && wrongChecks >= 5;
+      if (lost) {
+        stats.finish("lost");
+        stats.continueAfterLoss(attempts);
+        captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts, outcome: "lost", success: false });
+        captureEvent(posthog, "game_continued_after_loss", { gameId: GAME_ID, dateKey, attempts });
+      }
+      setState((previous) => ({ ...previous, attempts, wrongChecks, overtime: previous.overtime || lost, lossAttemptCount: lost ? attempts : previous.lossAttemptCount }));
+      setMessage(lost ? "Fünf Fehler. Die Runde ist verloren, du kannst unbegrenzt weiterknobeln." : "Das Wort stimmt noch nicht.");
       return;
     }
     stats.recordAcceptedGuess(guess, { wordIndex: selectedWord });
@@ -193,7 +208,7 @@ function CrosswordScreen() {
   }
 
   return <>
-    <GameScreenFrame title="Mini-Kreuzwort" onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
+    <GameScreenFrame title="Mini-Kreuzwort" progressLabel={state.overtime ? "Weiterraten · Runde verloren" : `${state.wrongChecks ?? 0}/5 Fehler`} onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
       actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}
       keyboard={{ disabled: !loaded || state.status !== "playing", onLetter: letter, onBackspace: backspace, onSubmit: submit }}>
       <View style={styles.content}>
@@ -221,25 +236,25 @@ function CrosswordScreen() {
         {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
       </View>
     </GameScreenFrame>
-    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus. Tippe ein Feld an oder wechsle zwischen den Hinweisen.", "Überschneidungen teilen sich einen Buchstaben. Das Rätsel endet automatisch, sobald alle Buchstaben stimmen."]} onClose={help.close} />
+    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus. Tippe ein Feld an oder wechsle zwischen den Hinweisen.", "Fünf falsch geprüfte vollständige Wörter verlieren die Runde. Danach kannst du unbegrenzt weiterraten."]} onClose={help.close} />
     <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
     <GameResultModal
       visible={resultVisible}
       title="Mini-Kreuzwort"
       gameId={GAME_ID}
       dateKey={dateKey}
-      outcome={state.status}
-      success={state.status === "won"}
-      message={state.status === "won" ? "Du hast das Kreuzworträtsel gelöst." : "Die Lösung wurde aufgedeckt."}
+      outcome={state.overtime ? "lost" : state.status}
+      success={state.status === "won" && !state.overtime}
+      message={state.status === "won" ? state.overtime ? "Nach der Niederlage gelöst." : "Du hast das Kreuzworträtsel gelöst." : "Die Lösung wurde aufgedeckt."}
       stats={[{ label: "Wörter", value: puzzle.words.length }, { label: "Geprüft", value: state.attempts }]}
       actionLabel="Neues Rätsel"
       secondaryLabel="Gitter ansehen"
       onHome={() => setResultVisible(false)}
       onNext={next}
-      onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })}
-      onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })}
-      onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })}
-      shareText={buildSimpleShareText("Mini-Kreuzwort", dateKey, state.status, `${puzzle.words.length} Wörter`)}
+      onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.overtime ? "lost" : state.status, success: state.status === "won" && !state.overtime })}
+      onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.overtime ? "lost" : state.status })}
+      onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.overtime ? "lost" : state.status })}
+      shareText={buildSimpleShareText("Mini-Kreuzwort", dateKey, state.overtime ? "lost" : state.status, `${puzzle.words.length} Wörter`)}
     />
   </>;
 }
