@@ -1,0 +1,201 @@
+import { Redirect, useRouter } from "expo-router";
+import { usePostHog } from "posthog-react-native";
+import { useEffect, useRef, useState } from "react";
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+
+import { captureEvent } from "@/analytics/events";
+import { useGameStarted } from "@/analytics/useGameStarted";
+import { ConfirmModal } from "@/components/ConfirmModal";
+import { GameScreenFrame } from "@/components/GameScreenFrame";
+import { HelpModal } from "@/components/HelpModal";
+import { SmallGameAction } from "@/components/SmallGameAction";
+import { getBerlinDateKey } from "@/daily/date";
+import { tokens } from "@/design/tokens";
+import { solved, wordCells, writeCell, type CrosswordCells, type CrosswordPuzzle } from "@/games/kreuzwort/engine";
+import { crosswordPuzzles } from "@/games/kreuzwort/generated/puzzles";
+import { useFirstGameHelp } from "@/games/useFirstGameHelp";
+import { getHintPolicy, requestAdHint } from "@/hints/policy";
+import { useHintWallet } from "@/hints/useHintWallet";
+import { loadProgress, saveProgress } from "@/storage/progress";
+import { useGameRecorder } from "@/stats/recorder";
+
+const GAME_ID = "kreuzwort";
+type State = { puzzleId: string; cells: CrosswordCells; status: "playing" | "won" | "revealed"; attempts: number };
+const pick = () => crosswordPuzzles[Math.floor(Math.random() * crosswordPuzzles.length)] as CrosswordPuzzle;
+const initial = (puzzle: CrosswordPuzzle): State => ({ puzzleId: puzzle.id, cells: {}, status: "playing", attempts: 0 });
+
+export default function CrosswordRoute() {
+  if (!__DEV__) return <Redirect href="/" />;
+  return <CrosswordScreen />;
+}
+
+function Cell({ value, active, selected, size, onPress, label }: { value: string; active: boolean; selected: boolean; size: number; onPress: () => void; label: string }) {
+  const progress = useSharedValue(selected ? 1 : 0);
+  useEffect(() => { progress.value = withTiming(selected ? 1 : 0, { duration: 200 }); }, [progress, selected]);
+  const animatedStyle = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(progress.value, [0, 1], [active ? "#e8e1d5" : "#ffffff", "#eed798"]),
+  }));
+  return <Pressable accessibilityLabel={label} accessibilityRole="button" onPress={onPress}>
+    <Animated.View style={[styles.cell, { width: size, height: size }, animatedStyle]}><Text style={[styles.letter, { fontSize: Math.min(22, size * 0.52) }]}>{value}</Text></Animated.View>
+  </Pressable>;
+}
+
+function CrosswordScreen() {
+  const router = useRouter();
+  const posthog = usePostHog();
+  const stats = useGameRecorder();
+  const wallet = useHintWallet();
+  const dateKey = getBerlinDateKey();
+  const started = useGameStarted(posthog, GAME_ID, dateKey);
+  const { width } = useWindowDimensions();
+  const [height, setHeight] = useState(400);
+  const [puzzle, setPuzzle] = useState<CrosswordPuzzle>(pick);
+  const [state, setState] = useState<State>(() => initial(puzzle));
+  const [loaded, setLoaded] = useState(false);
+  const [selectedWord, setSelectedWord] = useState(0);
+  const [cursor, setCursor] = useState(0);
+  const [message, setMessage] = useState("");
+  const [confirm, setConfirm] = useState(false);
+  const startTime = useRef(Date.now());
+  const hintPending = useRef(false);
+  const help = useFirstGameHelp({ enabled: loaded && state.status === "playing", gameId: GAME_ID, onAutomaticOpen: () => captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "automatic" }) });
+  const activeWord = puzzle.words[selectedWord] ?? puzzle.words[0]!;
+  const activeCells = wordCells(activeWord);
+  const boardCells = new Set(puzzle.words.flatMap(wordCells));
+  const cellSize = Math.max(20, Math.floor(Math.min((width - 40) / puzzle.cols, Math.max(140, height - 100) / puzzle.rows, 44)));
+
+  useEffect(() => {
+    captureEvent(posthog, "screen_viewed", { screen: GAME_ID, params: { dateKey } });
+    loadProgress<State>(GAME_ID, dateKey).then((saved) => {
+      const restored = crosswordPuzzles.find((item) => item.id === saved?.puzzleId);
+      if (restored && saved?.status === "playing" && saved.state?.puzzleId === restored.id) {
+        setPuzzle(restored);
+        setState(saved.state);
+      }
+      setLoaded(true);
+    });
+  }, [dateKey, posthog]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    void saveProgress({ gameId: GAME_ID, dateKey, puzzleId: puzzle.id, puzzleVersion: puzzle.version, puzzle, status: state.status, draft: Object.values(state.cells), state });
+  }, [dateKey, loaded, puzzle, state]);
+
+  function start() {
+    started(puzzle.id);
+    stats.start({ gameId: GAME_ID, playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version });
+  }
+  function select(index: number, position = 0) { setSelectedWord(index); setCursor(position); setMessage(""); }
+  function letter(value: string) {
+    if (!loaded || state.status !== "playing") return;
+    start();
+    setState((previous) => ({ ...previous, cells: writeCell(previous.cells, activeCells[cursor]!, value.toLocaleUpperCase("de-DE")) }));
+    setCursor(Math.min(cursor + 1, activeCells.length - 1));
+  }
+  function backspace() {
+    if (state.status !== "playing") return;
+    const position = state.cells[activeCells[cursor]!] ? cursor : Math.max(cursor - 1, 0);
+    setState((previous) => ({ ...previous, cells: writeCell(previous.cells, activeCells[position]!, "") }));
+    setCursor(position);
+  }
+  function finish(outcome: "won" | "revealed", cells: CrosswordCells, attempts: number) {
+    stats.finish(outcome);
+    setState((previous) => ({ ...previous, cells, status: outcome, attempts }));
+    if (outcome === "won") void wallet.onWin().catch(() => {});
+    captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: Date.now() - startTime.current, attempts, outcome, success: outcome === "won" });
+    setMessage(outcome === "won" ? "Geschafft! Das Rätsel ist gelöst." : "Die Lösung wird angezeigt.");
+  }
+  function submit() {
+    if (!loaded || state.status !== "playing") return;
+    start();
+    const guess = activeCells.map((key) => state.cells[key] ?? "").join("");
+    if (guess.length !== activeCells.length) { setMessage("Trage zuerst alle Buchstaben ein."); return; }
+    const attempts = state.attempts + 1;
+    if (guess !== activeWord.word) {
+      stats.recordRejectedGuess("Das Wort stimmt noch nicht.", guess, { wordIndex: selectedWord });
+      setState((previous) => ({ ...previous, attempts }));
+      setMessage("Das Wort stimmt noch nicht.");
+      return;
+    }
+    stats.recordAcceptedGuess(guess, { wordIndex: selectedWord });
+    if (solved(puzzle, state.cells)) finish("won", state.cells, attempts);
+    else {
+      setState((previous) => ({ ...previous, attempts }));
+      setMessage("Richtig! Wähle den nächsten Hinweis.");
+    }
+  }
+  async function hint() {
+    const index = activeCells.findIndex((key, i) => state.cells[key] !== activeWord.word[i]);
+    if (!loaded || index < 0 || state.status !== "playing" || hintPending.current) return;
+    hintPending.current = true;
+    const policy = getHintPolicy();
+    try {
+      if (policy === "ads" ? !await requestAdHint() : !await wallet.tryConsume()) {
+        setMessage("Kein Hinweis verfügbar.");
+        return;
+      }
+      start();
+      stats.recordHint({ wordIndex: selectedWord, position: index });
+      captureEvent(posthog, "hint_used", { gameId: GAME_ID, dateKey, source: policy === "ads" ? "ad" : "earned" });
+      setState((previous) => ({ ...previous, cells: writeCell(previous.cells, activeCells[index]!, activeWord.word[index]!) }));
+      setCursor(index);
+    } catch {
+      setMessage("Kein Hinweis verfügbar.");
+    } finally {
+      hintPending.current = false;
+    }
+  }
+  function reveal() {
+    setConfirm(false);
+    start();
+    const cells = { ...state.cells };
+    puzzle.words.forEach((word) => wordCells(word).forEach((key, index) => { cells[key] = word.word[index]!; }));
+    captureEvent(posthog, "solution_revealed", { gameId: GAME_ID, dateKey, attempts: state.attempts });
+    finish("revealed", cells, state.attempts);
+  }
+  function next() {
+    const choices = crosswordPuzzles.filter((item) => item.id !== puzzle.id);
+    const nextPuzzle = choices[Math.floor(Math.random() * choices.length)] as CrosswordPuzzle;
+    setPuzzle(nextPuzzle); setState(initial(nextPuzzle)); setSelectedWord(0); setCursor(0); setMessage(""); startTime.current = Date.now();
+  }
+
+  return <>
+    <GameScreenFrame title="Mini-Kreuzwort" subtitle="Entwicklungsversion" onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
+      actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}
+      keyboard={{ disabled: !loaded || state.status !== "playing", onLetter: letter, onBackspace: backspace, onSubmit: submit }}>
+      <View style={styles.content}>
+        <View style={styles.board}>
+          {Array.from({ length: puzzle.rows }, (_, row) => <View key={row} style={styles.row}>
+            {Array.from({ length: puzzle.cols }, (_, col) => {
+              const key = `${row},${col}`;
+              if (!boardCells.has(key)) return <View key={key} style={{ width: cellSize, height: cellSize }} />;
+              const wordIndex = puzzle.words.findIndex((word) => wordCells(word).includes(key));
+              return <Cell key={key} value={state.cells[key] ?? ""} size={cellSize} active={activeCells.includes(key)} selected={activeCells[cursor] === key} label={`Zeile ${row + 1}, Spalte ${col + 1}, ${state.cells[key] || "leer"}`} onPress={() => {
+                const current = activeCells.indexOf(key);
+                const target = current < 0 ? wordIndex : selectedWord;
+                select(target, wordCells(puzzle.words[target]!).indexOf(key));
+              }} />;
+            })}
+          </View>)}
+        </View>
+        <Text style={styles.clue}>{selectedWord + 1}/{puzzle.words.length} · {activeWord.vertical ? "Senkrecht" : "Waagerecht"}: {activeWord.clue}</Text>
+        <View style={styles.actions}><SmallGameAction label="Vorheriger Hinweis" onPress={() => select((selectedWord + puzzle.words.length - 1) % puzzle.words.length)} /><SmallGameAction label="Nächster Hinweis" onPress={() => select((selectedWord + 1) % puzzle.words.length)} /></View>
+        {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
+      </View>
+    </GameScreenFrame>
+    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus. Tippe ein Feld an oder wechsle zwischen den Hinweisen.", "Überschneidungen teilen sich einen Buchstaben. Prüfe das letzte Wort, um das Rätsel abzuschließen."]} onClose={help.close} />
+    <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
+  </>;
+}
+
+const styles = StyleSheet.create({
+  content: { alignItems: "center", gap: 8 },
+  board: { alignItems: "center" },
+  row: { flexDirection: "row" },
+  cell: { alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#a8a196", borderRadius: 3 },
+  letter: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold },
+  clue: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 16, textAlign: "center" },
+  actions: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 6 },
+  message: { color: tokens.color.muted, textAlign: "center" },
+});

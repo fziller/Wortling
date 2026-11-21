@@ -13,6 +13,7 @@ import { gameRegistry, games } from "@/games/registry";
 import { DailyKniffeCard } from "@/home/DailyKniffeCard";
 import { DailyKniffeRewardModal } from "@/home/DailyKniffeRewardModal";
 import { GameCard } from "@/home/GameCard";
+import { SmallGameAction } from "@/components/SmallGameAction";
 import { HOME_HEADER_BACKGROUND, HomeTopBar } from "@/home/HomeTopBar";
 import { successHaptic } from "@/haptics";
 import { homeOrder } from "@/home/homeMeta";
@@ -195,6 +196,7 @@ export default function HomeScreen() {
         />
 
         <View style={styles.gameList}>
+          {__DEV__ ? <SmallGameAction label="Mini-Kreuzwort ausprobieren (DEV)" onPress={() => router.push("/games/kreuzwort" as never)} size="large" /> : null}
           {orderedGames.map((game) => {
             const dailyKniff = dailyKniffeByGame.get(game.id);
 

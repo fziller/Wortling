@@ -74,6 +74,7 @@ Game instructions, descriptions, and result messages use concise language and re
 
 ## Hidden / Incubating Games
 
+- Mini-Kreuzwort is available only under `__DEV__`: it uses automatically generated offline grids and AI-assisted clues from Open Crossword Bank. It is excluded from Tageskniffe and requires clue-quality and licensing review before release.
 - Doppel remains in code, tests, routing, and existing stats support, but is hidden from Home and excluded from Tageskniffe until its curated puzzle pool is strong enough for launch.
 
 ## Maintenance Rule
