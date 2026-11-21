@@ -31,7 +31,7 @@ export function GameCard({ dailyKniffComplete, game, hasDailyKniff, inProgress, 
         {({ pressed }) => <Animated.View style={[styles.card, { opacity: pressed ? 0.75 : 1, transitionProperty: "opacity", transitionDuration: 180 }]}>
         <View style={styles.cardHeader}>
           <View style={styles.titleRow}>
-            <Text adjustsFontSizeToFit minimumFontScale={0.86} numberOfLines={1} style={styles.cardTitle}>{game.title}</Text>
+            <Text numberOfLines={1} style={styles.cardTitle}>{game.title}</Text>
             <View style={[styles.gameDot, { backgroundColor: meta.dot }]} />
           </View>
         </View>

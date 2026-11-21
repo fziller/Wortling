@@ -13,8 +13,9 @@ export function GamePreview({ color, gameId }: GamePreviewProps) {
   if (gameId === "kreuzwort") {
     return (
       <View style={styles.leiterPreview}>
-        <View style={styles.leiterRow}><MiniTile label="W" /><MiniTile active color={color} label="O" /><MiniTile label="R" /><MiniTile label="T" /></View>
-        <View style={styles.leiterRow}><MiniTile label="R" /><MiniTile label="A" /><MiniTile label="T" /></View>
+        <View style={styles.leiterRow}><View style={styles.crosswordBlank} /><MiniTile label="R" /><View style={styles.crosswordBlank} /><View style={styles.crosswordBlank} /></View>
+        <View style={styles.leiterRow}><MiniTile label="W" /><MiniTile active color={color} label="A" /><MiniTile label="L" /><MiniTile label="D" /></View>
+        <View style={styles.leiterRow}><View style={styles.crosswordBlank} /><MiniTile label="T" /><View style={styles.crosswordBlank} /><View style={styles.crosswordBlank} /></View>
       </View>
     );
   }
@@ -191,6 +192,7 @@ function MiniTile({ active = false, color, label }: { active?: boolean; color?: 
 }
 
 const styles = StyleSheet.create({
+  crosswordBlank: { width: 21, height: 21 },
   wordcodePreview: {
     flexDirection: "row",
     gap: 8,
