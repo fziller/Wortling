@@ -409,6 +409,12 @@ export default function SettingsScreen() {
             <Text style={styles.body}>
               Die Wortlisten werden für die Spiele aufbereitet. Zielwörter werden zusätzlich manuell kuratiert.
             </Text>
+            <Text style={styles.body}>
+              Mini-Kreuzwort: Wortdaten von OpenThesaurus-Mitwirkenden, wordfreq (Robyn Speer) und raetsel-zum-ausdrucken.de, bearbeitet unter CC BY-SA 4.0.
+            </Text>
+            <Pressable accessibilityRole="link" onPress={() => void openExternalUrl("https://raetsel-zum-ausdrucken.de/daten/")} style={styles.linkButton}>
+              <Text style={styles.linkText}>Mini-Kreuzwort: Daten und Quellen</Text>
+            </Pressable>
             <Pressable accessibilityRole="link" onPress={() => void openExternalUrl(DWDS_URL)} style={styles.linkButton}>
               <Text style={styles.linkText}>DWDS-Lemmadatenbank</Text>
             </Pressable>
