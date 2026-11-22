@@ -108,6 +108,7 @@ export function isStartedProgress(progress: StoredProgress | null | undefined): 
   if (progress.gameId === "anagramm" && Array.isArray(state.fixedIndices) && state.fixedIndices.length > 0) return true;
   if (typeof state.unlockedHints === "number" && state.unlockedHints > 0) return true;
   if (Array.isArray(state.revealedIndices) && state.revealedIndices.length > 0) return true;
+  if (progress.gameId === "wortsuche" && (typeof state.attempts === "number" && state.attempts > 0 || typeof state.hint === "number")) return true;
 
   return false;
 }

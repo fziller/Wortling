@@ -9,6 +9,7 @@ export const homeOrder = [
   "wortcode",
   "formwort",
   "kreuzwort",
+  "wortsuche",
   "wortkasten",
   "wabenwort",
   "silbenmix",
@@ -30,6 +31,13 @@ export const previewWords = {
 } as const;
 
 export const gameMeta = {
+  wortsuche: {
+    color: tokens.gameAccent.worttreffer,
+    dot: tokens.gameAccent.worttreffer,
+    description: "Finde Wörter im Buchstabengitter.",
+    rotate: "-1deg",
+    tape: "topLeft",
+  },
   kreuzwort: {
     color: tokens.gameAccent.worttreffer,
     dot: tokens.gameAccent.worttreffer,

@@ -10,6 +10,13 @@ type GamePreviewProps = {
 };
 
 export function GamePreview({ color, gameId }: GamePreviewProps) {
+  if (gameId === "wortsuche") {
+    return <View style={styles.leiterPreview}>
+      {["WALD", "EION", "RSTE"].map((row, rowIndex) => <View key={row} style={styles.leiterRow}>
+        {[...row].map((letter, col) => <MiniTile key={`${rowIndex}-${col}`} label={letter} active={rowIndex === 0} color={color} />)}
+      </View>)}
+    </View>;
+  }
   if (gameId === "kreuzwort") {
     return (
       <View style={styles.leiterPreview}>

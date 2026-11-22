@@ -213,6 +213,19 @@ export default function StatsScreen() {
               </TapeSection>
             ) : null}
 
+            {stats.wortsuche.rounds > 0 ? (
+              <TapeSection delay={325}>
+                <Text style={styles.cardTitle}>Wortsuche</Text>
+                <View style={styles.metricsGrid}>
+                  <Metric label="Runden" value={String(stats.wortsuche.rounds)} />
+                  <Metric label="Lösungsquote" value={formatPercent(stats.wortsuche.solvedRate)} />
+                  <Metric label="Ø Zeit" value={formatDuration(stats.wortsuche.averageActiveMs ?? 0)} />
+                  <Metric label="Ø Versuche" value={stats.wortsuche.averageChecks === null ? "–" : formatNumber(stats.wortsuche.averageChecks)} />
+                  <Metric label="Ø Hinweise" value={stats.wortsuche.averageHints === null ? "–" : formatNumber(stats.wortsuche.averageHints)} />
+                </View>
+              </TapeSection>
+            ) : null}
+
             {stats.wortkasten.rounds > 0 ? (
               <TapeSection delay={325}>
                 <Text style={styles.cardTitle}>Wortkasten</Text>

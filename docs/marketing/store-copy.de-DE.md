@@ -23,7 +23,7 @@ Apple limit: 30 characters.
 
 Apple limit: 170 characters. This field can be changed without a new app review.
 
-Jeden Tag drei neue Rätsel: Sortiere Buchstaben, setze Silben zusammen und finde das gesuchte Wort. Danach kannst du einfach weiterspielen.
+Jeden Tag drei neue Worträtsel. Errate Wörter, sortiere Buchstaben oder setze Silben zusammen. Weitere Runden kannst du auch offline spielen.
 
 ## Apple App Store Description
 
@@ -87,8 +87,6 @@ Use these for Apple keywords and Google text optimization. Do not stuff every te
 - Daily Puzzle
 - Tägliches Rätsel
 - Tägliches Wortspiel
-- Wordle Deutsch
-- Wordle Alternative
 - Buchstaben
 - Buchstabenrätsel
 - Wortquiz
@@ -100,21 +98,15 @@ Use these for Apple keywords and Google text optimization. Do not stuff every te
 - Offline Spiel
 - Gehirntraining
 
-## Apple Keyword Drafts
+## Apple Keywords
 
-Apple keyword field is comma-separated and limited to 100 characters. Avoid spaces after commas.
+Apple keyword field is comma-separated and limited to 100 characters. Avoid spaces after commas and terms already in the published title or subtitle. Do not use competing app names.
 
-### Balanced
+```text
+Buchstaben,Anagramm,Silben,Wortschatz,Wortquiz,Logik,offline,knobeln,Wörter
+```
 
-Wortspiel,Worträtsel,Deutsch,Wörterspiel,Buchstaben,Daily,Rätsel,Komposita,Anagramm,Silben
-
-### Wordle-Seeking
-
-Wordle,Deutsch,Wortspiel,Wörterspiel,Worträtsel,Buchstaben,Rätsel,Daily,Wortquiz,Anagramm
-
-### Language-Nerd
-
-Wortspiel,Komposita,Wortschatz,Deutsch,Worträtsel,Sprachspiel,Buchstaben,Wortquiz,Silbenmix
+This draft assumes the published title is “Wortkniff: Tägliche Wortspiele” and the subtitle is “Deutsche Worträtsel täglich”. Check search performance before replacing terms; search volume is not verified.
 
 ## Screenshot Copy Ideas
 

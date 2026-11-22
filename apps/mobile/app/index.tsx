@@ -36,7 +36,7 @@ export default function HomeScreen() {
   const posthog = usePostHog();
   const dateKey = getBerlinDateKey();
   const [progressByGame, setProgressByGame] = useState<Record<string, StoredProgress | null>>({});
-  const [crosswordProgress, setCrosswordProgress] = useState<StoredProgress | null>(null);
+  const [freeProgressByGame, setFreeProgressByGame] = useState<Record<string, StoredProgress | null>>({});
   const [dailyRewardVisible, setDailyRewardVisible] = useState(false);
   const [onboardingVisible, setOnboardingVisible] = useState(false);
   const [newsVisible, setNewsVisible] = useState(false);
@@ -90,13 +90,13 @@ export default function HomeScreen() {
       hasSeenDailyKniffeReward(dateKey),
       hasUnfinishedArchivedDailyKniffe(dateKey),
       hydrateRecentRounds(),
-      loadProgressForGames(["kreuzwort"], dateKey),
+      loadProgressForGames(["kreuzwort", "wortsuche"], dateKey),
     ]).then(([nextSeedOverride, nextStreak, seenOnboarding, seenNews, progress, seenDailyReward, nextHasUnfinishedArchive, , freeProgress]) => {
       if (!mounted) return;
       setSeedOverride(nextSeedOverride);
       setWinDayStreak(nextStreak);
       setProgressByGame(progress);
-      setCrosswordProgress(freeProgress.kreuzwort ?? null);
+      setFreeProgressByGame(freeProgress);
       setDailyRewardSeen(seenDailyReward);
       setHasUnfinishedArchive(nextHasUnfinishedArchive);
       updateBadgeCount(progress, dateKey, nextSeedOverride);
@@ -206,7 +206,7 @@ export default function HomeScreen() {
                 dailyKniffComplete={isDailyKniffCompleted(progressByGame[game.id])}
                 game={game}
                 hasDailyKniff={Boolean(dailyKniff)}
-                inProgress={isStartedProgress(game.id === "kreuzwort" ? crosswordProgress : progressByGame[game.id])}
+                inProgress={isStartedProgress(freeProgressByGame[game.id] ?? progressByGame[game.id])}
                 key={game.id}
                 onPress={() => router.push(game.route as never)}
                 status={progressByGame[game.id]?.status}

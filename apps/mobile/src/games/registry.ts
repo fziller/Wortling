@@ -83,6 +83,15 @@ export const games = [
     dailyKniffEligible: false
   },
   {
+    id: "wortsuche",
+    title: "Wortsuche",
+    shortDescription: "Finde versteckte Wörter im Buchstabengitter.",
+    route: "/games/wortsuche",
+    estimatedMinutes: 3,
+    badge: "Suchsel",
+    dailyKniffEligible: false
+  },
+  {
     id: "wortkasten",
     title: "Wortkasten",
     shortDescription: "Bilde eine Wortkette und nutze alle zwölf Buchstaben.",

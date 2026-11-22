@@ -28,6 +28,7 @@ export type FreeStats = {
   silbenmix: SilbenmixStats;
   wortkasten: WortkastenStats;
   kreuzwort: ReturnType<typeof computeKreuzwortStats>;
+  wortsuche: ReturnType<typeof computeKreuzwortStats>;
   recent: GameSessionRow[];
 };
 
@@ -47,6 +48,7 @@ export async function loadFreeStats(todayKey = getBerlinDateKey()): Promise<Free
     silbenmix: computeSilbenmixStats(sessions, silbenmixGuesses),
     wortkasten: computeWortkastenStats(sessions, wortkastenEvents),
     kreuzwort: computeKreuzwortStats(sessions),
+    wortsuche: computeKreuzwortStats(sessions, "wortsuche"),
     recent,
   };
 }
