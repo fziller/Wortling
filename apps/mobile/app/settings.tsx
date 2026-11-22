@@ -412,6 +412,12 @@ export default function SettingsScreen() {
             <Text style={styles.body}>
               Mini-Kreuzwort: Wortdaten von OpenThesaurus-Mitwirkenden, wordfreq (Robyn Speer) und raetsel-zum-ausdrucken.de, bearbeitet unter CC BY-SA 4.0.
             </Text>
+            <Text style={styles.body}>
+              Neue Mini-Kreuzworträtsel verwenden Fakten aus Wikidata (CC0). Ältere begonnene Rätsel behalten ihre bisherigen Wortdaten.
+            </Text>
+            <Pressable accessibilityRole="link" onPress={() => void openExternalUrl("https://www.wikidata.org/wiki/Wikidata:Licensing")} style={styles.linkButton}>
+              <Text style={styles.linkText}>Wikidata: Lizenz</Text>
+            </Pressable>
             <Pressable accessibilityRole="link" onPress={() => void openExternalUrl("https://raetsel-zum-ausdrucken.de/daten/")} style={styles.linkButton}>
               <Text style={styles.linkText}>Mini-Kreuzwort: Daten und Quellen</Text>
             </Pressable>
