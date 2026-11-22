@@ -11,8 +11,11 @@ queries = {
     "countries": 'SELECT ?country ?countryLabel ?capital ?capitalLabel ?countryLinks ?capitalLinks WHERE { ?country wdt:P31 wd:Q6256; wdt:P36 ?capital; wikibase:sitelinks ?countryLinks. ?capital wikibase:sitelinks ?capitalLinks. FILTER(?countryLinks >= 75 && ?capitalLinks >= 60) FILTER NOT EXISTS { ?country wdt:P576 ?ended. } SERVICE wikibase:label { bd:serviceParam wikibase:language "de". } }',
     "states": 'SELECT ?state ?stateLabel ?capital ?capitalLabel WHERE { ?state wdt:P31 wd:Q1221156; wdt:P36 ?capital. SERVICE wikibase:label { bd:serviceParam wikibase:language "de". } }',
     "elements": 'SELECT ?element ?elementLabel ?symbol ?links WHERE { ?element wdt:P31 wd:Q11344; wdt:P246 ?symbol; wikibase:sitelinks ?links. FILTER(?links >= 100) SERVICE wikibase:label { bd:serviceParam wikibase:language "de". } }',
+    "currencies": 'SELECT ?country ?countryLabel ?currency ?currencyLabel WHERE { ?country wdt:P31 wd:Q6256; wdt:P38 ?currency; wikibase:sitelinks ?links. FILTER(?links >= 75) FILTER NOT EXISTS { ?country wdt:P576 ?ended. } SERVICE wikibase:label { bd:serviceParam wikibase:language "de". } }',
+    "languages": 'SELECT ?country ?countryLabel ?language ?languageLabel WHERE { ?country wdt:P31 wd:Q6256; wdt:P37 ?language; wikibase:sitelinks ?links. FILTER(?links >= 75) FILTER NOT EXISTS { ?country wdt:P576 ?ended. } SERVICE wikibase:label { bd:serviceParam wikibase:language "de". } }',
+    "mountains": 'SELECT ?country ?countryLabel ?mountain ?mountainLabel WHERE { ?country wdt:P31 wd:Q6256; wdt:P610 ?mountain; wikibase:sitelinks ?links. FILTER(?links >= 75) FILTER NOT EXISTS { ?country wdt:P576 ?ended. } SERVICE wikibase:label { bd:serviceParam wikibase:language "de". } }',
 }
-filenames = {"countries": "wikidata-current-capitals.json", "states": "wikidata-states.json", "elements": "wikidata-elements.json"}
+filenames = {"countries": "wikidata-current-capitals.json", "states": "wikidata-states.json", "elements": "wikidata-elements.json", "currencies": "wikidata-currencies.json", "languages": "wikidata-languages.json", "mountains": "wikidata-mountains.json"}
 
 def load(key):
     if len(sys.argv) > 1:
@@ -47,6 +50,22 @@ capitals("countries", "country", "Hauptstadt von")
 capitals("states", "state", "Landeshauptstadt von")
 for row in load("elements"):
     add(row["elementLabel"]["value"], f"Chemisches Element mit dem Symbol {row['symbol']['value']}")
+
+def country_facts(key, field, prefix):
+    facts = defaultdict(dict)
+    for row in load(key):
+        name = row["countryLabel"]["value"]
+        facts[name][row[field]["value"]] = row[f"{field}Label"]["value"]
+    for name, values in facts.items():
+        if len(values) != 1 or re.fullmatch(r"Q\d+", name):
+            continue
+        answer = next(iter(values.values()))
+        if not re.fullmatch(r"Q\d+", answer):
+            add(answer, f"{prefix} {name}")
+
+country_facts("currencies", "currency", "Währung von")
+country_facts("languages", "language", "Amtssprache von")
+country_facts("mountains", "mountain", "Höchster Berg von")
 
 result = [{"word": word, "clues": sorted(clues)} for word, clues in sorted(entries.items())]
 if len(result) < 40:
