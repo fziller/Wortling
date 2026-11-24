@@ -89,7 +89,7 @@ function buildPuzzles(words, allowedWords) {
   }
   return puzzles
     .sort((a, b) => b.words.length - a.words.length || a.id.localeCompare(b.id, "de"))
-    .slice(0, 360)
+    .slice(0, 720)
     .sort((a, b) => a.id.localeCompare(b.id, "de"));
 }
 

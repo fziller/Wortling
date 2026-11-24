@@ -324,7 +324,6 @@ export const generatedErweitertWords = [
   "herein",
   "hering",
   "herkam",
-  "heroin",
   "herrje",
   "hervor",
   "hetero",

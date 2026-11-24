@@ -863,7 +863,6 @@ export const generatedHartWords = [
   "herein",
   "hering",
   "herkam",
-  "heroin",
   "herold",
   "herrje",
   "hervor",

@@ -765,18 +765,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ta"
     },
     {
-      "answer": "dildolch",
-      "left": "dildo",
-      "right": "dolch",
-      "overlap": "do"
-    },
-    {
-      "answer": "dildonut",
-      "left": "dildo",
-      "right": "donut",
-      "overlap": "do"
-    },
-    {
       "answer": "dödelend",
       "left": "dödel",
       "right": "elend",
@@ -1968,12 +1956,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "hindicht",
       "left": "hindi",
       "right": "dicht",
-      "overlap": "di"
-    },
-    {
-      "answer": "hindildo",
-      "left": "hindi",
-      "right": "dildo",
       "overlap": "di"
     },
     {
@@ -4011,18 +3993,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "al"
     },
     {
-      "answer": "pornobel",
-      "left": "porno",
-      "right": "nobel",
-      "overlap": "no"
-    },
-    {
-      "answer": "pornotar",
-      "left": "porno",
-      "right": "notar",
-      "overlap": "no"
-    },
-    {
       "answer": "primacho",
       "left": "prima",
       "right": "macho",
@@ -5106,12 +5076,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "tempokal",
       "left": "tempo",
       "right": "pokal",
-      "overlap": "po"
-    },
-    {
-      "answer": "temporno",
-      "left": "tempo",
-      "right": "porno",
       "overlap": "po"
     },
     {
@@ -7625,18 +7589,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "ta"
     },
     {
-      "answer": "dildolch",
-      "left": "dildo",
-      "right": "dolch",
-      "overlap": "do"
-    },
-    {
-      "answer": "dildonut",
-      "left": "dildo",
-      "right": "donut",
-      "overlap": "do"
-    },
-    {
       "answer": "dödelend",
       "left": "dödel",
       "right": "elend",
@@ -10142,12 +10094,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "hindicht",
       "left": "hindi",
       "right": "dicht",
-      "overlap": "di"
-    },
-    {
-      "answer": "hindildo",
-      "left": "hindi",
-      "right": "dildo",
       "overlap": "di"
     },
     {
@@ -14387,18 +14333,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "al"
     },
     {
-      "answer": "pornobel",
-      "left": "porno",
-      "right": "nobel",
-      "overlap": "no"
-    },
-    {
-      "answer": "pornotar",
-      "left": "porno",
-      "right": "notar",
-      "overlap": "no"
-    },
-    {
       "answer": "primacho",
       "left": "prima",
       "right": "macho",
@@ -16526,12 +16460,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "tempokal",
       "left": "tempo",
       "right": "pokal",
-      "overlap": "po"
-    },
-    {
-      "answer": "temporno",
-      "left": "tempo",
-      "right": "porno",
       "overlap": "po"
     },
     {
@@ -24869,36 +24797,6 @@ export const generatedWortschmelzePuzzles = {
       "left": "diene",
       "right": "nexus",
       "overlap": "ne"
-    },
-    {
-      "answer": "dildolce",
-      "left": "dildo",
-      "right": "dolce",
-      "overlap": "do"
-    },
-    {
-      "answer": "dildolch",
-      "left": "dildo",
-      "right": "dolch",
-      "overlap": "do"
-    },
-    {
-      "answer": "dildonut",
-      "left": "dildo",
-      "right": "donut",
-      "overlap": "do"
-    },
-    {
-      "answer": "dildoofe",
-      "left": "dildo",
-      "right": "doofe",
-      "overlap": "do"
-    },
-    {
-      "answer": "dildorne",
-      "left": "dildo",
-      "right": "dorne",
-      "overlap": "do"
     },
     {
       "answer": "dinareal",
@@ -38653,12 +38551,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "di"
     },
     {
-      "answer": "hindildo",
-      "left": "hindi",
-      "right": "dildo",
-      "overlap": "di"
-    },
-    {
       "answer": "hindinar",
       "left": "hindi",
       "right": "dinar",
@@ -38806,12 +38698,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "hippolio",
       "left": "hippo",
       "right": "polio",
-      "overlap": "po"
-    },
-    {
-      "answer": "hipporno",
-      "left": "hippo",
-      "right": "porno",
       "overlap": "po"
     },
     {
@@ -58063,24 +57949,6 @@ export const generatedWortschmelzePuzzles = {
       "overlap": "al"
     },
     {
-      "answer": "pornobel",
-      "left": "porno",
-      "right": "nobel",
-      "overlap": "no"
-    },
-    {
-      "answer": "pornoble",
-      "left": "porno",
-      "right": "noble",
-      "overlap": "no"
-    },
-    {
-      "answer": "pornotar",
-      "left": "porno",
-      "right": "notar",
-      "overlap": "no"
-    },
-    {
       "answer": "portoast",
       "left": "porto",
       "right": "toast",
@@ -69694,12 +69562,6 @@ export const generatedWortschmelzePuzzles = {
       "answer": "tempolio",
       "left": "tempo",
       "right": "polio",
-      "overlap": "po"
-    },
-    {
-      "answer": "temporno",
-      "left": "tempo",
-      "right": "porno",
       "overlap": "po"
     },
     {

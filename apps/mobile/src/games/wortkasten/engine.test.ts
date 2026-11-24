@@ -77,9 +77,9 @@ describe("Wortkasten engine", () => {
     expect(coveredLetters(puzzle, state.chain)).toBe(12);
     expect(state.status).toBe("won");
   });
-  it("generated pool meets minimum 360 and all puzzles have 3-5 word canonical chains covering 12 letters", async () => {
+  it("generated pool meets minimum 720 and all puzzles have 3-5 word canonical chains covering 12 letters", async () => {
     const { generatedWortkastenPuzzles } = await import("./generated/puzzles");
-    expect(generatedWortkastenPuzzles.length).toBeGreaterThanOrEqual(360);
+    expect(generatedWortkastenPuzzles.length).toBeGreaterThanOrEqual(720);
     for (const p of generatedWortkastenPuzzles) {
       expect(p.solutionWords.length).toBeGreaterThanOrEqual(3);
       expect(p.solutionWords.length).toBeLessThanOrEqual(5);

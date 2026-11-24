@@ -71,6 +71,7 @@ const roles = [
   [7, 5, 6],
 ];
 const difficulties = { 5: "easy", 6: "medium", 7: "hard" };
+const contentVersions = { worttreffer: 10, formwort: 9, wortcode: 10, galgenwort: 9, anagramm: 6 };
 if (process.env.DAILY_KNIFFE_REBUILD === "1") {
   throw new Error("Rebuilding the Daily Kniffe schedule is disabled to protect published puzzles.");
 }
@@ -128,7 +129,7 @@ for (let cursor = new Date(start), day = 0; cursor <= end; cursor.setUTCDate(cur
       answer,
       wordLength,
       difficulty: difficulties[wordLength],
-      contentVersion: gameId === "worttreffer" ? 8 : gameId === "anagramm" ? 6 : 7,
+      contentVersion: contentVersions[gameId],
     };
   });
   rows[key] = { dateKey: key, scheduleVersion: key <= legacyPublishedThrough ? 1 : 2, puzzles };

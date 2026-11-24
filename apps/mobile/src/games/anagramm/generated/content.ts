@@ -548,7 +548,6 @@ export const generatedAnagrammTargetsByLength = {
     "depot",
     "derby",
     "dicht",
-    "dildo",
     "dödel",
     "dolch",
     "donut",
@@ -787,7 +786,6 @@ export const generatedAnagrammTargetsByLength = {
     "pirat",
     "plump",
     "pokal",
-    "porno",
     "prima",
     "prinz",
     "prior",
@@ -797,7 +795,6 @@ export const generatedAnagrammTargetsByLength = {
     "pscht",
     "pulli",
     "punkt",
-    "pussy",
     "quark",
     "quasi",
     "quint",
@@ -1173,7 +1170,6 @@ export const generatedAnagrammTargetsByLength = {
     "herbst",
     "herein",
     "hering",
-    "heroin",
     "herrje",
     "hervor",
     "hetero",
@@ -3529,7 +3525,6 @@ export const generatedAnagrammTargetsByPreset = {
       "depot",
       "derby",
       "dicht",
-      "dildo",
       "dödel",
       "dolch",
       "donut",
@@ -3768,7 +3763,6 @@ export const generatedAnagrammTargetsByPreset = {
       "pirat",
       "plump",
       "pokal",
-      "porno",
       "prima",
       "prinz",
       "prior",
@@ -3778,7 +3772,6 @@ export const generatedAnagrammTargetsByPreset = {
       "pscht",
       "pulli",
       "punkt",
-      "pussy",
       "quark",
       "quasi",
       "quint",
@@ -4154,7 +4147,6 @@ export const generatedAnagrammTargetsByPreset = {
       "herbst",
       "herein",
       "hering",
-      "heroin",
       "herrje",
       "hervor",
       "hetero",
@@ -6580,7 +6572,6 @@ export const generatedAnagrammTargetsByPreset = {
       "depot",
       "derby",
       "dicht",
-      "dildo",
       "dödel",
       "dolch",
       "donut",
@@ -6864,7 +6855,6 @@ export const generatedAnagrammTargetsByPreset = {
       "pirat",
       "plump",
       "pokal",
-      "porno",
       "prima",
       "prinz",
       "prior",
@@ -6874,7 +6864,6 @@ export const generatedAnagrammTargetsByPreset = {
       "pscht",
       "pulli",
       "punkt",
-      "pussy",
       "quark",
       "quasi",
       "quint",
@@ -7381,7 +7370,6 @@ export const generatedAnagrammTargetsByPreset = {
       "herein",
       "hering",
       "herkam",
-      "heroin",
       "herrje",
       "hervor",
       "hetero",
@@ -10852,7 +10840,6 @@ export const generatedAnagrammTargetsByPreset = {
       "dicht",
       "diene",
       "dient",
-      "dildo",
       "dinar",
       "dödel",
       "dolce",
@@ -11552,7 +11539,6 @@ export const generatedAnagrammTargetsByPreset = {
       "pocht",
       "pokal",
       "polio",
-      "porno",
       "porto",
       "poste",
       "prägt",
@@ -11577,7 +11563,6 @@ export const generatedAnagrammTargetsByPreset = {
       "püree",
       "purem",
       "pures",
-      "pussy",
       "putzt",
       "quakt",
       "quäle",
@@ -12928,7 +12913,6 @@ export const generatedAnagrammTargetsByPreset = {
       "herein",
       "hering",
       "herkam",
-      "heroin",
       "herold",
       "herrje",
       "hervor",
@@ -22387,9 +22371,6 @@ export const generatedAnagrammSolutionsBySignature = {
     "cdhit": [
       "dicht"
     ],
-    "ddilo": [
-      "dildo"
-    ],
     "ddelö": [
       "dödel"
     ],
@@ -23283,9 +23264,6 @@ export const generatedAnagrammSolutionsBySignature = {
       "pokal",
       "polka"
     ],
-    "noopr": [
-      "porno"
-    ],
     "oprst": [
       "porst",
       "prost",
@@ -23324,9 +23302,6 @@ export const generatedAnagrammSolutionsBySignature = {
       "spreu",
       "spure",
       "super"
-    ],
-    "pssuy": [
-      "pussy"
     ],
     "akqru": [
       "quark"
@@ -24643,9 +24618,6 @@ export const generatedAnagrammSolutionsBySignature = {
     ],
     "behrst": [
       "herbst"
-    ],
-    "ehinor": [
-      "heroin"
     ],
     "eehjrr": [
       "herrje"

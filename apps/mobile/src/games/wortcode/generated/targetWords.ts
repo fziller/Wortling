@@ -229,7 +229,6 @@ export const generatedTargetWords = [
   "herbst",
   "herein",
   "hering",
-  "heroin",
   "herrje",
   "hervor",
   "hetero",
