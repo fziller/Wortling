@@ -123,13 +123,14 @@ export default function AnagrammScreen() {
     completedAtRef.current = completedAt;
     completedStatusRef.current = completedStatus;
     officialOutcomeRef.current = officialOutcome;
-    saveProgress({ gameId: "anagramm", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
+    saveProgress({ gameId: "anagramm", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined }).then(() => {
+      if (dailyScope === "daily" && state.status !== "playing") scheduleDailyReminder().catch(() => {});
+    });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
     if (state.status !== "playing" && dailyScope !== "daily_archive") loadProgressForGames(games.map((game) => game.id), dateKey, progressScope).then((progress) => {
       updateBadgeCount(progress);
-      scheduleDailyReminder().catch(() => {});
     });
   }, [dateKey, state.status]);
 

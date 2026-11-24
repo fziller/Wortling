@@ -156,6 +156,8 @@ export default function WortcodeScreen() {
       officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined,
       solvedAfterLoss: continuedAfterLoss && state.status === "won",
       postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : state.status === "revealed" && continuedAfterLoss ? "revealed" : undefined,
+    }).then(() => {
+      if (dailyScope === "daily" && state.status !== "playing") scheduleDailyReminder().catch(() => {});
     });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
@@ -163,7 +165,6 @@ export default function WortcodeScreen() {
     if (state.status !== "playing" && dailyScope !== "daily_archive") {
       loadProgressForGames(games.map((g) => g.id), dateKey, progressScope).then((progress) => {
         updateBadgeCount(progress);
-        scheduleDailyReminder().catch(() => {});
       });
     }
   }, [state.status, dateKey]);

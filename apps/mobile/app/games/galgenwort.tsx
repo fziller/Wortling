@@ -115,13 +115,14 @@ export default function GalgenwortScreen() {
     completedAtRef.current = completedAt;
     completedStatusRef.current = completedStatus;
     officialOutcomeRef.current = officialOutcome;
-    saveProgress({ gameId: "galgenwort", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? state.guessedLetters.length : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined });
+    saveProgress({ gameId: "galgenwort", dateKey, scope: progressScope, completedStatus, puzzle, puzzleId: puzzle.id, puzzleVersion: puzzle.version, status: state.status, state, completedAt, officialOutcome, continuedAfterLoss, officialLossAttemptCount: continuedAfterLoss ? state.guessedLetters.length : undefined, solvedAfterLoss: continuedAfterLoss && state.status === "won", postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined }).then(() => {
+      if (dailyScope === "daily" && state.status !== "playing") scheduleDailyReminder().catch(() => {});
+    });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
   useEffect(() => {
     if (state.status !== "playing" && dailyScope !== "daily_archive") loadProgressForGames(games.map((g) => g.id), dateKey, progressScope).then((progress) => {
       updateBadgeCount(progress);
-      scheduleDailyReminder().catch(() => {});
     });
   }, [state.status, dateKey]);
 

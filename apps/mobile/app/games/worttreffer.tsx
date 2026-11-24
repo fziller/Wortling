@@ -183,6 +183,8 @@ export default function WorttrefferScreen() {
       officialLossAttemptCount: continuedAfterLoss ? puzzle.maxAttempts : undefined,
       solvedAfterLoss: continuedAfterLoss && state.status === "won",
       postLossCompletion: continuedAfterLoss && state.status === "won" ? "solved" : continuedAfterLoss && state.status === "revealed" ? "revealed" : undefined,
+    }).then(() => {
+      if (dailyScope === "daily" && state.status !== "playing") scheduleDailyReminder().catch(() => {});
     });
   }, [continuedAfterLoss, dateKey, progressLoaded, puzzle, state]);
 
@@ -194,7 +196,6 @@ export default function WorttrefferScreen() {
           progressScope,
         ).then((progress) => {
         updateBadgeCount(progress);
-        scheduleDailyReminder().catch(() => {});
       });
     }
   }, [state.status, dateKey]);

@@ -15,7 +15,15 @@ const UNFINISHED_HOUR = 20;
 const UNFINISHED_MINUTE = 30;
 const SCHEDULE_DAYS = 7;
 
-export async function scheduleDailyReminder(): Promise<void> {
+let scheduling: Promise<void> = Promise.resolve();
+
+export function scheduleDailyReminder(): Promise<void> {
+  const next = scheduling.catch(() => {}).then(rebuildDailyReminders);
+  scheduling = next;
+  return next;
+}
+
+async function rebuildDailyReminders(): Promise<void> {
   const settings = await loadNotificationSettings();
 
   if (!settings.enabled) {
@@ -32,6 +40,7 @@ export async function scheduleDailyReminder(): Promise<void> {
     if (triggerDate <= now) continue;
 
     const reminder = await createReminderContent(getBerlinDateKey(triggerDate));
+    if (reminder.open === 0) continue;
     await Notifications.scheduleNotificationAsync({
       identifier: `${DAILY_IDENTIFIER}:${getBerlinDateKey(triggerDate)}`,
       content: reminder.content,
@@ -108,7 +117,7 @@ export async function scheduleHintWalletFullReminder(fullAt: number | null): Pro
 
 async function createReminderContent(dateKey: string): Promise<{ completed: number; content: Notifications.NotificationContentInput; nextUrl: string; open: number }> {
   const dailyKniffe = generateDailyKniffe({ dateKey, games });
-  const progress = await loadProgressForGames(dailyKniffe.map((kniff) => kniff.gameId), dateKey).catch(() => ({} as Awaited<ReturnType<typeof loadProgressForGames>>));
+  const progress = await loadProgressForGames(dailyKniffe.map((kniff) => kniff.gameId), dateKey, "daily").catch(() => ({} as Awaited<ReturnType<typeof loadProgressForGames>>));
   const summary = getDailyKniffeSummary(dailyKniffe, progress);
   const open = Math.max(0, summary.total - summary.completed);
   const next = dailyKniffe.find((kniff) => !isDailyKniffCompleted(progress[kniff.gameId]));
