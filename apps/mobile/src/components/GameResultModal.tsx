@@ -35,6 +35,7 @@ type GameResultModalProps = {
   message?: string;
   onFeedback?: (rating: GameFeedbackRating) => void;
   onHome: () => void;
+  onViewGrid?: () => void;
   onNext: () => void;
   onShare?: () => void;
   onViewed?: () => void;
@@ -70,6 +71,7 @@ export function GameResultModal({
   message,
   onFeedback,
   onHome,
+  onViewGrid,
   onNext,
   onShare,
   onViewed,
@@ -256,6 +258,7 @@ export function GameResultModal({
                   <Text style={styles.shareText}>{sharing ? "Teilt..." : shared ? "Geteilt" : "Teilen"}</Text>
                 </Pressable>
               ) : null}
+              {onViewGrid ? <Pressable accessibilityRole="button" onPress={onViewGrid} style={[styles.button, styles.secondary]}><Text style={styles.secondaryText}>Gitter ansehen</Text></Pressable> : null}
               <Pressable accessibilityRole="button" onPress={onHome} style={[styles.button, styles.secondary]}>
                 <Text style={styles.secondaryText}>{secondaryLabel}</Text>
               </Pressable>

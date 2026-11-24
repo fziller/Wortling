@@ -1,14 +1,13 @@
-import { useEffect, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Animated, { FadeIn, LinearTransition } from "react-native-reanimated";
 
-import { createWorttrefferState, getWorttrefferLetterStates, submitWorttrefferGuess } from "@/games/worttreffer/engine-core";
+import { createWorttrefferState, submitWorttrefferGuess } from "@/games/worttreffer/engine-core";
 import type { WorttrefferPuzzle, WorttrefferTileMark } from "@/games/worttreffer/types";
 import { guessWords } from "../words";
 
 const allowed = new Set(guessWords);
 const answers = ["apfel", "blume", "farbe", "katze", "licht", "regen", "sonne", "traum", "wolke", "zebra"];
-const rows = ["QWERTZUIOPÜ", "ASDFGHJKLÖÄ", "YXCVBNM"];
 const colors: Record<WorttrefferTileMark, string> = { correct: "#5a9a6b", present: "#d1a83f", absent: "#87909b" };
 
 function newPuzzle(): WorttrefferPuzzle {
@@ -20,40 +19,18 @@ export default function WebPrototype() {
   const [game, setGame] = useState(() => createWorttrefferState(puzzle));
   const [draft, setDraft] = useState("");
   const [message, setMessage] = useState("");
-  const letters = getWorttrefferLetterStates(game);
 
-  function input(key: string) {
+  function submit() {
     if (game.status !== "playing") return;
-    if (key === "ENTER") {
-      const result = submitWorttrefferGuess(puzzle, game, draft, allowed);
-      if (!result.ok) {
-        setMessage(result.reason);
-        return;
-      }
-      setGame(result.state);
-      setDraft("");
-      setMessage(result.state.status === "won" ? "Stark, du hast das Wort gefunden!" : result.state.status === "lost" ? `Das Wort war ${puzzle.answer.toUpperCase()}.` : "");
-    } else if (key === "BACKSPACE") {
-      setDraft((current) => current.slice(0, -1));
-      setMessage("");
-    } else if (/^[A-ZÄÖÜ]$/.test(key)) {
-      setDraft((current) => current.length < 5 ? current + key : current);
-      setMessage("");
+    const result = submitWorttrefferGuess(puzzle, game, draft, allowed);
+    if (!result.ok) {
+      setMessage(result.reason);
+      return;
     }
+    setGame(result.state);
+    setDraft("");
+    setMessage(result.state.status === "won" ? "Stark, du hast das Wort gefunden!" : result.state.status === "lost" ? `Das Wort war ${puzzle.answer.toUpperCase()}.` : "");
   }
-
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const key = event.key.toLocaleUpperCase("de-DE");
-      if (key === "ENTER" || key === "BACKSPACE" || /^[A-ZÄÖÜ]$/.test(key)) {
-        event.preventDefault();
-        input(key);
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
 
   function reset() {
     const next = newPuzzle();
@@ -76,7 +53,7 @@ export default function WebPrototype() {
         <View style={styles.board} accessibilityLabel="Spielfeld">
           {Array.from({ length: 6 }, (_, row) => {
             const guess = game.guesses[row];
-            const value = guess?.value.toLocaleUpperCase("de-DE") ?? (row === game.guesses.length && game.status === "playing" ? draft : "");
+            const value = guess?.value.toLocaleUpperCase("de-DE") ?? (row === game.guesses.length && game.status === "playing" ? draft.toLocaleUpperCase("de-DE") : "");
             return <View style={styles.boardRow} key={row}>
               {Array.from({ length: 5 }, (_, column) => {
                 const mark = guess?.marks[column];
@@ -88,24 +65,28 @@ export default function WebPrototype() {
           })}
         </View>
         <Text accessibilityLiveRegion="polite" style={styles.message}>{message || " "}</Text>
-        <View style={styles.keyboard}>
-          {rows.map((row, index) => <View style={styles.keyRow} key={row}>
-            {index === 2 && <Key label="↵" accessibilityLabel="Wort prüfen" onPress={() => input("ENTER")} wide />}
-            {Array.from(row, (letter) => <Key key={letter} label={letter} mark={letters[letter.toLocaleLowerCase("de-DE")]} onPress={() => input(letter)} />)}
-            {index === 2 && <Key label="⌫" accessibilityLabel="Buchstaben löschen" onPress={() => input("BACKSPACE")} wide />}
-          </View>)}
-        </View>
+        {game.status === "playing" && <View style={styles.inputRow}>
+          <TextInput
+            accessibilityLabel="Dein Wort"
+            placeholder="Dein Wort"
+            value={draft}
+            onChangeText={(value) => { setDraft(value); setMessage(""); }}
+            onSubmitEditing={submit}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            maxLength={5}
+            returnKeyType="go"
+            style={styles.input}
+          />
+          <Pressable accessibilityRole="button" onPress={submit} style={({ pressed }) => [styles.submit, pressed && { opacity: 0.7 }]}>
+            <Text style={styles.resetText}>Prüfen</Text>
+          </Pressable>
+        </View>}
         {game.status !== "playing" && <Animated.View entering={FadeIn.duration(200)}><Pressable accessibilityRole="button" onPress={reset} style={styles.reset}><Text style={styles.resetText}>Nochmal spielen</Text></Pressable></Animated.View>}
         <Text style={styles.footer}>Ein kleiner Test · Nur eine Auswahl an Wörtern · Kein Spielstand wird gespeichert</Text>
       </View>
     </ScrollView>
   );
-}
-
-function Key({ label, onPress, mark, wide, accessibilityLabel }: { label: string; onPress: () => void; mark?: string; wide?: boolean; accessibilityLabel?: string }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} onPress={onPress} style={({ pressed }) => [styles.key, wide && styles.wideKey, mark && mark !== "unused" ? { backgroundColor: colors[mark as WorttrefferTileMark] } : null, pressed && { opacity: 0.7 }]}>
-    <Text style={[styles.keyText, mark && mark !== "unused" ? styles.markedText : null]}>{label}</Text>
-  </Pressable>;
 }
 
 const styles = StyleSheet.create({
@@ -124,11 +105,9 @@ const styles = StyleSheet.create({
   tileText: { fontSize: 24, fontWeight: "800", color: "#233044" },
   markedText: { color: "#fff" },
   message: { minHeight: 24, marginTop: 16, fontSize: 14, fontWeight: "600", color: "#b05a3d", textAlign: "center" },
-  keyboard: { width: "100%", gap: 6, marginTop: 8 },
-  keyRow: { flexDirection: "row", justifyContent: "center", gap: 4 },
-  key: { flex: 1, maxWidth: 39, height: 46, borderRadius: 7, backgroundColor: "#e6e2dc", alignItems: "center", justifyContent: "center" },
-  wideKey: { flex: 1.5, maxWidth: 52, backgroundColor: "#d5d0c8" },
-  keyText: { fontSize: 14, fontWeight: "700", color: "#233044" },
+  inputRow: { flexDirection: "row", width: "100%", maxWidth: 320, gap: 8, marginTop: 8 },
+  input: { flex: 1, minHeight: 48, paddingHorizontal: 14, borderWidth: 2, borderColor: "#d5d0c8", borderRadius: 10, backgroundColor: "#fffdf9", color: "#233044", fontSize: 18 },
+  submit: { minHeight: 48, justifyContent: "center", paddingHorizontal: 20, borderRadius: 10, backgroundColor: "#ee6b3b" },
   reset: { marginTop: 20, paddingVertical: 13, paddingHorizontal: 24, borderRadius: 12, backgroundColor: "#ee6b3b" },
   resetText: { color: "#fff", fontSize: 15, fontWeight: "700" },
   footer: { marginTop: 28, fontSize: 12, color: "#91928f", textAlign: "center" },

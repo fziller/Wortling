@@ -7,6 +7,8 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 - German-first daily word puzzles for quick sessions.
 - Multiple lightweight game modes in one app instead of one clone mechanic.
 - Curated target words and puzzles selected randomly instead of random dictionary noise.
+- Editorial review excludes unsuitable English terms and laughter from solution pools without requiring their removal from accepted guesses.
+- Wortkasten and Wabenwort each draw from a larger generated pool of up to 720 boards.
 - Fully playable offline with local progress storage.
 - Network-dependent features such as analytics, notifications, and crash reporting must never block gameplay.
 - Mini-Kreuzwort and Wortsuche are hidden by default and can be shown with the locally stored beta-games switch in Settings. Hiding them preserves progress and statistics.
@@ -25,16 +27,16 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 | Silbenmix | Reassemble several German words from a shared pool of shuffled syllables. | Tap syllables into one word at a time, confirm a complete word, and use every syllable exactly once. Puzzles are generated from common curated words with German orthographic hyphenation patterns; only uniquely solvable complete word groups are included. |
 | Wortleiter | Transform a 4-letter start word into a target word. | Each accepted German word changes exactly one letter; moves, hints, and shortest paths share one dictionary. Familiar start/target pairs are checked offline for at least three differing positions and a shortest distance of three to six moves; detours remain unlimited. Results show the player's route alongside one optimal route. |
 | Wortcode | Crack a 5- to 7-letter word with Mastermind-style logic. | Each guess returns positional and non-positional match counts; fully absent or fully misplaced guesses are marked automatically, and manual notes can mark letters as included, exact, or absent. |
-| Mini-Kreuzwort | Fill a small crossword using clues. | New grids contain eight intersecting words generated ahead of time from Open Crossword Bank. Five incorrect complete word checks lose the round; play continues without a limit and a later solution remains a loss. |
-| Wortsuche | Find hidden words in a letter grid. | Find eight listed words in a pre-generated 10 × 10 grid by swiping or tapping endpoints. Words can run in eight directions. A hint marks the start of a missing word. |
+| Mini-Kreuzwort | Fill a small crossword using clues. | New grids contain eight intersecting words generated ahead of time from three clue variants for each of 300 classic target words, mixing three easy, three medium and two tricky clues. Five incorrect complete word checks lose the round; play continues without a limit and a later solution remains a loss. |
+| Wortsuche | Find hidden words in a letter grid. | Find eight listed words in a pre-generated 10 × 10 grid by swiping or tapping endpoints. Words can run in eight directions and overlap. New grids exclude umlauts. A hint marks the start of a missing word. |
 
-Mini-Kreuzwort switches direction when an intersection is tapped and highlights correctly checked words. After a result, players can return to the completed grid. Clue quality and data provenance still require review.
+Mini-Kreuzwort switches direction when an intersection is tapped and highlights correctly checked words. Every word must be checked before a win. After a result, players can return to the completed grid. Clue quality and data provenance still require review.
 
 Game instructions, descriptions, and result messages use concise language and reflect each game's rules.
 
 ## Current Features
 
-- A separate local React Native Web prototype provides a five-letter Worttreffer demo with a small test vocabulary and no saved progress or statistics. Run it with `yarn web:prototype` from `apps/mobile`.
+- A separate local React Native Web prototype provides a five-letter Worttreffer demo with a text input, a small test vocabulary, and no saved progress or statistics. Run it with `yarn web:prototype` from `apps/mobile`.
 - Wortkasten: freies Letter-Boxed-ähnliches Spiel (12 Kantenbuchstaben, Wortkette mit Kanten- und Anschlussregel). Wörter brauchen mindestens vier Buchstaben; die Validierung nutzt das vollständige statische 4- bis 12-Buchstaben-Wörterbuch statt einer Board-Teilliste. Keine Tageskniff-Zuordnung zum Launch; Generator liefert immutable Boards und kanonische Lösungen.
 - Random puzzle selection when opening a game without saved in-progress input; Anagramm chooses curated 5- to 8-letter words automatically (5%, 40%, 35%, 20% by length), Worttreffer chooses 4- to 7-letter words automatically, while Formwort and Wortcode choose 5-, 6-, or 7-letter words.
 - Tageskniffe: each Berlin day presents the same three immutable curated puzzles to every player. The first schedule covers three years and is generated at build time from reviewed target words; published days are never remapped when ordinary target pools change. From 26 October 2026 onward, Worttreffer, Formwort, Wortcode, Anagramm, and Galgenwort rotate through the bundles; prior three-game bundles remain unchanged.

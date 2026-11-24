@@ -3,7 +3,7 @@ import { usePostHog } from "posthog-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { interpolateColor, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { interpolateColor, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming, type SharedValue } from "react-native-reanimated";
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
@@ -33,12 +33,40 @@ const pick = (recent: readonly string[] = []): SearchPuzzle => {
 };
 const initial = (puzzle: SearchPuzzle, recent: string[] = []): State => ({ puzzleId: puzzle.id, found: [], hint: null, attempts: 0, status: "playing", recent: [puzzle.id, ...recent.filter((id) => id !== puzzle.id)].slice(0, 10) });
 
-function Tile({ letter, size, active, found, onPress, label }: { letter: string; size: number; active: boolean; found: boolean; onPress: () => void; label: string }) {
+type Drag = { startRow: number; startCol: number; endRow: number; endCol: number; active: boolean };
+function Tile({ letter, size, active, found, onPress, label, row, col, drag, error }: { letter: string; size: number; active: boolean; found: boolean; onPress: () => void; label: string; row: number; col: number; drag: SharedValue<Drag>; error: number }) {
   const value = useSharedValue(found ? 2 : active ? 1 : 0);
+  const flip = useSharedValue(0);
+  const shake = useSharedValue(0);
+  const errorOpacity = useSharedValue(0);
+  const previousFound = useRef(found);
+  const reduced = useReducedMotion();
   useEffect(() => { value.value = withTiming(found ? 2 : active ? 1 : 0, { duration: 200 }); }, [value, active, found]);
-  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], ["#ffffff", "#eed798", "#b9e8d5"]) }));
+  useEffect(() => {
+    if (found && !previousFound.current && !reduced) flip.value = withSequence(withTiming(90, { duration: 180 }), withTiming(0, { duration: 180 }));
+    previousFound.current = found;
+  }, [found, flip, reduced]);
+  useEffect(() => {
+    if (error) {
+      errorOpacity.value = withSequence(withTiming(1, { duration: 80 }), withDelay(140, withTiming(0, { duration: 200 })));
+      if (!reduced) shake.value = withSequence(withTiming(-4, { duration: 55 }), withTiming(4, { duration: 55 }), withTiming(-3, { duration: 55 }), withTiming(0, { duration: 55 }));
+    }
+  }, [error, errorOpacity, reduced, shake]);
+  const motion = useAnimatedStyle(() => ({ transform: [{ perspective: 500 }, { rotateY: `${flip.value}deg` }, { translateX: shake.value }] }));
+  const errorStyle = useAnimatedStyle(() => ({ opacity: errorOpacity.value }));
+  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], [tokens.palette.neutral[0], tokens.palette.warning[50], tokens.palette.success[50]]) }));
+  const outline = useAnimatedStyle(() => {
+    const d = drag.value;
+    const dr = d.endRow - d.startRow, dc = d.endCol - d.startCol;
+    const valid = dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc);
+    const distance = Math.max(Math.abs(dr), Math.abs(dc));
+    const r = row - d.startRow, c = col - d.startCol;
+    const step = Math.max(Math.abs(r), Math.abs(c));
+    const highlighted = d.active && valid && step <= distance && r === Math.sign(dr) * step && c === Math.sign(dc) * step;
+    return { opacity: highlighted ? 1 : 0 };
+  });
   return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
-    <Animated.View style={[styles.tile, { width: size, height: size }, animated]}><Text style={[styles.letter, { fontSize: Math.min(20, size * 0.52) }]}>{letter}</Text></Animated.View>
+    <Animated.View style={[styles.tile, { width: size, height: size }, animated, motion]}><Text style={[styles.letter, { fontSize: Math.min(20, size * 0.52) }]}>{letter}</Text><Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderWidth: 2, borderColor: tokens.color.primary, borderRadius: 3 }, outline]} /><Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderWidth: 2, borderColor: tokens.palette.danger[500], borderRadius: 3 }, errorStyle]} /></Animated.View>
   </Pressable>;
 }
 
@@ -56,6 +84,11 @@ export default function WortsucheScreen() {
   const [loaded, setLoaded] = useState(false);
   const [selected, setSelected] = useState<Cell | null>(null);
   const [message, setMessage] = useState("");
+  const [errorSelection, setErrorSelection] = useState<{ id: number; cells: string[] } | null>(null);
+  const errorTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resultTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const errorId = useRef(0);
+  useEffect(() => () => { if (errorTimer.current) clearTimeout(errorTimer.current); if (resultTimer.current) clearTimeout(resultTimer.current); }, []);
   const [confirm, setConfirm] = useState(false);
   const [resultVisible, setResultVisible] = useState(false);
   const [finishedAt, setFinishedAt] = useState<number | null>(null);
@@ -65,6 +98,7 @@ export default function WortsucheScreen() {
   const size = Math.max(20, Math.floor(Math.min((width - 40) / 10, Math.max(220, height - 140) / 10, 44)));
   const startX = useSharedValue(0);
   const startY = useSharedValue(0);
+  const drag = useSharedValue<Drag>({ startRow: 0, startCol: 0, endRow: 0, endCol: 0, active: false });
 
   useEffect(() => {
     captureEvent(posthog, "screen_viewed", { screen: GAME_ID, params: { dateKey } });
@@ -98,7 +132,8 @@ export default function WortsucheScreen() {
     stats.finish(outcome);
     setState((previous) => ({ ...previous, found, attempts, status: outcome }));
     setFinishedAt(Date.now());
-    setResultVisible(true);
+    if (outcome === "won") resultTimer.current = setTimeout(() => setResultVisible(true), 420);
+    else setResultVisible(true);
     if (outcome === "won") void wallet.onWin().catch(() => {});
     captureEvent(posthog, "game_completed", { gameId: GAME_ID, dateKey, durationMs: elapsedSeconds * 1000, attempts, outcome, success: outcome === "won" });
   }
@@ -109,6 +144,13 @@ export default function WortsucheScreen() {
     const attempts = state.attempts + 1;
     setSelected(null);
     if (index < 0 || state.found.includes(index)) {
+      const dr = to.row - from.row, dc = to.col - from.col;
+      const length = Math.max(Math.abs(dr), Math.abs(dc));
+      const straight = dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc);
+      const cells = straight ? Array.from({ length: length + 1 }, (_, i) => `${from.row + Math.sign(dr) * i},${from.col + Math.sign(dc) * i}`) : [`${from.row},${from.col}`, `${to.row},${to.col}`];
+      if (errorTimer.current) clearTimeout(errorTimer.current);
+      setErrorSelection({ id: ++errorId.current, cells });
+      errorTimer.current = setTimeout(() => setErrorSelection(null), 450);
       stats.recordRejectedGuess(index < 0 ? "Kein gesuchtes Wort." : "Das Wort hattest du schon.");
       setState((previous) => ({ ...previous, attempts }));
       setMessage(index < 0 ? "Hier liegt kein gesuchtes Wort." : "Dieses Wort hast du schon gefunden.");
@@ -132,8 +174,16 @@ export default function WortsucheScreen() {
     if ([from.row, from.col, to.row, to.col].some((n) => n < 0 || n > 9)) return;
     submit(from, to);
   }
-  const pan = Gesture.Pan().minDistance(8).onBegin((event) => { startX.value = event.x; startY.value = event.y; }).onEnd((event, success) => {
+  const pan = Gesture.Pan().enabled(loaded && state.status === "playing").minDistance(8).onBegin((event) => {
+    startX.value = event.x; startY.value = event.y;
+    const row = Math.floor(event.y / size), col = Math.floor(event.x / size);
+    drag.value = { startRow: row, startCol: col, endRow: row, endCol: col, active: true };
+  }).onUpdate((event) => {
+    drag.value = { ...drag.value, endRow: Math.floor(event.y / size), endCol: Math.floor(event.x / size) };
+  }).onEnd((event, success) => {
     if (success) runOnJS(swipe)(startX.value, startY.value, event.x, event.y);
+  }).onFinalize(() => {
+    drag.value = { ...drag.value, active: false };
   });
   async function hint() {
     const index = puzzle.words.findIndex((_, i) => !state.found.includes(i));
@@ -178,7 +228,7 @@ export default function WortsucheScreen() {
       actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}>
       <View style={styles.content}>
         <GestureDetector gesture={pan}><View>
-          {puzzle.grid.map((row, r) => <View key={r} style={styles.row}>{[...row].map((letter, c) => <Tile key={c} letter={letter} size={size} found={marked.has(`${r},${c}`)} active={(selected?.row === r && selected.col === c) || (hintCell?.row === r && hintCell.col === c)} label={`Zeile ${r + 1}, Spalte ${c + 1}, ${letter}`} onPress={() => tap({ row: r, col: c })} />)}</View>)}
+          {puzzle.grid.map((row, r) => <View key={r} style={styles.row}>{[...row].map((letter, c) => <Tile key={c} row={r} col={c} drag={drag} error={errorSelection?.cells.includes(`${r},${c}`) ? errorSelection.id : 0} letter={letter} size={size} found={marked.has(`${r},${c}`)} active={(selected?.row === r && selected.col === c) || (hintCell?.row === r && hintCell.col === c)} label={`Zeile ${r + 1}, Spalte ${c + 1}, ${letter}`} onPress={() => tap({ row: r, col: c })} />)}</View>)}
         </View></GestureDetector>
         <View style={styles.words}>{puzzle.words.map((word, index) => <Text key={word.word} style={[styles.word, state.found.includes(index) && styles.foundWord]}>{word.word}</Text>)}</View>
         {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
@@ -186,7 +236,7 @@ export default function WortsucheScreen() {
     </GameScreenFrame>
     <HelpModal visible={help.visible} title="Wortsuche" paragraphs={["Finde alle Wörter im Gitter. Sie können waagerecht, senkrecht oder diagonal und auch rückwärts stehen.", "Streiche über ein Wort oder tippe seinen Anfang und sein Ende an."]} onClose={help.close} />
     <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
-    <GameResultModal visible={resultVisible} title="Wortsuche" gameId={GAME_ID} dateKey={dateKey} outcome={state.status} success={state.status === "won"} message={state.status === "won" ? "Du hast alle Wörter gefunden." : "Die Lösung wurde aufgedeckt."} stats={[{ label: "Gefunden", value: state.found.length }, { label: "Versuche", value: state.attempts }]} actionLabel="Neues Rätsel" secondaryLabel="Gitter ansehen" onHome={() => setResultVisible(false)} onNext={next}
+    <GameResultModal visible={resultVisible} title="Wortsuche" gameId={GAME_ID} dateKey={dateKey} outcome={state.status} success={state.status === "won"} message={state.status === "won" ? "Du hast alle Wörter gefunden." : "Die Lösung wurde aufgedeckt."} stats={[{ label: "Gefunden", value: state.found.length }, { label: "Versuche", value: state.attempts }]} actionLabel="Neues Rätsel" onViewGrid={() => setResultVisible(false)} onHome={() => router.replace("/")} onNext={next}
       onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })}
       onFeedback={(rating) => captureEvent(posthog, "game_feedback_submitted", { gameId: GAME_ID, dateKey, rating, outcome: state.status })}
       onShare={() => captureEvent(posthog, "result_shared", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status })}

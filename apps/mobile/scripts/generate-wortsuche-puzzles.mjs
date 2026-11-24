@@ -10,8 +10,8 @@ const sources = [
 ];
 const words = [...new Set(sources.flatMap((source) => {
   const text = readFileSync(`${root}/src/games/${source}`, "utf8");
-  return [...text.matchAll(/"([a-zäöüß]{4,8})"/g)].map((match) => match[1].toLocaleUpperCase("de-DE"));
-}))].filter((word) => word.length >= 4 && word.length <= 8 && /^[A-ZÄÖÜ]+$/.test(word));
+  return [...text.matchAll(/"([a-z]{4,8})"/g)].map((match) => match[1].toLocaleUpperCase("de-DE"));
+}))].filter((word) => word.length >= 4 && word.length <= 8 && /^[A-Z]+$/.test(word));
 
 let seed = 386921;
 function random() {
@@ -27,7 +27,7 @@ function shuffle(items) {
   return result;
 }
 const directions = [-1, 0, 1].flatMap((dr) => [-1, 0, 1].filter((dc) => dr || dc).map((dc) => [dr, dc]));
-const alphabet = "EEEEEEENNNNIIIIISSSSRRRRAAAATTTTDDHHUULLGGOMBCFWKZPVÄÖÜ";
+const alphabet = "EEEEEEENNNNIIIIISSSSRRRRAAAATTTTDDHHUULLGGOMBCFWKZPV";
 const puzzles = [];
 const seen = new Set();
 for (let attempt = 0; puzzles.length < 1000 && attempt < 5000; attempt++) {
@@ -38,17 +38,20 @@ for (let attempt = 0; puzzles.length < 1000 && attempt < 5000; attempt++) {
     if (placed.some((item) => item.word.includes(word) || word.includes(item.word))) continue;
     const positions = shuffle(Array.from({ length: 100 }, (_, i) => [Math.floor(i / 10), i % 10]));
     let chosen;
+    let bestOverlap = -1;
     for (const [row, col] of positions) {
       for (const [dr, dc] of shuffle(directions)) {
         const endRow = row + dr * (word.length - 1);
         const endCol = col + dc * (word.length - 1);
         if (endRow < 0 || endRow >= 10 || endCol < 0 || endCol >= 10) continue;
         if ([...word].every((letter, i) => !board[row + dr * i][col + dc * i] || board[row + dr * i][col + dc * i] === letter)) {
-          chosen = { word, row, col, dr, dc };
-          break;
+          const overlap = [...word].filter((_, i) => board[row + dr * i][col + dc * i]).length;
+          if (overlap > bestOverlap) {
+            chosen = { word, row, col, dr, dc };
+            bestOverlap = overlap;
+          }
         }
       }
-      if (chosen) break;
     }
     if (chosen) {
       [...word].forEach((letter, i) => { board[chosen.row + chosen.dr * i][chosen.col + chosen.dc * i] = letter; });
@@ -56,6 +59,12 @@ for (let attempt = 0; puzzles.length < 1000 && attempt < 5000; attempt++) {
     }
   }
   if (placed.length !== 8) continue;
+  const occupied = new Map();
+  for (const item of placed) for (let i = 0; i < item.word.length; i++) {
+    const key = `${item.row + item.dr * i},${item.col + item.dc * i}`;
+    occupied.set(key, (occupied.get(key) ?? 0) + 1);
+  }
+  if ([...occupied.values()].filter((count) => count > 1).length < 3) continue;
   for (const row of board) for (let col = 0; col < 10; col++) if (!row[col]) row[col] = alphabet[Math.floor(random() * alphabet.length)];
   const unique = placed.every(({ word }) => {
     let matches = 0;
@@ -67,7 +76,7 @@ for (let attempt = 0; puzzles.length < 1000 && attempt < 5000; attempt++) {
   const key = placed.map(({ word }) => word).sort().join(",");
   if (!unique || seen.has(key)) continue;
   seen.add(key);
-  puzzles.push({ id: `wortsuche-v1-${puzzles.length + 1}`, version: 1, grid: board.map((row) => row.join("")), words: placed });
+  puzzles.push({ id: `wortsuche-v5-${puzzles.length + 1}`, version: 5, grid: board.map((row) => row.join("")), words: placed });
 }
 if (puzzles.length !== 1000) throw new Error(`Only ${puzzles.length} Wortsuche puzzles generated`);
 mkdirSync(`${root}/src/games/wortsuche/generated`, { recursive: true });

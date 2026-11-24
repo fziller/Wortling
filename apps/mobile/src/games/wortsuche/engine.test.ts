@@ -15,7 +15,10 @@ describe("Wortsuche", () => {
     expect(new Set(wortsuchePuzzles.map((puzzle) => puzzle.id)).size).toBe(1000);
     for (const puzzle of wortsuchePuzzles) {
       expect(puzzle.grid).toHaveLength(10);
+      expect(puzzle.grid.join("")).toMatch(/^[A-Z]+$/);
       expect(puzzle.words).toHaveLength(8);
+      const allCells = puzzle.words.flatMap(wordCells).map(({ row, col }) => `${row},${col}`);
+      expect(new Set(allCells.filter((cell, i) => allCells.indexOf(cell) !== i)).size).toBeGreaterThanOrEqual(3);
       for (const word of puzzle.words) {
         expect(wordCells(word).map(({ row, col }) => puzzle.grid[row]?.[col]).join("")).toBe(word.word);
       }
