@@ -177,7 +177,7 @@ const puzzles = generated.map((item, index) => {
   const flattened = item.targets.flatMap((target) => target.syllables);
   return {
   id: `silbenmix-${String(index + 1).padStart(4, "0")}`,
-   version: 2,
+   version: 5,
   difficulty: item.difficulty,
   targetIndexes: item.targets.map(wordIndex),
   tileOrder: shuffled(flattened.map((_, syllableIndex) => syllableIndex)),

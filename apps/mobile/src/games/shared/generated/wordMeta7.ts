@@ -8085,6 +8085,12 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "amtgang",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "amtiere",
     "zipf": 1,
     "tier": "unknown",
@@ -18291,6 +18297,12 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "bauhelm",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "bauherr",
     "zipf": 1,
     "tier": "unknown",
@@ -27502,6 +27514,12 @@ export const generatedWordMeta = [
   },
   {
     "word": "bürette",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
+    "word": "burgbau",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -64281,6 +64299,12 @@ export const generatedWordMeta = [
     "bucket": "adj-flex"
   },
   {
+    "word": "hufspur",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "hüfteng",
     "zipf": 1,
     "tier": "unknown",
@@ -67552,6 +67576,12 @@ export const generatedWordMeta = [
   },
   {
     "word": "kambium",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
+    "word": "kambrik",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -112167,6 +112197,12 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "smombie",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "snacken",
     "zipf": 1,
     "tier": "unknown",
@@ -118725,6 +118761,12 @@ export const generatedWordMeta = [
     "bucket": "imperativ"
   },
   {
+    "word": "tabulos",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "tachtel",
     "zipf": 1,
     "tier": "unknown",
@@ -125272,6 +125314,12 @@ export const generatedWordMeta = [
   },
   {
     "word": "uhrglas",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
+    "word": "uhrturm",
     "zipf": 1,
     "tier": "unknown",
     "bucket": "base"
@@ -139833,6 +139881,12 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
+    "word": "zoombar",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
+  },
+  {
     "word": "zoomend",
     "zipf": 1,
     "tier": "unknown",
@@ -141349,6 +141403,12 @@ export const generatedWordMeta = [
     "zipf": 1,
     "tier": "unknown",
     "bucket": "konjunktiv"
+  },
+  {
+    "word": "zurande",
+    "zipf": 1,
+    "tier": "unknown",
+    "bucket": "base"
   },
   {
     "word": "zurasen",

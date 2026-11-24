@@ -21837,12 +21837,6 @@ export const generatedWordMeta = [
     "bucket": "genitive"
   },
   {
-    "word": "mölen",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "molke",
     "zipf": 1,
     "tier": "unknown",

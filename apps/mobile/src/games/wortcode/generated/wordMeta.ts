@@ -63627,12 +63627,6 @@ export const generatedWordMeta = [
     "bucket": "base"
   },
   {
-    "word": "simmen",
-    "zipf": 1,
-    "tier": "unknown",
-    "bucket": "base"
-  },
-  {
     "word": "simpel",
     "zipf": 3.62,
     "tier": "medium",
@@ -66763,6 +66757,12 @@ export const generatedWordMeta = [
     "zipf": 3.57,
     "tier": "medium",
     "bucket": "imperativ"
+  },
+  {
+    "word": "strike",
+    "zipf": 3.61,
+    "tier": "medium",
+    "bucket": "base"
   },
   {
     "word": "strikt",

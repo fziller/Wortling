@@ -3641,7 +3641,6 @@ export const generatedAllowedGuesses = [
   "mokka",
   "molch",
   "molen",
-  "mölen",
   "molke",
   "mölke",
   "molkt",
