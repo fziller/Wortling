@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { getScheduledDailyKniff, getScheduledDailyPuzzle, getScheduledDailyKniffDates } from "./schedule";
 import { dailyKniffSchedule } from "./generatedSchedule";
+import { generatedTargetWords as targets5 } from "@/games/between/generated/targetWords";
+import { generatedTargetWords as targets6 } from "@/games/wortcode/generated/targetWords";
+import { generatedTargetWords as targets7 } from "@/games/shared/generated/targetWords7";
 
 describe("Daily Kniff schedule", () => {
   it("preserves the published schedule through 2026-11-21", async () => {
@@ -51,6 +54,16 @@ describe("Daily Kniff schedule", () => {
     expect(dates[0]).toBe("2026-10-22");
     expect(dates.at(-1)).toBe("2029-10-21");
     expect(dates).toHaveLength(1096);
+  });
+
+  it("uses reviewed target words for every date after the published cutoff", () => {
+    const targets = { 5: new Set<string>(targets5), 6: new Set<string>(targets6), 7: new Set<string>(targets7) };
+    for (const [date, bundle] of Object.entries(dailyKniffSchedule)) {
+      if (date <= "2026-11-24") continue;
+      for (const puzzle of bundle.puzzles) {
+        expect(targets[puzzle.wordLength].has(puzzle.answer), `${date}: ${puzzle.answer}`).toBe(true);
+      }
+    }
   });
 
   it("keeps every bundle eligible, distinct, and difficulty-balanced", () => {
