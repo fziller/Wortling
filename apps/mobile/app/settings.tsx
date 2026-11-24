@@ -16,7 +16,7 @@ import { createDailyKniffeSeed, generateDailyKniffe } from "@/dailyKniffe";
 import { tokens } from "@/design/tokens";
 import { gameRegistry, games } from "@/games/registry";
 import { clearDailyKniffeSeedOverride, loadDailyKniffeSeedOverride, saveDailyKniffeSeedOverride } from "@/storage/dailyKniffeDev";
-import { loadNotificationSettings, saveNotificationSettings, NotificationSettings } from "@/storage/settings";
+import { loadBetaGamesEnabled, loadNotificationSettings, saveBetaGamesEnabled, saveNotificationSettings, NotificationSettings } from "@/storage/settings";
 import { getBucketBooleans, getPreset, loadWordBucketSettings, saveWordBucketSettings, type WordBucketPreset, type WordBucketSettings } from "@/storage/wordBuckets";
 import { requestNotificationPermission } from "@/notifications/register";
 import { presentDevNotification, scheduleDailyReminder, scheduleHintWalletFullReminder } from "@/notifications/scheduler";
@@ -43,6 +43,8 @@ export default function SettingsScreen() {
     unfinishedEnabled: true,
   });
   const [notificationsGranted, setNotificationsGranted] = useState(false);
+  const [betaGamesEnabled, setBetaGamesEnabled] = useState(false);
+  const [betaGamesLoaded, setBetaGamesLoaded] = useState(false);
   const [bucketSettings, setBucketSettings] = useState<WordBucketSettings>({ erweitert: false, hart: false });
   const [dailyKniffeSeedOverride, setDailyKniffeSeedOverride] = useState<number | undefined>();
   const [hintWallet, setHintWallet] = useState<HintWallet | null>(null);
@@ -66,6 +68,10 @@ export default function SettingsScreen() {
       })
       .catch(() => {});
     loadWordBucketSettings().then(setBucketSettings);
+    loadBetaGamesEnabled().then((enabled) => {
+      setBetaGamesEnabled(enabled);
+      setBetaGamesLoaded(true);
+    });
     if (isDebugBuild) {
       loadDailyKniffeSeedOverride().then(setDailyKniffeSeedOverride);
       loadHintWallet().then(setHintWallet);
@@ -138,6 +144,17 @@ export default function SettingsScreen() {
     setBucketSettings(next);
     await saveWordBucketSettings(next);
     captureEvent(posthog, "settings_changed", { key: "word_bucket", value: preset });
+  }
+
+  async function toggleBetaGames() {
+    const enabled = !betaGamesEnabled;
+    try {
+      await saveBetaGamesEnabled(enabled);
+      setBetaGamesEnabled(enabled);
+      captureEvent(posthog, "settings_changed", { key: "beta_games", value: String(enabled) });
+    } catch {
+      Alert.alert("Einstellung nicht gespeichert", "Bitte versuche es erneut.");
+    }
   }
 
   function adjustHour(delta: number) {
@@ -310,6 +327,19 @@ export default function SettingsScreen() {
               <PresetRow title="Hart" description="Zusätzlich schwierigere Wortformen, zum Beispiel gesagt und sähe." selected={getPreset(bucketSettings) === "hart"} onPress={() => selectPreset("hart")} />
             </View>
             <Text style={styles.versionText}>Änderungen gelten ab der nächsten freien Runde.</Text>
+          </AppCard>
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(130).duration(tokens.motion.normal)}>
+          <AppCard>
+            <Text style={styles.cardTitle}>Beta-Spiele</Text>
+            <View style={styles.toggleRow}>
+              <View style={{ flex: 1, paddingRight: 12 }}>
+                <Text style={styles.toggleLabel}>Beta-Spiele anzeigen</Text>
+                <Text style={styles.bucketDesc}>Zeigt Wortsuche und Mini-Kreuzwort auf der Startseite. Die Spiele sind noch in Entwicklung.</Text>
+              </View>
+              <AnimatedSwitch label="Beta-Spiele anzeigen" checked={betaGamesEnabled} onPress={toggleBetaGames} disabled={!betaGamesLoaded} />
+            </View>
           </AppCard>
         </Animated.View>
 

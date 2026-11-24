@@ -30,6 +30,7 @@ import { hasUnfinishedArchivedDailyKniffe } from "@/dailyKniffe/archive";
 import { loadCurrentWinDayStreak } from "@/stats/freeStats";
 import { isStartedProgress, loadProgressForGames, type StoredProgress } from "@/storage/progress";
 import { hydrateRecentRounds } from "@/storage/recentRounds";
+import { loadBetaGamesEnabled } from "@/storage/settings";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -45,13 +46,15 @@ export default function HomeScreen() {
   const [seedOverride, setSeedOverride] = useState<number | undefined>();
   const [dailyRewardSeen, setDailyRewardSeen] = useState(true);
   const [hasUnfinishedArchive, setHasUnfinishedArchive] = useState(false);
+  const [betaGamesEnabled, setBetaGamesEnabled] = useState(false);
   const completedEventIds = useRef(new Set<string>());
   const celebratedDateKeys = useRef(new Set<string>());
   const dismissedNews = useRef<string | null>(null);
   const viewedNews = useRef<string | null>(null);
   const orderedGames = homeOrder
     .map((id) => games.find((game) => game.id === id))
-    .filter((game): game is (typeof games)[number] => Boolean(game));
+    .filter((game): game is (typeof games)[number] => Boolean(game))
+    .filter((game) => betaGamesEnabled || (game.id !== "kreuzwort" && game.id !== "wortsuche"));
   const dailyKniffe = useMemo(() => generateDailyKniffe({
     dateKey,
     devConfig: { seedOverride },
@@ -80,6 +83,9 @@ export default function HomeScreen() {
       return true;
     });
     let mounted = true;
+    void loadBetaGamesEnabled().then((enabled) => {
+      if (mounted) setBetaGamesEnabled(enabled);
+    });
 
     Promise.all([
       loadDailyKniffeSeedOverride(),

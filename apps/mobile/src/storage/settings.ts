@@ -1,6 +1,19 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const STORAGE_KEY = "wortkniff:settings:notifications";
+const BETA_GAMES_KEY = "wortkniff:settings:betaGames";
+
+export async function loadBetaGamesEnabled(): Promise<boolean> {
+  try {
+    return (await AsyncStorage.getItem(BETA_GAMES_KEY)) === "true";
+  } catch {
+    return false;
+  }
+}
+
+export async function saveBetaGamesEnabled(enabled: boolean): Promise<void> {
+  await AsyncStorage.setItem(BETA_GAMES_KEY, String(enabled));
+}
 
 export type NotificationSettings = {
   enabled: boolean;

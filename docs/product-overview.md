@@ -9,6 +9,7 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 - Curated target words and puzzles selected randomly instead of random dictionary noise.
 - Fully playable offline with local progress storage.
 - Network-dependent features such as analytics, notifications, and crash reporting must never block gameplay.
+- Mini-Kreuzwort and Wortsuche are hidden by default and can be shown with the locally stored beta-games switch in Settings. Hiding them preserves progress and statistics.
 
 ## Current Games
 
