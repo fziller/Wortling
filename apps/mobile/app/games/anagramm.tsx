@@ -11,6 +11,7 @@ import { ContinueAfterLossModal } from "@/components/ContinueAfterLossModal";
 import { DraggableTile } from "@/components/DraggableTile";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
+import { VideoText } from "@/components/VideoText";
 import { HelpModal } from "@/components/HelpModal";
 import { HintableLetterTile } from "@/components/HintableLetterTile";
 import { ShakeView } from "@/components/ShakeView";
@@ -274,6 +275,7 @@ export default function AnagrammScreen() {
 
   return (
     <GameScreenFrame
+      dimVideoBackground
       actions={<View style={styles.actions}>{state.status === "playing" ? <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /> : null}{state.status === "playing" && !dailyScope ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}</View>}
       keyboard={{ disabled: state.status !== "playing", onBackspace: () => undefined, onLetter: () => undefined, onSubmit: submit, showBackspace: false, showLetters: false, showSubmit: true, submitDisabled: !canSubmit }}
       onBack={goBack}
@@ -283,11 +285,11 @@ export default function AnagrammScreen() {
       title="Anagramm"
     >
       <View style={styles.content}>
-        <Text style={styles.label}>BUCHSTABEN</Text>
+        <VideoText style={styles.label}>BUCHSTABEN</VideoText>
         <View style={[styles.tiles, { gap: tileLayout.gap + 3 }]}>
           {puzzle.shuffledLetters.map((letter, index) => <DraggableTile disabled={state.status !== "playing" || usedTiles.has(index)} key={`${letter}-${index}`} onDrop={(x, y) => dropPoolTile(index, x, y)} style={tileWrapperStyle}><LetterTile disabled={state.status !== "playing" || usedTiles.has(index)} label={letter} minHeight={tileMinHeight} onPress={() => place(index)} textSize={tileLayout.fontSize + 3} /></DraggableTile>)}
         </View>
-        <Text style={styles.label}>LÖSUNG</Text>
+        <VideoText style={styles.label}>LÖSUNG</VideoText>
         <ShakeView trigger={shakeTick}>
           <Animated.View layout={LinearTransition.springify().damping(18).stiffness(220)} style={[styles.tiles, { gap: tileLayout.gap }]}> 
             {state.placedTileIndices.map((tileIndex, index) => {
@@ -297,7 +299,7 @@ export default function AnagrammScreen() {
             })}
           </Animated.View>
         </ShakeView>
-        <Text style={styles.remaining}>{continuedAfterLoss ? "Fehler zählen nicht mehr." : `${Math.max(0, puzzle.maxAttempts - state.guesses.length)} Fehlversuche übrig`}</Text>
+        <VideoText style={styles.remaining}>{continuedAfterLoss ? "Fehler zählen nicht mehr." : `${Math.max(0, puzzle.maxAttempts - state.guesses.length)} Fehlversuche übrig`}</VideoText>
       </View>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Die Runde wird beendet und zählt nicht als gewonnen." onCancel={() => setGiveUpVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={giveUpVisible} />
       <ContinueAfterLossModal onContinue={continueAfterLoss} onGiveUp={reveal} showGiveUp={!dailyScope} visible={lossVisible} />

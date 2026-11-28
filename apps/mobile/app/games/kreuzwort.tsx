@@ -9,6 +9,7 @@ import { useGameStarted } from "@/analytics/useGameStarted";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
+import { VideoText } from "@/components/VideoText";
 import { HelpModal } from "@/components/HelpModal";
 import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
@@ -216,7 +217,7 @@ function CrosswordScreen() {
   }
 
   return <>
-    <GameScreenFrame title="Mini-Kreuzwort" progressLabel={state.overtime ? "Weiterraten · Runde verloren" : `${state.wrongChecks ?? 0}/5 Fehler`} onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
+    <GameScreenFrame dimVideoBackground title="Mini-Kreuzwort" progressLabel={state.overtime ? "Weiterraten · Runde verloren" : `${state.wrongChecks ?? 0}/5 Fehler`} onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
       actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}
       keyboard={{ disabled: !loaded || state.status !== "playing", onLetter: letter, onBackspace: backspace, onSubmit: submit }}>
       <View style={styles.content}>
@@ -239,9 +240,9 @@ function CrosswordScreen() {
             })}
           </View>)}
         </View>
-        <Text style={styles.clue}>{selectedWord + 1}/{puzzle.words.length} · {activeWord.vertical ? "Senkrecht" : "Waagerecht"}: {activeWord.clue}</Text>
+        <VideoText style={styles.clue}>{selectedWord + 1}/{puzzle.words.length} · {activeWord.vertical ? "Senkrecht" : "Waagerecht"}: {activeWord.clue}</VideoText>
         <View style={styles.actions}><SmallGameAction label="Vorheriger Hinweis" onPress={() => select((selectedWord + puzzle.words.length - 1) % puzzle.words.length)} /><SmallGameAction label="Nächster Hinweis" onPress={() => select((selectedWord + 1) % puzzle.words.length)} /></View>
-        {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
+        {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : null}
       </View>
     </GameScreenFrame>
     <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus und prüfe jedes Wort.", "Fünf falsch geprüfte vollständige Wörter verlieren die Runde. Danach kannst du unbegrenzt weiterraten."]} onClose={help.close} />

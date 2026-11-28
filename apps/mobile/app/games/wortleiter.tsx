@@ -18,6 +18,7 @@ import { useGameStarted } from "@/analytics/useGameStarted";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
+import { VideoText } from "@/components/VideoText";
 import { HelpModal } from "@/components/HelpModal";
 import { LetterInputTiles } from "@/components/LetterInputTiles";
 import { SmallGameAction } from "@/components/SmallGameAction";
@@ -358,6 +359,7 @@ export default function WortleiterScreen() {
 
   return (
     <GameScreenFrame
+      dimVideoBackground
       actions={state.status === "playing" ? (
         <View style={{ flexDirection: "row", flexShrink: 1, flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "center" }}>
           <SmallGameAction disabled={state.words.length <= 1} label="Zurück" onPress={undo} variant="tertiary" />
@@ -398,7 +400,7 @@ export default function WortleiterScreen() {
                 layout={LinearTransition.springify()}
                 style={styles.stepWrap}
               >
-                <Text style={styles.arrow}>↓</Text>
+                <VideoText style={styles.arrow}>↓</VideoText>
                 <LadderWord word={word} />
               </Animated.View>
             ))}
@@ -409,7 +411,7 @@ export default function WortleiterScreen() {
                 layout={LinearTransition.springify()}
                 style={styles.inputStep}
               >
-                <Text style={styles.arrow}>↓</Text>
+                <VideoText style={styles.arrow}>↓</VideoText>
                 <LetterInputTiles
                   cursorIndex={cursorIndex}
                   letters={inputLetters}
@@ -425,7 +427,7 @@ export default function WortleiterScreen() {
                 layout={LinearTransition.springify()}
                 style={styles.stepWrap}
               >
-                <Text style={styles.arrow}>↓</Text>
+                <VideoText style={styles.arrow}>↓</VideoText>
                 <LadderWord label="Ziel" target word={puzzle.targetWord} />
               </Animated.View>
             ) : null}
@@ -433,17 +435,17 @@ export default function WortleiterScreen() {
         </View>
 
         {message ? (
-          <Animated.Text entering={FadeInDown.duration(tokens.motion.normal)} key={message} style={styles.message}>
-            {message}
-          </Animated.Text>
+          <Animated.View entering={FadeInDown.duration(tokens.motion.normal)} key={message}>
+            <VideoText style={styles.message}>{message}</VideoText>
+          </Animated.View>
         ) : null}
 
         {state.status === "won" ? (
           <View style={styles.statusBlock}>
             {state.status === "won" ? (
-              <Text style={styles.rating}>
+              <VideoText style={styles.rating}>
                 {getWortleiterRating(puzzle, state)}
-              </Text>
+              </VideoText>
             ) : null}
           </View>
         ) : null}

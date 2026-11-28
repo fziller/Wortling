@@ -10,6 +10,7 @@ import { useGameStarted } from "@/analytics/useGameStarted";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
+import { VideoText } from "@/components/VideoText";
 import { HelpModal } from "@/components/HelpModal";
 import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
@@ -221,7 +222,7 @@ export default function WortsucheScreen() {
   const marked = new Set((state.status === "revealed" ? puzzle.words.map((_, i) => i) : state.found).flatMap((index) => wordCells(puzzle.words[index]!).map(({ row, col }) => `${row},${col}`)));
   const hintCell = state.hint === null ? null : puzzle.words[state.hint];
   return <>
-    <GameScreenFrame title="Wortsuche" progressLabel={`${state.found.length}/${puzzle.words.length} Wörter`} onBack={() => {
+    <GameScreenFrame dimVideoBackground title="Wortsuche" progressLabel={`${state.found.length}/${puzzle.words.length} Wörter`} onBack={() => {
       if (state.status === "playing" && (state.attempts || state.hint !== null)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts });
       router.back();
     }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
@@ -230,8 +231,8 @@ export default function WortsucheScreen() {
         <GestureDetector gesture={pan}><View>
           {puzzle.grid.map((row, r) => <View key={r} style={styles.row}>{[...row].map((letter, c) => <Tile key={c} row={r} col={c} drag={drag} error={errorSelection?.cells.includes(`${r},${c}`) ? errorSelection.id : 0} letter={letter} size={size} found={marked.has(`${r},${c}`)} active={(selected?.row === r && selected.col === c) || (hintCell?.row === r && hintCell.col === c)} label={`Zeile ${r + 1}, Spalte ${c + 1}, ${letter}`} onPress={() => tap({ row: r, col: c })} />)}</View>)}
         </View></GestureDetector>
-        <View style={styles.words}>{puzzle.words.map((word, index) => <Text key={word.word} style={[styles.word, state.found.includes(index) && styles.foundWord]}>{word.word}</Text>)}</View>
-        {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
+        <View style={styles.words}>{puzzle.words.map((word, index) => <VideoText key={word.word} style={[styles.word, state.found.includes(index) && styles.foundWord]}>{word.word}</VideoText>)}</View>
+        {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : null}
       </View>
     </GameScreenFrame>
     <HelpModal visible={help.visible} title="Wortsuche" paragraphs={["Finde alle Wörter im Gitter. Sie können waagerecht, senkrecht oder diagonal und auch rückwärts stehen.", "Streiche über ein Wort oder tippe seinen Anfang und sein Ende an."]} onClose={help.close} />

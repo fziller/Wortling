@@ -9,6 +9,7 @@ import { useGameStarted } from "@/analytics/useGameStarted";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
+import { VideoText } from "@/components/VideoText";
 import { HelpModal } from "@/components/HelpModal";
 import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
@@ -216,6 +217,7 @@ export default function WortkastenScreen() {
 
   return (
     <GameScreenFrame
+      dimVideoBackground
       actions={state.status === "playing" ? (
         <View style={styles.actionRow}>
           <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} />
@@ -266,19 +268,19 @@ export default function WortkastenScreen() {
             <Text style={styles.ruleChip}>Nach jedem Buchstaben Kante wechseln</Text>
           </View>
 
-          <Text style={styles.statusLabel}>{state.status === "playing" ? (state.chain.length ? "Das nächste Wort beginnt mit dem letzten Buchstaben davor." : "Nutze alle zwölf Buchstaben.") : "Runde beendet."}</Text>
+          <VideoText style={styles.statusLabel}>{state.status === "playing" ? (state.chain.length ? "Das nächste Wort beginnt mit dem letzten Buchstaben davor." : "Nutze alle zwölf Buchstaben.") : "Runde beendet."}</VideoText>
 
           {/* Current input */}
           <View style={styles.input}>
-            {input ? <View style={styles.inputLetters}>{Array.from(input).map((letter, index) => <View key={`${letter}-${index}`} style={styles.inputLetter}><Text style={styles.inputText}>{letter.toLocaleUpperCase("de-DE")}</Text></View>)}</View> : <Text style={styles.inputPlaceholder}>Wort antippen</Text>}
+            {input ? <View style={styles.inputLetters}>{Array.from(input).map((letter, index) => <View key={`${letter}-${index}`} style={styles.inputLetter}><Text style={styles.inputText}>{letter.toLocaleUpperCase("de-DE")}</Text></View>)}</View> : <VideoText style={styles.inputPlaceholder}>Wort antippen</VideoText>}
           </View>
 
           {/* Feedback message */}
-          <Text style={styles.message}>{message || ""}</Text>
+          {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : <Text style={styles.message}>{""}</Text>}
 
           {/* Chain */}
           <View style={styles.chain}>
-            {state.chain.length ? state.chain.map((word) => <Text key={word} style={styles.word}>{word.toLocaleUpperCase("de-DE")}</Text>) : <Text style={styles.empty}>Deine Wortkette erscheint hier.</Text>}
+            {state.chain.length ? state.chain.map((word) => <VideoText key={word} style={styles.word}>{word.toLocaleUpperCase("de-DE")}</VideoText>) : <VideoText style={styles.empty}>Deine Wortkette erscheint hier.</VideoText>}
           </View>
         </View>
       </ScrollView>

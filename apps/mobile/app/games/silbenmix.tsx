@@ -10,6 +10,7 @@ import { ConfirmModal } from "@/components/ConfirmModal";
 import { DraggableTile } from "@/components/DraggableTile";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
+import { VideoText } from "@/components/VideoText";
 import { HelpModal } from "@/components/HelpModal";
 import { ShakeView } from "@/components/ShakeView";
 import { SmallGameAction } from "@/components/SmallGameAction";
@@ -253,6 +254,7 @@ export default function SilbenmixScreen() {
 
   return (
     <GameScreenFrame
+      dimVideoBackground
       actions={state.status === "playing" ? <View style={styles.actions}>
         <SmallGameAction disabled={hintDisabled} label={`${hintLabel}: Start`} onPress={() => consumeHint("start")} />
         <SmallGameAction disabled={hintDisabled} label="💡 Paar" onPress={() => consumeHint("pair")} />
@@ -267,18 +269,18 @@ export default function SilbenmixScreen() {
       title="Silbenmix"
     >
       <View style={styles.wrap}>
-        <Text style={styles.sectionLabel}>DEIN WORT</Text>
+        <VideoText style={styles.sectionLabel}>DEIN WORT</VideoText>
         <ShakeView trigger={shakeTick}><Animated.View collapsable={false} layout={LinearTransition.springify().damping(18).stiffness(220)} ref={draftRef} style={styles.draft}>
           {state.selectedTileIds.length ? state.selectedTileIds.map((tileId) => {
             const tile = puzzle.tiles.find((item) => item.id === tileId);
             return tile ? <View collapsable={false} key={tile.id} ref={(view) => { if (view) selectedTileRefs.current.set(tile.id, view); else selectedTileRefs.current.delete(tile.id); }}><DraggableTile onDrop={(x, y) => dropSelectedTile(tile.id, x, y)}><SyllableTile label={tile.syllable} onPress={() => remove(tile.id)} selected /></DraggableTile></View> : null;
-          }) : <Text style={styles.emptyDraft}>Tippe unten Silben an.</Text>}
+          }) : <VideoText style={styles.emptyDraft}>Tippe unten Silben an.</VideoText>}
         </Animated.View></ShakeView>
-        <Text style={styles.sectionLabel}>SILBENPOOL</Text>
+        <VideoText style={styles.sectionLabel}>SILBENPOOL</VideoText>
         <View collapsable={false} ref={poolRef} style={styles.pool}>
           {puzzle.tiles.map((tile) => { const disabled = used.has(tile.id) || selected.has(tile.id) || state.status !== "playing"; return <DraggableTile disabled={disabled} key={tile.id} onDrop={(x, y) => dropPoolTile(tile.id, x, y)}><SyllableTile disabled={disabled} hinted={state.hintedTileIds.includes(tile.id)} label={tile.syllable} onPress={() => choose(tile.id)} /></DraggableTile>; })}
         </View>
-        <Text style={styles.sectionLabel}>GEFUNDEN</Text>
+        <VideoText style={styles.sectionLabel}>GEFUNDEN</VideoText>
         <ScrollView contentContainerStyle={styles.foundList} style={styles.foundScroll} showsVerticalScrollIndicator={false}>
           {puzzle.targets.map((target) => {
             const found = solvedIds.has(target.id) || revealedIds.has(target.id);

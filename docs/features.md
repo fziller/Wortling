@@ -10,6 +10,7 @@ Home features the Tageskniffe above compact game previews. Statistics highlight 
 
 Game screens use one of nine randomly selected, muted video loops on devices and simulators. Store screenshots use a static background.
 Individual action and keyboard controls use lightly translucent surfaces over moving videos. Wabenwort uses a dark video overlay and soft gradients behind light text.
+Anagramm, Silbenmix, Wortkasten, Wortleiter, Mini-Kreuzwort, and Wortsuche also use darkened video and softly shaded text where content sits directly over the video.
 
 Mini-Kreuzwort and Wortsuche are beta games hidden by default. The Settings switch “Beta-Spiele anzeigen” reveals their home cards and game-specific statistics. The choice stays on the device; hiding the games does not delete progress or statistics.
 
