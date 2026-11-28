@@ -36,7 +36,7 @@ Game instructions, descriptions, and result messages use concise language and re
 
 ## Current Features
 
-- Game screens use one of eight randomly selected, muted video loops on devices and simulators; store screenshots use a static background.
+- Game screens use one of nine randomly selected, muted video loops on devices and simulators; store screenshots use a static background.
 - Opaque game and action surfaces preserve contrast over moving backgrounds.
 - A separate local React Native Web prototype provides a five-letter Worttreffer demo with a text input, a small test vocabulary, and no saved progress or statistics. Run it with `yarn web:prototype` from `apps/mobile`.
 - Wortkasten: freies Letter-Boxed-ähnliches Spiel (12 Kantenbuchstaben, Wortkette mit Kanten- und Anschlussregel). Wörter brauchen mindestens vier Buchstaben; die Validierung nutzt das vollständige statische 4- bis 12-Buchstaben-Wörterbuch statt einer Board-Teilliste. Keine Tageskniff-Zuordnung zum Launch; Generator liefert immutable Boards und kanonische Lösungen.

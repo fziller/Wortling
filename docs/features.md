@@ -8,7 +8,7 @@ Wortkniff is an offline-first German word-game app. It provides short daily puzz
 
 Home features the Tageskniffe above compact game previews. Statistics highlight the lifetime summary above grouped details; Silbenmix presents solution reveal as a secondary action.
 
-Game screens use one of eight randomly selected, muted video loops on devices and simulators. Store screenshots use a static background.
+Game screens use one of nine randomly selected, muted video loops on devices and simulators. Store screenshots use a static background.
 Opaque game and action surfaces keep text and controls legible over the moving videos.
 
 Mini-Kreuzwort and Wortsuche are beta games hidden by default. The Settings switch “Beta-Spiele anzeigen” reveals their home cards and game-specific statistics. The choice stays on the device; hiding the games does not delete progress or statistics.

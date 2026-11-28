@@ -6,7 +6,8 @@ import { AppState, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const gameBackgroundVideos = [
-  require("../../assets/background/wortkniff-alpen-dorf-loop.mp4"),
+  require("../../assets/background/wortkniff-bergsee-hochformat-loop.mp4"),
+  require("../../assets/background/wortkniff-bergsee-loop.mp4"),
   require("../../assets/background/wortkniff-fenster-loop.mp4"),
   require("../../assets/background/wortkniff-lavendel-loop.mp4"),
   require("../../assets/background/wortkniff-loop-stabilisiert-16519540.mp4"),
