@@ -27,6 +27,7 @@ type GameScreenFrameProps = {
   keyboard?: GameKeyboardConfig;
   /** Wraps the content area in a ScrollView so short screens never bury the last board row. */
   contentScroll?: boolean;
+  dimVideoBackground?: boolean;
   /** Height the content area has left for its children. Games use it to fit board rows to the space they actually got. */
   onContentLayout?: (height: number) => void;
   onBack: () => void;
@@ -41,6 +42,7 @@ export function GameScreenFrame({
   children,
   keyboard,
   contentScroll = false,
+  dimVideoBackground = false,
   onContentLayout,
   onBack,
   onHelp,
@@ -62,6 +64,7 @@ export function GameScreenFrame({
       header={<GameHeader onBack={onBack} onHelp={onHelp} progressLabel={progressLabel} subtitle={subtitle} title={title} />}
       headerBackgroundColor={GAME_HEADER_BACKGROUND}
       videoBackground
+      dimVideoBackground={dimVideoBackground}
     >
       <View style={styles.shell}>
         {contentScroll ? (

@@ -23,13 +23,14 @@ type ScreenProps = PropsWithChildren<{
   header?: ReactNode;
   headerBackgroundColor?: string;
   videoBackground?: boolean;
+  dimVideoBackground?: boolean;
 }>;
 
-export function Screen({ children, header, headerBackgroundColor, videoBackground = false }: ScreenProps) {
+export function Screen({ children, header, headerBackgroundColor, videoBackground = false, dimVideoBackground = false }: ScreenProps) {
   if (!header) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        {videoBackground ? <GameBackground /> : null}
+        {videoBackground ? <GameBackground dimmed={dimVideoBackground} /> : null}
         <View style={styles.content}>{children}</View>
       </SafeAreaView>
     );
@@ -37,7 +38,7 @@ export function Screen({ children, header, headerBackgroundColor, videoBackgroun
 
   return (
     <View style={styles.safeArea}>
-      {videoBackground ? <GameBackground /> : null}
+      {videoBackground ? <GameBackground dimmed={dimVideoBackground} /> : null}
       <SafeAreaView
         edges={["top", "left", "right"]}
         style={[
@@ -55,11 +56,12 @@ export function Screen({ children, header, headerBackgroundColor, videoBackgroun
   );
 }
 
-function GameBackground() {
+function GameBackground({ dimmed }: { dimmed: boolean }) {
   return (
     <>
       <StaticGameBackground />
       {useStaticGameBackground ? null : <BackgroundVideo />}
+      {dimmed ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: tokens.surface.videoOverlay }]} /> : null}
     </>
   );
 }

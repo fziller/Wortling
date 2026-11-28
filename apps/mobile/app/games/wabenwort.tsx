@@ -1,4 +1,5 @@
 import { useRouter } from "expo-router";
+import { LinearGradient } from "expo-linear-gradient";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -241,6 +242,7 @@ export default function WabenwortScreen() {
 
   return (
     <GameScreenFrame
+      dimVideoBackground
       actions={state.status === "playing" ? <View style={styles.actionRow}><SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /><SmallGameAction label="Lösung anzeigen" onPress={() => setRevealVisible(true)} variant="reveal" /></View> : null}
       keyboard={{ disabled: state.status !== "playing", onBackspace: backspace, onLetter: addLetter, onSubmit: submit, showLetters: false, submitDisabled: !input }}
       onBack={goBack}
@@ -249,11 +251,12 @@ export default function WabenwortScreen() {
       title="Wabenwort"
     >
       <View style={styles.wrap}>
+        <LinearGradient pointerEvents="none" colors={[tokens.surface.videoTextShade, tokens.surface.videoTextClear, tokens.surface.videoTextShade, tokens.surface.videoTextShade, tokens.surface.videoTextClear]} locations={[0, 0.24, 0.48, 0.8, 1]} style={StyleSheet.absoluteFill} />
         <RankProgress rank={rank} found={foundCount} puzzle={puzzle} />
         <Honeycomb activeLetter={activeLetter} activeTick={activeLetterTick} centerLetter={puzzle.centerLetter} letters={puzzle.letters} onLetter={addLetter} />
-        <View style={styles.input}><Text style={[styles.inputText, styles.videoLabel]}>{input ? input.toLocaleUpperCase("de-DE") : "Wort eingeben"}</Text></View>
+        <View style={styles.input}><Text style={[styles.inputText, styles.videoLabel, !input && styles.placeholder]}>{input ? input.toLocaleUpperCase("de-DE") : "Wort eingeben"}</Text></View>
         <ScrollView contentContainerStyle={styles.foundContent} showsVerticalScrollIndicator={false} style={styles.foundList}>
-          {foundByLength.length ? foundByLength.map(([length, words]) => <View key={length} style={styles.wordGroup}><Text style={[styles.groupLabel, styles.videoLabel, { alignSelf: "flex-start" }]}>{length} BUCHSTABEN · {words.length}/{totalByLength.get(length) ?? words.length}</Text><View style={styles.wordWrap}>{words.map((word) => <Animated.View entering={FadeInDown.duration(tokens.motion.quick)} key={word} layout={LinearTransition.springify().damping(18).stiffness(220)} style={[styles.wordChip, getWabenwortWord(puzzle, word)?.isPangram && styles.pangramChip]}><Text style={styles.wordChipText}>{word.toLocaleUpperCase("de-DE")}</Text></Animated.View>)}</View></View>) : <Text style={[styles.emptyText, styles.videoLabel, { alignSelf: "center" }]}>Deine gefundenen Wörter erscheinen hier.</Text>}
+          {foundByLength.length ? foundByLength.map(([length, words]) => <View key={length} style={styles.wordGroup}><Text style={[styles.groupLabel, styles.videoLabel]}>{length} BUCHSTABEN · {words.length}/{totalByLength.get(length) ?? words.length}</Text><View style={styles.wordWrap}>{words.map((word) => <Animated.View entering={FadeInDown.duration(tokens.motion.quick)} key={word} layout={LinearTransition.springify().damping(18).stiffness(220)} style={[styles.wordChip, getWabenwortWord(puzzle, word)?.isPangram && styles.pangramChip]}><Text style={styles.wordChipText}>{word.toLocaleUpperCase("de-DE")}</Text></Animated.View>)}</View></View>) : <Text style={[styles.emptyText, styles.videoLabel]}>Noch keine Wörter gefunden</Text>}
         </ScrollView>
       </View>
       <ConfirmModal confirmLabel="Lösung zeigen" message="Alle verfügbaren Wörter werden angezeigt. Die Runde zählt nicht als geschafft." onCancel={() => setRevealVisible(false)} onConfirm={reveal} title="Lösung anzeigen?" visible={revealVisible} />
@@ -322,7 +325,8 @@ function HoneycombTile({ active, activeTick, center = false, letter, onPress, st
 }
 
 const styles = StyleSheet.create({
-  videoLabel: { backgroundColor: tokens.surface.videoLabel, borderRadius: tokens.radius.compact, overflow: "hidden", paddingHorizontal: tokens.space.xs, paddingVertical: 2, color: tokens.text.inverse },
+  videoLabel: { color: tokens.surface.raised, textShadowColor: tokens.color.shadow, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
+  placeholder: { fontSize: 19, letterSpacing: 0, fontFamily: tokens.font.ui.medium },
   wrap: { flex: 1, gap: tokens.space.sm }, actionRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm, justifyContent: "center" }, rankBlock: { gap: 5, paddingHorizontal: tokens.space.sm }, rankLabels: { flexDirection: "row", justifyContent: "space-between" }, rankLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.semibold, fontSize: 11, textTransform: "uppercase" }, rankLabelActive: { color: tokens.gameAccent.wabenwort }, track: { backgroundColor: tokens.color.line, borderRadius: 99, height: 8, overflow: "hidden" }, rankTick: { backgroundColor: tokens.color.card, borderRadius: 2, height: 8, position: "absolute", top: 0, width: 3 }, fill: { backgroundColor: tokens.color.warning, borderRadius: 99, height: "100%" }, fillGold: { backgroundColor: tokens.color.success }, honeyWrap: { alignItems: "center", height: 224, justifyContent: "center" }, honey: { height: 212, width: 232 }, hexPressable: { height: 76, position: "absolute", width: 76 }, hex: { alignItems: "center", height: 76, justifyContent: "center", width: 76 }, centerHex: { left: 78, top: 68 }, r0l: { left: 39, top: 0 }, r0r: { left: 117, top: 0 }, r1l: { left: 0, top: 68 }, r1r: { left: 156, top: 68 }, r2l: { left: 39, top: 136 }, r2r: { left: 117, top: 136 }, input: { alignItems: "center", minHeight: 47 }, inputText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 24, letterSpacing: 2 }, inputHint: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, minHeight: 18, textAlign: "center" }, foundList: { flex: 1, minHeight: 0 }, foundContent: { gap: tokens.space.sm, paddingBottom: tokens.space.xs }, emptyText: { color: tokens.color.muted, fontFamily: tokens.font.ui.regular, paddingVertical: tokens.space.md, textAlign: "center" }, wordGroup: { gap: 4 }, groupLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.semibold, fontSize: 10, letterSpacing: 1 }, wordWrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 }, wordChip: { backgroundColor: tokens.surface.card, borderColor: tokens.border.subtle, borderRadius: tokens.radius.pill, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 4 }, pangramChip: { backgroundColor: "#FFF0C7", borderColor: "#E0AF28" }, wordChipText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 12 },
 });
 const outerPositions = [styles.r0l, styles.r0r, styles.r1l, styles.r1r, styles.r2l, styles.r2r];
