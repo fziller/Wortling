@@ -269,7 +269,7 @@ export default function WabenwortScreen() {
 function TextShade() {
   return (
     <View pointerEvents="none" style={styles.textShade}>
-      <Image source={require("../../assets/background/text-shade.png")} resizeMode="stretch" style={StyleSheet.absoluteFill} />
+      <Image source={require("../../assets/background/text-shade.png")} resizeMode="stretch" style={styles.textShadeImage} />
     </View>
   );
 }
@@ -338,6 +338,7 @@ const styles = StyleSheet.create({
   shadedText: { alignSelf: "center", maxWidth: "100%", paddingHorizontal: tokens.space.lg, paddingVertical: tokens.space.sm },
   emptyLabel: { paddingVertical: 0 },
   textShade: { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
+  textShadeImage: { width: "100%", height: "100%" },
   textArea: { flex: 1, minHeight: 0 },
   wrap: { flex: 1, gap: tokens.space.sm }, actionRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm, justifyContent: "center" }, rankBlock: { gap: 5, paddingHorizontal: tokens.space.sm }, rankLabels: { flexDirection: "row", justifyContent: "space-between" }, rankLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.semibold, fontSize: 11, textTransform: "uppercase" }, rankLabelActive: { color: tokens.gameAccent.wabenwort }, track: { backgroundColor: tokens.color.line, borderRadius: 99, height: 8, overflow: "hidden" }, rankTick: { backgroundColor: tokens.color.card, borderRadius: 2, height: 8, position: "absolute", top: 0, width: 3 }, fill: { backgroundColor: tokens.color.warning, borderRadius: 99, height: "100%" }, fillGold: { backgroundColor: tokens.color.success }, honeyWrap: { alignItems: "center", height: 224, justifyContent: "center" }, honey: { height: 212, width: 232 }, hexPressable: { height: 76, position: "absolute", width: 76 }, hex: { alignItems: "center", height: 76, justifyContent: "center", width: 76 }, centerHex: { left: 78, top: 68 }, r0l: { left: 39, top: 0 }, r0r: { left: 117, top: 0 }, r1l: { left: 0, top: 68 }, r1r: { left: 156, top: 68 }, r2l: { left: 39, top: 136 }, r2r: { left: 117, top: 136 }, input: { alignItems: "center", minHeight: 47 }, inputText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 24, letterSpacing: 2 }, inputHint: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, minHeight: 18, textAlign: "center" }, foundList: { flex: 1, minHeight: 0 }, foundContent: { gap: tokens.space.sm, paddingBottom: tokens.space.xs }, emptyText: { color: tokens.color.muted, fontFamily: tokens.font.ui.regular, paddingVertical: tokens.space.md, textAlign: "center" }, wordGroup: { gap: 4 }, groupLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.semibold, fontSize: 10, letterSpacing: 1 }, wordWrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 }, wordChip: { backgroundColor: tokens.surface.card, borderColor: tokens.border.subtle, borderRadius: tokens.radius.pill, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 4 }, pangramChip: { backgroundColor: "#FFF0C7", borderColor: "#E0AF28" }, wordChipText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 12 },
 });
