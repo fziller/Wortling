@@ -263,11 +263,6 @@ export default function WortkastenScreen() {
             </View>
           </View>
 
-          <View style={styles.ruleRow}>
-            <Text style={styles.ruleChip}>Mindestens 4 Buchstaben</Text>
-            <Text style={styles.ruleChip}>Nach jedem Buchstaben Kante wechseln</Text>
-          </View>
-
           <VideoText style={styles.statusLabel}>{state.status === "playing" ? (state.chain.length ? "Das nächste Wort beginnt mit dem letzten Buchstaben davor." : "Nutze alle zwölf Buchstaben.") : "Runde beendet."}</VideoText>
 
           {/* Current input */}
@@ -353,8 +348,6 @@ const styles = StyleSheet.create({
   letterText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 25 },
   letterTextMuted: { color: tokens.color.muted },
    letterTextLocked: { color: tokens.color.primary, fontFamily: tokens.font.ui.semibold },
-   ruleRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.xs, justifyContent: "center" },
-   ruleChip: { backgroundColor: tokens.surface.control, borderRadius: tokens.radius.badge, color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 12, paddingHorizontal: tokens.space.sm, paddingVertical: 4 },
    statusLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, lineHeight: 18, textAlign: "center", minHeight: 20, paddingTop: 2 },
    input: { alignItems: "center", minHeight: 44, justifyContent: "center" },
    inputLetters: { flexDirection: "row", gap: 5 },
