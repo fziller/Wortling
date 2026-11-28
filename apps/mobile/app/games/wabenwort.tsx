@@ -1,8 +1,7 @@
 import { useRouter } from "expo-router";
-import { LinearGradient } from "expo-linear-gradient";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeInDown, LinearTransition, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
 
 import { captureEvent } from "@/analytics/events";
@@ -270,9 +269,7 @@ export default function WabenwortScreen() {
 function TextShade() {
   return (
     <View pointerEvents="none" style={styles.textShade}>
-      {[0.08, 0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25, 0.08].map((opacity, index) => (
-        <LinearGradient key={index} colors={[tokens.surface.videoTextClear, tokens.surface.videoTextShade, tokens.surface.videoTextClear]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1, opacity }} />
-      ))}
+      <Image source={require("../../assets/background/text-shade.png")} resizeMode="stretch" style={StyleSheet.absoluteFill} />
     </View>
   );
 }
