@@ -98,10 +98,14 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 0,
     paddingTop: CONTENT_INSET_TOP,
+    backgroundColor: tokens.surface.card,
+    borderRadius: tokens.radius.surface,
   },
   contentScroll: {
     flex: 1,
     minHeight: 0,
+    backgroundColor: tokens.surface.card,
+    borderRadius: tokens.radius.surface,
   },
   scrollContent: {
     flexGrow: 1,
@@ -111,6 +115,8 @@ const styles = StyleSheet.create({
     gap: tokens.space.sm,
     marginHorizontal: -tokens.space.sm,
     paddingHorizontal: tokens.space.xs,
+    backgroundColor: tokens.surface.card,
+    borderRadius: tokens.radius.control,
   },
   actions: {
     alignItems: "center",

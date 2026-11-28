@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     elevation: tokens.shadow.raised.elevation,
   },
   disabled: {
-    backgroundColor: tokens.state.disabledControl,
+    backgroundColor: tokens.state.disabledSurface,
     shadowOpacity: 0,
     elevation: 0,
   },

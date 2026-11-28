@@ -87,7 +87,7 @@ function KeyboardKey({ accessibilityLabel, children, disabled, hitSlop, onPress,
   }, [disabled, disabledProgress]);
 
   const animatedStyle = useAnimatedStyle(() => ({
-    opacity: 1 - disabledProgress.value * 0.36,
+    opacity: 1 - disabledProgress.value * 0.1,
     transform: [{ scale: 1 - pressed.value * 0.035 }],
   }));
 
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     flex: 0.85,
     borderWidth: 1,
     borderColor: tokens.border.control,
-    backgroundColor: "transparent",
+    backgroundColor: tokens.surface.tile,
   },
   keyText: {
     color: tokens.color.ink,
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     borderColor: tokens.state.disabledSurface,
   },
   disabledAction: {
-    backgroundColor: tokens.state.disabledControl,
+    backgroundColor: tokens.state.disabledSurface,
     borderColor: tokens.border.hairline,
   },
   disabledActionText: {
