@@ -35,16 +35,15 @@ const styles = StyleSheet.create({
   },
   tertiary: {
     borderColor: tokens.border.control,
-    backgroundColor: "transparent",
+    backgroundColor: tokens.surface.raised,
   },
   reveal: {
     borderColor: tokens.border.strong,
-    backgroundColor: tokens.surface.chip,
+    backgroundColor: tokens.surface.subdued,
   },
   disabled: {
-    backgroundColor: "transparent",
-    borderColor: tokens.border.hairline,
-    opacity: 0.56,
+    backgroundColor: tokens.state.disabledSurface,
+    borderColor: tokens.border.subtle,
   },
   text: {
     fontSize: 12,
