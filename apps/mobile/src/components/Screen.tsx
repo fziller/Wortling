@@ -6,11 +6,16 @@ import { AppState, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const gameBackgroundVideos = [
-  require("../../assets/background/wortkniff-blaetter-loop.mp4"),
+  require("../../assets/background/wortkniff-alpen-dorf-loop.mp4"),
+  require("../../assets/background/wortkniff-fenster-loop.mp4"),
+  require("../../assets/background/wortkniff-lavendel-loop.mp4"),
+  require("../../assets/background/wortkniff-loop-stabilisiert-16519540.mp4"),
   require("../../assets/background/wortkniff-regen-loop-lang.mp4"),
+  require("../../assets/background/wortkniff-schilf-loop.mp4"),
   require("../../assets/background/wortkniff-see-loop.mp4"),
+  require("../../assets/background/wortkniff-sonnenuntergang-loop.mp4"),
   require("../../assets/background/wortkniff-wald-loop.mp4"),
-  require("../../assets/background/wortkniff-wasser-loop.mp4"),
+  require("../../assets/background/wortkniff-wolken-statisch-loop.mp4"),
 ];
 
 const useStaticGameBackground = process.env.EXPO_PUBLIC_STORE_SCREENSHOTS === "1";
