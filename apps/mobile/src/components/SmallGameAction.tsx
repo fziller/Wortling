@@ -31,18 +31,18 @@ const styles = StyleSheet.create({
   largeButton: { minHeight: 44, paddingHorizontal: tokens.space.md, paddingVertical: tokens.space.sm },
   secondary: {
     borderColor: tokens.border.strong,
-    backgroundColor: tokens.surface.raised,
+    backgroundColor: tokens.surface.videoControl,
   },
   tertiary: {
     borderColor: tokens.border.control,
-    backgroundColor: tokens.surface.raised,
+    backgroundColor: tokens.surface.videoControl,
   },
   reveal: {
     borderColor: tokens.border.strong,
-    backgroundColor: tokens.surface.subdued,
+    backgroundColor: tokens.surface.videoControl,
   },
   disabled: {
-    backgroundColor: tokens.state.disabledSurface,
+    backgroundColor: tokens.surface.videoDisabled,
     borderColor: tokens.border.subtle,
   },
   text: {

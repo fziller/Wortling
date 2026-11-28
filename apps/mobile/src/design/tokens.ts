@@ -33,6 +33,8 @@ export const tokens = {
     tile: "#FFFDF8",
     keyboard: "rgba(255, 253, 248, 0.94)",
     input: "rgba(255, 253, 248, 0.92)",
+    videoControl: "rgba(255, 253, 248, 0.90)",
+    videoDisabled: "rgba(229, 215, 197, 0.92)",
     subdued: "#FFF1E8",
   },
   text: {

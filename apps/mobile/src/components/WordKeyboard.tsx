@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: tokens.radius.tile,
-    backgroundColor: tokens.surface.tile,
+    backgroundColor: tokens.surface.videoControl,
     borderWidth: 1,
     borderColor: tokens.border.control,
   },
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     flex: 0.85,
     borderWidth: 1,
     borderColor: tokens.border.control,
-    backgroundColor: tokens.surface.tile,
+    backgroundColor: tokens.surface.videoControl,
   },
   keyText: {
     color: tokens.color.ink,
@@ -169,11 +169,11 @@ const styles = StyleSheet.create({
     color: "white"
   },
   disabledKey: {
-    backgroundColor: tokens.state.disabledSurface,
+    backgroundColor: tokens.surface.videoDisabled,
     borderColor: tokens.state.disabledSurface,
   },
   disabledAction: {
-    backgroundColor: tokens.state.disabledSurface,
+    backgroundColor: tokens.surface.videoDisabled,
     borderColor: tokens.border.hairline,
   },
   disabledActionText: {

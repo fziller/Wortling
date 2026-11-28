@@ -37,7 +37,7 @@ Game instructions, descriptions, and result messages use concise language and re
 ## Current Features
 
 - Game screens use one of nine randomly selected, muted video loops on devices and simulators; store screenshots use a static background.
-- Individual action and keyboard controls use opaque surfaces over moving backgrounds.
+- Individual action and keyboard controls use lightly translucent surfaces over moving backgrounds; Wabenwort labels have compact light backgrounds.
 - A separate local React Native Web prototype provides a five-letter Worttreffer demo with a text input, a small test vocabulary, and no saved progress or statistics. Run it with `yarn web:prototype` from `apps/mobile`.
 - Wortkasten: freies Letter-Boxed-ähnliches Spiel (12 Kantenbuchstaben, Wortkette mit Kanten- und Anschlussregel). Wörter brauchen mindestens vier Buchstaben; die Validierung nutzt das vollständige statische 4- bis 12-Buchstaben-Wörterbuch statt einer Board-Teilliste. Keine Tageskniff-Zuordnung zum Launch; Generator liefert immutable Boards und kanonische Lösungen.
 - Random puzzle selection when opening a game without saved in-progress input; Anagramm chooses curated 5- to 8-letter words automatically (5%, 40%, 35%, 20% by length), Worttreffer chooses 4- to 7-letter words automatically, while Formwort and Wortcode choose 5-, 6-, or 7-letter words.
