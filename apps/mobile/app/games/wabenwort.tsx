@@ -255,7 +255,7 @@ export default function WabenwortScreen() {
         <View style={styles.textArea}>
         <View style={styles.input}><View style={styles.shadedText}><TextShade /><Text style={[styles.inputText, styles.videoLabel, !input && styles.placeholder]}>{input ? input.toLocaleUpperCase("de-DE") : "Wort eingeben"}</Text></View></View>
         <ScrollView contentContainerStyle={styles.foundContent} showsVerticalScrollIndicator={false} style={styles.foundList}>
-          {foundByLength.length ? foundByLength.map(([length, words]) => <View key={length} style={styles.wordGroup}><Text style={[styles.groupLabel, styles.videoLabel]}>{length} BUCHSTABEN · {words.length}/{totalByLength.get(length) ?? words.length}</Text><View style={styles.wordWrap}>{words.map((word) => <Animated.View entering={FadeInDown.duration(tokens.motion.quick)} key={word} layout={LinearTransition.springify().damping(18).stiffness(220)} style={[styles.wordChip, getWabenwortWord(puzzle, word)?.isPangram && styles.pangramChip]}><Text style={styles.wordChipText}>{word.toLocaleUpperCase("de-DE")}</Text></Animated.View>)}</View></View>) : <View style={styles.shadedText}><TextShade /><Text style={[styles.emptyText, styles.videoLabel, styles.emptyLabel]}>Noch keine Wörter gefunden</Text></View>}
+          {foundByLength.length ? foundByLength.map(([length, words]) => <View key={length} style={styles.wordGroup}><View style={styles.shadedGroup}><TextShade /><Text style={[styles.groupLabel, styles.videoLabel]}>{length} BUCHSTABEN · {words.length}/{totalByLength.get(length) ?? words.length}</Text></View><View style={styles.wordWrap}>{words.map((word) => <Animated.View entering={FadeInDown.duration(tokens.motion.quick)} key={word} layout={LinearTransition.springify().damping(18).stiffness(220)} style={[styles.wordChip, getWabenwortWord(puzzle, word)?.isPangram && styles.pangramChip]}><Text style={styles.wordChipText}>{word.toLocaleUpperCase("de-DE")}</Text></Animated.View>)}</View></View>) : <View style={styles.shadedText}><TextShade /><Text style={[styles.emptyText, styles.videoLabel, styles.emptyLabel]}>Noch keine Wörter gefunden</Text></View>}
         </ScrollView>
         </View>
       </View>
@@ -340,6 +340,7 @@ const styles = StyleSheet.create({
   placeholder: { fontSize: 19, letterSpacing: 0, fontFamily: tokens.font.ui.medium },
   shadedText: { alignSelf: "center", maxWidth: "100%", paddingHorizontal: tokens.space.xl + tokens.space.md, paddingVertical: tokens.space.md },
   shadedRank: { paddingHorizontal: tokens.space.md, paddingVertical: tokens.space.sm, marginHorizontal: -tokens.space.sm, marginVertical: -tokens.space.sm },
+  shadedGroup: { alignSelf: "flex-start", paddingHorizontal: tokens.space.md, paddingVertical: tokens.space.xs, marginHorizontal: -tokens.space.md, marginVertical: -tokens.space.xs },
   emptyLabel: { paddingVertical: 0 },
   textShade: { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
   textShadeImage: { width: "100%", height: "100%", opacity: 0.8 },

@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { StyleSheet, Text, View, Pressable, ScrollView } from "react-native";
+import { Image, StyleSheet, Text, View, Pressable, ScrollView } from "react-native";
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 
 import { captureEvent } from "@/analytics/events";
@@ -267,7 +267,7 @@ export default function WortkastenScreen() {
 
           {/* Current input */}
           <View style={styles.input}>
-            {input ? <View style={styles.inputLetters}>{Array.from(input).map((letter, index) => <View key={`${letter}-${index}`} style={styles.inputLetter}><Text style={styles.inputText}>{letter.toLocaleUpperCase("de-DE")}</Text></View>)}</View> : <VideoText style={styles.inputPlaceholder}>Wort antippen</VideoText>}
+            {input ? <View style={styles.inputLetters}><View pointerEvents="none" style={styles.inputShade}><Image source={require("../../assets/background/text-shade.png")} resizeMode="stretch" style={styles.inputShadeImage} /></View>{Array.from(input).map((letter, index) => <View key={`${letter}-${index}`} style={styles.inputLetter}><Text style={[styles.inputText, styles.inputOnVideo]}>{letter.toLocaleUpperCase("de-DE")}</Text></View>)}</View> : <VideoText style={styles.inputPlaceholder}>Wort antippen</VideoText>}
           </View>
 
           {/* Feedback message */}
@@ -334,6 +334,9 @@ function BoardLetter({ letter, used, disabled, locked, onPress }: { letter: stri
 }
 
 const styles = StyleSheet.create({
+  inputShade: { position: "absolute", top: -tokens.space.sm, bottom: -tokens.space.sm, left: -tokens.space.xl, right: -tokens.space.xl },
+  inputShadeImage: { width: "100%", height: "100%", opacity: 0.8 },
+  inputOnVideo: { color: tokens.surface.raised, textShadowColor: tokens.color.shadow, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
   scroller: { flex: 1 },
   scrollContent: { flexGrow: 1, paddingBottom: tokens.space.md },
   wrap: { flex: 1, gap: tokens.space.sm, paddingHorizontal: tokens.space.md },
