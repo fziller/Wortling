@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
   videoLabel: { color: tokens.surface.raised, textShadowColor: tokens.color.shadow, textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 },
   placeholder: { fontSize: 19, letterSpacing: 0, fontFamily: tokens.font.ui.medium },
   shadedText: { alignSelf: "center", maxWidth: "100%", paddingHorizontal: tokens.space.xl + tokens.space.md, paddingVertical: tokens.space.md },
-  shadedRank: { paddingHorizontal: tokens.space.xs, paddingVertical: 2 },
+  shadedRank: { paddingHorizontal: tokens.space.md, paddingVertical: tokens.space.sm, marginHorizontal: -tokens.space.sm, marginVertical: -tokens.space.sm },
   emptyLabel: { paddingVertical: 0 },
   textShade: { position: "absolute", top: 0, bottom: 0, left: 0, right: 0 },
   textShadeImage: { width: "100%", height: "100%", opacity: 0.8 },
