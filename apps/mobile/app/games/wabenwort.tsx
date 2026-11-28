@@ -276,7 +276,7 @@ function RankProgress({ puzzle, rank, found }: { puzzle: WabenwortGame["puzzle"]
     <View style={styles.rankBlock}>
       <View style={styles.rankLabels}>
         {marks.map((mark) => (
-          <Text key={mark.key} style={[styles.rankLabel, styles.videoLabel, rank === mark.key && styles.rankLabelActive]}>
+          <Text key={mark.key} style={[styles.rankLabel, styles.videoLabel]}>
             {rankLabel(mark.key)} · {mark.count}
           </Text>
         ))}
@@ -322,7 +322,7 @@ function HoneycombTile({ active, activeTick, center = false, letter, onPress, st
 }
 
 const styles = StyleSheet.create({
-  videoLabel: { backgroundColor: tokens.surface.videoControl, borderRadius: tokens.radius.compact, overflow: "hidden", paddingHorizontal: tokens.space.xs, paddingVertical: 2, color: tokens.color.ink },
+  videoLabel: { backgroundColor: tokens.surface.videoLabel, borderRadius: tokens.radius.compact, overflow: "hidden", paddingHorizontal: tokens.space.xs, paddingVertical: 2, color: tokens.text.inverse },
   wrap: { flex: 1, gap: tokens.space.sm }, actionRow: { flexDirection: "row", flexWrap: "wrap", gap: tokens.space.sm, justifyContent: "center" }, rankBlock: { gap: 5, paddingHorizontal: tokens.space.sm }, rankLabels: { flexDirection: "row", justifyContent: "space-between" }, rankLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.semibold, fontSize: 11, textTransform: "uppercase" }, rankLabelActive: { color: tokens.gameAccent.wabenwort }, track: { backgroundColor: tokens.color.line, borderRadius: 99, height: 8, overflow: "hidden" }, rankTick: { backgroundColor: tokens.color.card, borderRadius: 2, height: 8, position: "absolute", top: 0, width: 3 }, fill: { backgroundColor: tokens.color.warning, borderRadius: 99, height: "100%" }, fillGold: { backgroundColor: tokens.color.success }, honeyWrap: { alignItems: "center", height: 224, justifyContent: "center" }, honey: { height: 212, width: 232 }, hexPressable: { height: 76, position: "absolute", width: 76 }, hex: { alignItems: "center", height: 76, justifyContent: "center", width: 76 }, centerHex: { left: 78, top: 68 }, r0l: { left: 39, top: 0 }, r0r: { left: 117, top: 0 }, r1l: { left: 0, top: 68 }, r1r: { left: 156, top: 68 }, r2l: { left: 39, top: 136 }, r2r: { left: 117, top: 136 }, input: { alignItems: "center", minHeight: 47 }, inputText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 24, letterSpacing: 2 }, inputHint: { color: tokens.color.muted, fontFamily: tokens.font.ui.medium, fontSize: 13, minHeight: 18, textAlign: "center" }, foundList: { flex: 1, minHeight: 0 }, foundContent: { gap: tokens.space.sm, paddingBottom: tokens.space.xs }, emptyText: { color: tokens.color.muted, fontFamily: tokens.font.ui.regular, paddingVertical: tokens.space.md, textAlign: "center" }, wordGroup: { gap: 4 }, groupLabel: { color: tokens.color.muted, fontFamily: tokens.font.ui.semibold, fontSize: 10, letterSpacing: 1 }, wordWrap: { flexDirection: "row", flexWrap: "wrap", gap: 6 }, wordChip: { backgroundColor: tokens.surface.card, borderColor: tokens.border.subtle, borderRadius: tokens.radius.pill, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 4 }, pangramChip: { backgroundColor: "#FFF0C7", borderColor: "#E0AF28" }, wordChipText: { color: tokens.color.ink, fontFamily: tokens.font.ui.semibold, fontSize: 12 },
 });
 const outerPositions = [styles.r0l, styles.r0r, styles.r1l, styles.r1r, styles.r2l, styles.r2r];

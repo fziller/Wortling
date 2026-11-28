@@ -35,6 +35,7 @@ export const tokens = {
     input: "rgba(255, 253, 248, 0.92)",
     videoControl: "rgba(255, 253, 248, 0.90)",
     videoDisabled: "rgba(229, 215, 197, 0.92)",
+    videoLabel: "rgba(23, 19, 13, 0.76)",
     subdued: "#FFF1E8",
   },
   text: {
