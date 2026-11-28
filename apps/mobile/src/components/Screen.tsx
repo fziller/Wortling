@@ -1,5 +1,4 @@
 import { tokens } from "@/design/tokens";
-import * as Device from "expo-device";
 import { LinearGradient } from "expo-linear-gradient";
 import { VideoView, useVideoPlayer } from "expo-video";
 import { PropsWithChildren, ReactNode, useEffect, useMemo } from "react";
@@ -7,13 +6,14 @@ import { AppState, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const gameBackgroundVideos = [
-  require("../../assets/background/game-background_1.mp4"),
-  require("../../assets/background/game-background_2.mp4"),
-  require("../../assets/background/game-background_3.mp4"),
-  require("../../assets/background/game-background_4.mp4"),
+  require("../../assets/background/wortkniff-blaetter-loop.mp4"),
+  require("../../assets/background/wortkniff-regen-loop-lang.mp4"),
+  require("../../assets/background/wortkniff-see-loop.mp4"),
+  require("../../assets/background/wortkniff-wald-loop.mp4"),
+  require("../../assets/background/wortkniff-wasser-loop.mp4"),
 ];
 
-const useStaticGameBackground = process.env.EXPO_PUBLIC_STORE_SCREENSHOTS === "1" || !Device.isDevice;
+const useStaticGameBackground = process.env.EXPO_PUBLIC_STORE_SCREENSHOTS === "1";
 
 type ScreenProps = PropsWithChildren<{
   header?: ReactNode;
