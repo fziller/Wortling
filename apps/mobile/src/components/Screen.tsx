@@ -1,9 +1,10 @@
 import { tokens } from "@/design/tokens";
 import { LinearGradient } from "expo-linear-gradient";
 import { VideoView, useVideoPlayer } from "expo-video";
-import { PropsWithChildren, ReactNode, useEffect, useMemo } from "react";
+import { PropsWithChildren, ReactNode, useEffect, useMemo, useState } from "react";
 import { AppState, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { loadBackgroundSetting, type BackgroundSetting } from "@/storage/settings";
 
 const gameBackgroundVideos = [
   require("../../assets/background/wortkniff-bergsee-hochformat-loop.mp4"),
@@ -15,6 +16,12 @@ const gameBackgroundVideos = [
   require("../../assets/background/wortkniff-sonnenuntergang-loop.mp4"),
   require("../../assets/background/wortkniff-wald-loop.mp4"),
   require("../../assets/background/wortkniff-wolken-statisch-loop.mp4"),
+];
+const classicBackgroundVideos = [
+  require("../../assets/background/game-background_1.mp4"),
+  require("../../assets/background/game-background_2.mp4"),
+  require("../../assets/background/game-background_3.mp4"),
+  require("../../assets/background/game-background_4.mp4"),
 ];
 
 const useStaticGameBackground = process.env.EXPO_PUBLIC_STORE_SCREENSHOTS === "1";
@@ -57,11 +64,17 @@ export function Screen({ children, header, headerBackgroundColor, videoBackgroun
 }
 
 function GameBackground({ dimmed }: { dimmed: boolean }) {
+  const [background, setBackground] = useState<BackgroundSetting | null>(null);
+  useEffect(() => {
+    let active = true;
+    loadBackgroundSetting().then((value) => { if (active) setBackground(value); });
+    return () => { active = false; };
+  }, []);
   return (
     <>
       <StaticGameBackground />
-      {useStaticGameBackground ? null : <BackgroundVideo />}
-      {dimmed ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: tokens.surface.videoOverlay }]} /> : null}
+      {!useStaticGameBackground && background && background !== "static" ? <BackgroundVideo background={background} /> : null}
+      {dimmed ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: background === "static" ? "rgba(0, 0, 0, 0.65)" : tokens.surface.videoOverlay }]} /> : null}
     </>
   );
 }
@@ -81,13 +94,14 @@ function StaticGameBackground() {
   );
 }
 
-function BackgroundVideo() {
+function BackgroundVideo({ background }: { background: "nature" | "classic" }) {
+  const videos = background === "classic" ? classicBackgroundVideos : gameBackgroundVideos;
   const source = useMemo(
     () =>
-      gameBackgroundVideos[
-        Math.floor(Math.random() * gameBackgroundVideos.length)
+      videos[
+        Math.floor(Math.random() * videos.length)
       ],
-    [],
+    [videos],
   );
   const player = useVideoPlayer(source, (player) => {
     player.loop = true;

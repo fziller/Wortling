@@ -39,6 +39,7 @@ Game instructions, descriptions, and result messages use concise language and re
 - Game screens use one of nine randomly selected, muted video loops on devices and simulators; store screenshots use a static background.
 - Individual action and keyboard controls use lightly translucent surfaces over moving backgrounds; Wabenwort uses a dark overlay and soft gradients behind light text.
 - A dismissible Home announcement introduces the new nature backgrounds.
+- Settings offers nature videos, classic videos, or a static background for games; the choice is stored locally and applies on the next game opening.
 - Anagramm, Silbenmix, Wortkasten, Wortleiter, Mini-Kreuzwort, and Wortsuche use darkened video and softly shaded text where needed.
 - Wortkasten keeps its word-length and edge-switching instructions in the help modal rather than on the game board.
 - A separate local React Native Web prototype provides a five-letter Worttreffer demo with a text input, a small test vocabulary, and no saved progress or statistics. Run it with `yarn web:prototype` from `apps/mobile`.

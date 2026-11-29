@@ -1,5 +1,5 @@
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeIn, FadeOut, ZoomIn } from "react-native-reanimated";
+import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
 import { tokens } from "@/design/tokens";
 import type { NewsConfig } from "@/news/current";
@@ -14,13 +14,13 @@ export function NewsModal({ news, onClose, visible }: NewsModalProps) {
   return (
     <Modal animationType="none" onRequestClose={onClose} transparent visible={visible}>
       <Animated.View entering={FadeIn.duration(tokens.motion.quick)} exiting={FadeOut.duration(tokens.motion.quick)} style={styles.backdrop}>
-        <Animated.View entering={ZoomIn.springify().damping(18).stiffness(220)} style={styles.card}>
+        <Animated.View entering={FadeIn.duration(200)} style={styles.card}>
           <Text style={styles.kicker}>Update</Text>
           <Text style={styles.title}>{news.title}</Text>
           <Text style={styles.body}>{news.body}</Text>
-          <View style={styles.list}>
+          {news.bullets.length ? <View style={styles.list}>
             {news.bullets.map((item) => <Text key={item} style={styles.item}>• {item}</Text>)}
-          </View>
+          </View> : null}
           <Pressable accessibilityRole="button" onPress={onClose} style={styles.primary}>
             <Text style={styles.primaryText}>Alles klar</Text>
           </Pressable>
@@ -59,14 +59,13 @@ const styles = StyleSheet.create({
   },
   title: {
     color: tokens.color.ink,
-    fontSize: 32,
-    fontWeight: "900",
-    letterSpacing: -1.2,
+    ...tokens.typography.brand,
+    fontSize: tokens.type.h1,
   },
   body: {
     color: tokens.color.muted,
     fontSize: tokens.type.body,
-    fontWeight: "700",
+    fontFamily: tokens.font.ui.regular,
     lineHeight: 24,
   },
   list: {
@@ -85,12 +84,12 @@ const styles = StyleSheet.create({
     minHeight: 52,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: tokens.radius.pill,
+    borderRadius: tokens.radius.control,
     backgroundColor: tokens.color.primary,
   },
   primaryText: {
     color: "white",
     fontSize: tokens.type.body,
-    fontWeight: "900",
+    fontFamily: tokens.font.ui.semibold,
   },
 });

@@ -16,7 +16,7 @@ import { createDailyKniffeSeed, generateDailyKniffe } from "@/dailyKniffe";
 import { tokens } from "@/design/tokens";
 import { gameRegistry, games } from "@/games/registry";
 import { clearDailyKniffeSeedOverride, loadDailyKniffeSeedOverride, saveDailyKniffeSeedOverride } from "@/storage/dailyKniffeDev";
-import { loadBetaGamesEnabled, loadNotificationSettings, saveBetaGamesEnabled, saveNotificationSettings, NotificationSettings } from "@/storage/settings";
+import { loadBackgroundSetting, loadBetaGamesEnabled, loadNotificationSettings, saveBackgroundSetting, saveBetaGamesEnabled, saveNotificationSettings, type BackgroundSetting, NotificationSettings } from "@/storage/settings";
 import { getBucketBooleans, getPreset, loadWordBucketSettings, saveWordBucketSettings, type WordBucketPreset, type WordBucketSettings } from "@/storage/wordBuckets";
 import { requestNotificationPermission } from "@/notifications/register";
 import { presentDevNotification, scheduleDailyReminder, scheduleHintWalletFullReminder } from "@/notifications/scheduler";
@@ -45,6 +45,7 @@ export default function SettingsScreen() {
   const [notificationsGranted, setNotificationsGranted] = useState(false);
   const [betaGamesEnabled, setBetaGamesEnabled] = useState(false);
   const [betaGamesLoaded, setBetaGamesLoaded] = useState(false);
+  const [background, setBackground] = useState<BackgroundSetting | null>(null);
   const [bucketSettings, setBucketSettings] = useState<WordBucketSettings>({ erweitert: false, hart: false });
   const [dailyKniffeSeedOverride, setDailyKniffeSeedOverride] = useState<number | undefined>();
   const [hintWallet, setHintWallet] = useState<HintWallet | null>(null);
@@ -68,6 +69,7 @@ export default function SettingsScreen() {
       })
       .catch(() => {});
     loadWordBucketSettings().then(setBucketSettings);
+    loadBackgroundSetting().then(setBackground);
     loadBetaGamesEnabled().then((enabled) => {
       setBetaGamesEnabled(enabled);
       setBetaGamesLoaded(true);
@@ -144,6 +146,17 @@ export default function SettingsScreen() {
     setBucketSettings(next);
     await saveWordBucketSettings(next);
     captureEvent(posthog, "settings_changed", { key: "word_bucket", value: preset });
+  }
+
+  async function selectBackground(value: BackgroundSetting) {
+    if (value === background) return;
+    try {
+      await saveBackgroundSetting(value);
+      setBackground(value);
+      captureEvent(posthog, "settings_changed", { key: "game_background", value });
+    } catch {
+      Alert.alert("Einstellung nicht gespeichert", "Bitte versuche es erneut.");
+    }
   }
 
   async function toggleBetaGames() {
@@ -314,6 +327,19 @@ export default function SettingsScreen() {
               </View>
               <AnimatedSwitch label="Hinweise wieder voll" checked={settings.hintWalletEnabled && notificationsGranted} onPress={toggleHintWalletEnabled} />
             </View>
+          </AppCard>
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(100).duration(tokens.motion.normal)}>
+          <AppCard>
+            <Text style={styles.cardTitle}>Spielhintergrund</Text>
+            <Text style={styles.body}>Wähle deinen Hintergrund für die Spiele.</Text>
+            {background ? <View accessibilityRole="radiogroup" style={styles.presetList}>
+              <PresetRow title="Naturvideos" description="Bewegte Naturmotive." selected={background === "nature"} onPress={() => selectBackground("nature")} />
+              <PresetRow title="Klassische Videos" description="Die bisherigen Spielhintergründe." selected={background === "classic"} onPress={() => selectBackground("classic")} />
+              <PresetRow title="Ohne Video" description="Ein ruhiger, statischer Hintergrund." selected={background === "static"} onPress={() => selectBackground("static")} />
+            </View> : null}
+            <Text style={styles.versionText}>Die Auswahl gilt beim nächsten Öffnen eines Spiels.</Text>
           </AppCard>
         </Animated.View>
 
