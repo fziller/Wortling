@@ -53,14 +53,14 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.surface.chip,
     color: tokens.color.primaryDark,
     fontSize: tokens.type.small,
-    fontWeight: "900",
+    fontFamily: tokens.font.ui.semibold,
     letterSpacing: 1,
     textTransform: "uppercase",
   },
   title: {
     color: tokens.color.ink,
-    ...tokens.typography.brand,
-    fontSize: tokens.type.h1,
+    fontFamily: tokens.font.ui.semibold,
+    fontSize: tokens.type.h2,
   },
   body: {
     color: tokens.color.muted,
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   item: {
     color: tokens.color.ink,
     fontSize: 15,
-    fontWeight: "800",
+    fontFamily: tokens.font.ui.medium,
     lineHeight: 21,
   },
   primary: {
