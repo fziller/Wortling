@@ -333,11 +333,11 @@ export default function SettingsScreen() {
         <Animated.View entering={FadeInDown.delay(100).duration(tokens.motion.normal)}>
           <AppCard>
             <Text style={styles.cardTitle}>Spielhintergrund</Text>
-            <Text style={styles.body}>Wähle deinen Hintergrund für die Spiele.</Text>
+            <Text style={styles.body}>Wähle, was hinter deinen Spielen zu sehen ist.</Text>
             {background ? <View accessibilityRole="radiogroup" style={styles.presetList}>
-              <PresetRow title="Naturvideos" description="Bewegte Naturmotive." selected={background === "nature"} onPress={() => selectBackground("nature")} />
-              <PresetRow title="Klassische Videos" description="Die bisherigen Spielhintergründe." selected={background === "classic"} onPress={() => selectBackground("classic")} />
-              <PresetRow title="Ohne Video" description="Ein ruhiger, statischer Hintergrund." selected={background === "static"} onPress={() => selectBackground("static")} />
+              <PresetRow title="Naturvideos" description="Neue Aufnahmen aus der Natur." selected={background === "nature"} onPress={() => selectBackground("nature")} />
+              <PresetRow title="Klassische Videos" description="Die bisherigen Hintergründe." selected={background === "classic"} onPress={() => selectBackground("classic")} />
+              <PresetRow title="Ohne Video" description="Ein unbewegter Hintergrund." selected={background === "static"} onPress={() => selectBackground("static")} />
             </View> : null}
             <Text style={styles.versionText}>Die Auswahl gilt beim nächsten Öffnen eines Spiels.</Text>
           </AppCard>
