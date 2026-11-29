@@ -1,7 +1,8 @@
 import { tokens } from "@/design/tokens";
 import { LinearGradient } from "expo-linear-gradient";
+import { useFocusEffect } from "expo-router";
 import { VideoView, useVideoPlayer } from "expo-video";
-import { PropsWithChildren, ReactNode, useEffect, useMemo, useState } from "react";
+import { PropsWithChildren, ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { AppState, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { loadBackgroundSetting, type BackgroundSetting } from "@/storage/settings";
@@ -65,15 +66,15 @@ export function Screen({ children, header, headerBackgroundColor, videoBackgroun
 
 function GameBackground({ dimmed }: { dimmed: boolean }) {
   const [background, setBackground] = useState<BackgroundSetting | null>(null);
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     let active = true;
     loadBackgroundSetting().then((value) => { if (active) setBackground(value); });
     return () => { active = false; };
-  }, []);
+  }, []));
   return (
     <>
       <StaticGameBackground />
-      {!useStaticGameBackground && background && background !== "static" ? <BackgroundVideo background={background} /> : null}
+      {!useStaticGameBackground && background && background !== "static" ? <BackgroundVideo key={background} background={background} /> : null}
       {dimmed ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: background === "static" ? "rgba(0, 0, 0, 0.65)" : tokens.surface.videoOverlay }]} /> : null}
     </>
   );
