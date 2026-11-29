@@ -7,4 +7,10 @@ export type NewsConfig = {
 };
 
 // Replace this announcement with a new ID when there is relevant news.
-export const currentNews: NewsConfig | null = null;
+export const currentNews: NewsConfig | null = {
+  id: "nature-background-videos-2026-11",
+  title: "Neue Hintergründe",
+  summary: "🌿 Entdecke neue bewegte Naturhintergründe beim Spielen.",
+  body: "🌿 Neue bewegte Naturhintergründe begleiten deine Spielrunden.",
+  bullets: [],
+};

@@ -10,6 +10,7 @@ Home features the Tageskniffe above compact game previews. Statistics highlight 
 
 Game screens use one of nine randomly selected, muted video loops on devices and simulators. Store screenshots use a static background.
 Individual action and keyboard controls use lightly translucent surfaces over moving videos. Wabenwort uses a dark video overlay and soft gradients behind light text.
+A dismissible Home announcement introduces the new nature backgrounds.
 Anagramm, Silbenmix, Wortkasten, Wortleiter, Mini-Kreuzwort, and Wortsuche also use darkened video and softly shaded text where content sits directly over the video.
 Wortkasten presents its word-length and edge-switching rules in the help modal rather than in gameplay.
 
