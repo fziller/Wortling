@@ -11,7 +11,7 @@ game_completed,game,Runde endet,gameId|dateKey|durationMs|attempts|outcome|succe
 game_continued_after_loss,game,Nach Verlust weiterspielen,gameId|dateKey|attempts,No guesses or answers
 game_feedback_submitted,game,Schwierigkeitsfeedback im Ergebnis,gameId|dateKey|rating|outcome,No guesses or answers
 game_solved_after_loss,game,Nach Verlust doch gelöst,gameId|dateKey|attempts,No guesses or answers
-game_started,game,Erste semantische Aktion der Runde,gameId|dateKey,No guesses or answers
+game_started,game,Erste semantische Aktion der Runde,gameId|dateKey|background,No guesses or answers; background is nature classic or static
 help_opened,engagement,Hilfe automatisch oder manuell geöffnet,gameId?|screen?|dateKey?|source?,No gameplay content
 hint_unavailable,game,Hinweis kann nicht genutzt werden,gameId|dateKey|reason,No guesses or answers
 hint_used,game,Hinweis erfolgreich genutzt,gameId|dateKey|source?,No guesses or answers
@@ -31,7 +31,7 @@ result_share_failed,engagement,Native Share-Fallback ebenfalls fehlgeschlagen,ga
 result_shared,engagement,Native Share-Flow geöffnet,gameId?|dateKey|scope|outcome?,No guesses or answers
 result_viewed,engagement,Ergebnis-Modal erstmals sichtbar,gameId?|dateKey|scope|outcome?|success?,No guesses or answers
 screen_viewed,navigation,User-facing Screen sichtbar,screen|params?,No gameplay content
-settings_changed,settings,Einstellung geändert,key|value,No secrets or personal content
+settings_changed,settings,Einstellung geändert (game_background für Spielhintergrund),key|value,No secrets or personal content
 solution_revealed,game,Lösung bewusst aufgedeckt,gameId|dateKey|attempts|foundWordCount?,No guesses or answers
 store_review_native_requested,review,Native Store-Review angefordert,source,No gameplay content
 store_review_prompt_responded,review,Store-Review-Prompt beantwortet,source|response,No gameplay content
