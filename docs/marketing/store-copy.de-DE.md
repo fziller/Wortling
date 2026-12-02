@@ -56,11 +56,11 @@ Wörter finden, Buchstaben sortieren und jeden Tag drei Rätsel lösen.
 
 Wortkniff versammelt Wortspiele auf Deutsch. Errate Wörter, sortiere Buchstaben oder setze Silben zusammen.
 
-Drei Tageskniffe
+<b>Drei Tageskniffe</b>
 
 Jeden Tag warten drei neue Rätsel auf dich. Wenn du alle drei löst, wächst deine Serie. Nicht abgeschlossene Tageskniffe kannst du im Archiv nachholen.
 
-Wortspiele entdecken
+<b>Wortspiele entdecken</b>
 
 - Worttreffer: Errate ein deutsches Wort nach dem Wordle-Prinzip. Farbhinweise zeigen dir, welche Buchstaben passen.
 - Wabenwort: Finde Wörter aus sieben Buchstaben, ähnlich wie bei Spelling Bee. Der Buchstabe in der Mitte muss immer dabei sein.
