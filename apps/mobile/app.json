@@ -2,7 +2,7 @@
   "expo": {
     "name": "Wortkniff",
     "slug": "wortling",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "icon": "./assets/mobile_app_icon_for_a_word_puzzle_game_styled_like_data_image_image_31._five.png",
     "orientation": "portrait",
     "scheme": "wortkniff",
@@ -24,7 +24,7 @@
         "foregroundImage": "./assets/adaptive-foreground.png",
         "backgroundColor": "#232E40"
       },
-      "versionCode": 10
+      "versionCode": 11
     },
     "web": {
       "bundler": "metro"
