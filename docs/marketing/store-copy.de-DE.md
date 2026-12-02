@@ -54,9 +54,7 @@ Wörter finden, Buchstaben sortieren und jeden Tag drei Rätsel lösen.
 
 ## Google Play Full Description
 
-Jeden Tag drei Worträtsel – und danach kannst du weiterspielen.
-
-Wortkniff versammelt verschiedene Wortspiele auf Deutsch. Errate Wörter, sortiere Buchstaben oder setze Silben zusammen.
+Wortkniff versammelt Wortspiele auf Deutsch. Errate Wörter, sortiere Buchstaben oder setze Silben zusammen.
 
 Drei Tageskniffe
 
@@ -68,9 +66,9 @@ Wortspiele entdecken
 - Wabenwort: Finde Wörter aus sieben Buchstaben, ähnlich wie bei Spelling Bee. Der Buchstabe in der Mitte muss immer dabei sein.
 - Wortcode: Knacke ein Wort mit Logik wie bei Mastermind. Zahlen zeigen, wie viele Buchstaben stimmen und richtig platziert sind.
 - Galgenwort: Errate Buchstaben, bevor deine Fehlversuche aufgebraucht sind – ein Wortspiel nach dem Galgenmännchen-Prinzip.
-- Dazwischen: Grenze das gesuchte Wort alphabetisch ein, ähnlich wie bei Betweenle.
-- Formwort: Errate ein Wort anhand von Formen und Farbhinweisen, ähnlich wie bei Polygonle.
-- Wortschmelze: Errate zwei überlappende Wörter als ein gemeinsames Wort, ähnlich wie bei Worwordle.
+- Dazwischen: Wie bei Betweenle grenzt du das gesuchte Wort alphabetisch ein.
+- Formwort: Formen verraten dir das Buchstabenmuster, Farbhinweise helfen beim Raten – nach dem Prinzip von Polygonle.
+- Wortschmelze: Zwei Wörter überlappen sich zu einem Rätselwort, das du wie bei Worwordle errätst.
 - Anagramm: Bring gemischte Buchstaben in die richtige Reihenfolge.
 - Silbenmix: Setze bei diesem Silbenrätsel mehrere Wörter aus gemischten Silben zusammen.
 
