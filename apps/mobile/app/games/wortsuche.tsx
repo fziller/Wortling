@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { usePostHog } from "posthog-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { FadeIn, interpolateColor, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming, type SharedValue } from "react-native-reanimated";
@@ -27,6 +27,7 @@ import { getRecentRoundIds, hydrateRecentRounds, rememberRecentRound } from "@/s
 import { useGameRecorder } from "@/stats/recorder";
 
 const GAME_ID = "wortsuche";
+const MARKER_COLORS = [tokens.palette.success[500], tokens.color.secondary, tokens.palette.warning[500], tokens.palette.primary[500]];
 type State = { puzzleId: string; found: number[]; hint: number | null; attempts: number; status: "playing" | "won" | "revealed"; recent: string[] };
 const pick = (recent: readonly string[] = []): SearchPuzzle => {
   const choices = wortsuchePuzzles.filter((puzzle) => !recent.includes(puzzle.id));
@@ -55,7 +56,7 @@ function Tile({ letter, size, active, found, onPress, label, row, col, drag, err
   }, [error, errorOpacity, reduced, shake]);
   const motion = useAnimatedStyle(() => ({ transform: [{ perspective: 500 }, { rotateY: `${flip.value}deg` }, { translateX: shake.value }] }));
   const errorStyle = useAnimatedStyle(() => ({ opacity: errorOpacity.value }));
-  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], [tokens.palette.neutral[0], tokens.palette.warning[50], tokens.palette.success[500]]) }));
+  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], [tokens.palette.neutral[0], tokens.palette.warning[50], "rgba(255,255,255,0)"]) }));
   const outline = useAnimatedStyle(() => {
     const d = drag.value;
     const dr = d.endRow - d.startRow, dc = d.endCol - d.startCol;
@@ -71,7 +72,7 @@ function Tile({ letter, size, active, found, onPress, label, row, col, drag, err
   </Pressable>;
 }
 
-function FoundOutline({ word, size }: { word: SearchWord; size: number }) {
+function FoundMarker({ word, size, color }: { word: SearchWord; size: number; color: string }) {
   const dx = word.dc * (word.word.length - 1) * size;
   const dy = word.dr * (word.word.length - 1) * size;
   const height = size * 0.68;
@@ -83,10 +84,10 @@ function FoundOutline({ word, size }: { word: SearchWord; size: number }) {
     width,
     height,
     borderRadius: height / 2,
-    borderWidth: 2,
-    borderColor: tokens.palette.success[700],
     transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }],
-  }} />;
+  }}>
+    <View style={{ flex: 1, borderRadius: height / 2, backgroundColor: color, opacity: 0.35 }} />
+  </Animated.View>;
 }
 
 export default function WortsucheScreen() {
@@ -118,6 +119,16 @@ export default function WortsucheScreen() {
   const startX = useSharedValue(0);
   const startY = useSharedValue(0);
   const drag = useSharedValue<Drag>({ startRow: 0, startCol: 0, endRow: 0, endCol: 0, active: false });
+  const markerColors = useMemo(() => {
+    const cells = puzzle.words.map((word) => new Set(wordCells(word).map(({ row, col }) => `${row},${col}`)));
+    const colors: number[] = [];
+    for (let i = 0; i < cells.length; i++) {
+      const used = new Set(colors.filter((_, j) => [...cells[i]!].some((cell) => cells[j]!.has(cell))));
+      const available = MARKER_COLORS.map((_, offset) => (i + offset) % MARKER_COLORS.length).find((color) => !used.has(color));
+      colors.push(available ?? i % MARKER_COLORS.length);
+    }
+    return colors;
+  }, [puzzle]);
 
   useEffect(() => {
     captureEvent(posthog, "screen_viewed", { screen: GAME_ID, params: { dateKey } });
@@ -247,9 +258,9 @@ export default function WortsucheScreen() {
     }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
       actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}>
       <View style={styles.content}>
-        <GestureDetector gesture={pan}><View>
+        <GestureDetector gesture={pan}><View style={{ backgroundColor: tokens.palette.neutral[0] }}>
+          {visibleWords.map((index) => <FoundMarker key={`${puzzle.id}-${index}`} word={puzzle.words[index]!} size={size} color={MARKER_COLORS[markerColors[index]!]!} />)}
           {puzzle.grid.map((row, r) => <View key={r} style={styles.row}>{[...row].map((letter, c) => <Tile key={c} row={r} col={c} drag={drag} error={errorSelection?.cells.includes(`${r},${c}`) ? errorSelection.id : 0} letter={letter} size={size} found={marked.has(`${r},${c}`)} active={(selected?.row === r && selected.col === c) || (hintCell?.row === r && hintCell.col === c)} label={`Zeile ${r + 1}, Spalte ${c + 1}, ${letter}`} onPress={() => tap({ row: r, col: c })} />)}</View>)}
-          {visibleWords.map((index) => <FoundOutline key={`${puzzle.id}-${index}`} word={puzzle.words[index]!} size={size} />)}
         </View></GestureDetector>
         <View style={styles.words}>{puzzle.words.map((word, index) => <VideoText key={word.word} style={[styles.word, state.found.includes(index) && styles.foundWord]}>{word.word}</VideoText>)}</View>
         {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : null}
