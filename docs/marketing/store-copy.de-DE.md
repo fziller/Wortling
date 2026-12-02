@@ -72,6 +72,8 @@ Jeden Tag warten drei neue Rätsel auf dich. Wenn du alle drei löst, wächst de
 - Anagramm: Bring gemischte Buchstaben in die richtige Reihenfolge.
 - Silbenmix: Setze bei diesem Silbenrätsel mehrere Wörter aus gemischten Silben zusammen.
 
+In den Einstellungen kannst du außerdem zwei Beta-Spiele einschalten: Mini-Kreuzwort mit kurzen Kreuzworträtseln und Wortsuche mit versteckten Wörtern im Buchstabengitter.
+
 Nach den Tageskniffen kannst du weiterspielen und neue Runden starten. Wenn du nicht weiterkommst, helfen dir Hinweise.
 
 Wortkniff funktioniert auch offline und braucht kein Konto. Dein Fortschritt und deine persönlichen Statistiken bleiben auf deinem Gerät.
