@@ -14,7 +14,7 @@ import { HelpModal } from "@/components/HelpModal";
 import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
 import { tokens } from "@/design/tokens";
-import { solved, wordCells, writeCell, type CrosswordCells, type CrosswordPuzzle } from "@/games/kreuzwort/engine";
+import { lockedCells, solved, wordCells, writeCell, type CrosswordCells, type CrosswordPuzzle } from "@/games/kreuzwort/engine";
 import { crosswordPuzzles } from "@/games/kreuzwort/generated/puzzles";
 import { buildSimpleShareText } from "@/games/share/grid";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
@@ -76,6 +76,7 @@ function CrosswordScreen() {
   const help = useFirstGameHelp({ enabled: loaded && state.status === "playing", gameId: GAME_ID, onAutomaticOpen: () => captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "automatic" }) });
   const activeWord = puzzle.words[selectedWord] ?? puzzle.words[0]!;
   const activeCells = wordCells(activeWord);
+  const locked = lockedCells(puzzle, state.cells, checkedWords);
   const boardCells = new Set(puzzle.words.flatMap(wordCells));
   const cellSize = Math.max(20, Math.floor(Math.min((width - 40) / puzzle.cols, Math.max(140, height - 100) / puzzle.rows, 44)));
 
@@ -105,23 +106,36 @@ function CrosswordScreen() {
     started(puzzle.id);
     stats.start({ gameId: GAME_ID, playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version });
   }
-  function select(index: number, position = 0) { setSelectedWord(index); setCursor(position); setMessage(""); }
+  function select(index: number, position = 0) {
+    const cells = wordCells(puzzle.words[index]!);
+    const editable = cells.findIndex((key, i) => i >= position && !locked.has(key));
+    const firstEditable = cells.findIndex((key) => !locked.has(key));
+    setSelectedWord(index); setCursor(editable < 0 ? Math.max(firstEditable, 0) : editable); setMessage("");
+  }
   function updateCell(key: string, value: string) {
-    setState((previous) => ({
-      ...previous,
-      cells: writeCell(previous.cells, key, value),
-      checkedWords: (previous.checkedWords ?? []).filter((index) => !wordCells(puzzle.words[index]!).includes(key) || previous.cells[key] === value.toLocaleUpperCase("de-DE")),
-    }));
+    setState((previous) => {
+      if (lockedCells(puzzle, previous.cells, previous.checkedWords ?? []).has(key)) return previous;
+      return {
+        ...previous,
+        cells: writeCell(previous.cells, key, value),
+        checkedWords: (previous.checkedWords ?? []).filter((index) => !wordCells(puzzle.words[index]!).includes(key) || previous.cells[key] === value.toLocaleUpperCase("de-DE")),
+      };
+    });
   }
   function letter(value: string) {
     if (!loaded || state.status !== "playing") return;
+    const position = activeCells.findIndex((key, index) => index >= cursor && !locked.has(key));
+    if (position < 0) { setMessage("Geprüfte Wörter sind gesperrt."); return; }
     start();
-    updateCell(activeCells[cursor]!, value);
-    setCursor(Math.min(cursor + 1, activeCells.length - 1));
+    updateCell(activeCells[position]!, value);
+    const next = activeCells.findIndex((key, index) => index > position && !locked.has(key));
+    setCursor(next < 0 ? position : next);
   }
   function backspace() {
-    if (state.status !== "playing") return;
-    const position = state.cells[activeCells[cursor]!] ? cursor : Math.max(cursor - 1, 0);
+    if (!loaded || state.status !== "playing") return;
+    let position = !locked.has(activeCells[cursor]!) && state.cells[activeCells[cursor]!] ? cursor : cursor - 1;
+    while (position >= 0 && locked.has(activeCells[position]!)) position--;
+    if (position < 0) return;
     updateCell(activeCells[position]!, "");
     setCursor(position);
   }
@@ -227,11 +241,7 @@ function CrosswordScreen() {
               const key = `${row},${col}`;
               if (!boardCells.has(key)) return <View key={key} style={{ width: cellSize, height: cellSize }} />;
               const wordIndices = puzzle.words.flatMap((word, index) => wordCells(word).includes(key) ? [index] : []);
-              const verified = checkedWords.some((index) => {
-                const word = puzzle.words[index]!;
-                const keys = wordCells(word);
-                return keys.includes(key) && keys.every((cell, position) => state.cells[cell] === word.word[position]);
-              });
+              const verified = locked.has(key);
               return <Cell key={key} value={state.cells[key] ?? ""} size={cellSize} active={activeCells.includes(key)} selected={activeCells[cursor] === key} verified={verified} label={`Zeile ${row + 1}, Spalte ${col + 1}, ${state.cells[key] || "leer"}`} onPress={() => {
                 const current = activeCells.indexOf(key);
                 const target = current < 0 ? wordIndices[0]! : wordIndices.length > 1 ? wordIndices.find((index) => index !== selectedWord)! : selectedWord;
@@ -245,7 +255,7 @@ function CrosswordScreen() {
         {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : null}
       </View>
     </GameScreenFrame>
-    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus und prüfe jedes Wort.", "Fünf falsch geprüfte vollständige Wörter verlieren die Runde. Danach kannst du unbegrenzt weiterraten."]} onClose={help.close} />
+    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus und prüfe jedes Wort. Richtig geprüfte Wörter sind gesperrt, auch an Kreuzungen.", "Fünf falsch geprüfte vollständige Wörter verlieren die Runde. Danach kannst du unbegrenzt weiterraten."]} onClose={help.close} />
     <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
     <GameResultModal
       visible={resultVisible}

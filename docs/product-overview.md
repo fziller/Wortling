@@ -30,7 +30,7 @@ Wortkniff is an offline-first German daily word game app. It bundles short, poli
 | Mini-Kreuzwort | Fill a small crossword using clues. | New grids contain eight intersecting words generated ahead of time from three clue variants for each of 300 classic target words, mixing three easy, three medium and two tricky clues. Five incorrect complete word checks lose the round; play continues without a limit and a later solution remains a loss. |
 | Wortsuche | Find hidden words in a letter grid. | Find eight listed words in a pre-generated 10 × 10 grid by swiping or tapping endpoints. Words can run in eight directions and overlap; found words have translucent colored highlights. New grids exclude umlauts. A hint marks the start of a missing word. |
 
-Mini-Kreuzwort switches direction when an intersection is tapped and highlights correctly checked words. Every word must be checked before a win. After a result, players can return to the completed grid. Clue quality and data provenance still require review.
+Mini-Kreuzwort switches direction when an intersection is tapped and highlights correctly checked words. Correctly checked cells are locked, including intersections. Every word must be checked before a win. After a result, players can return to the completed grid. Clue quality and data provenance still require review.
 
 Game instructions, descriptions, and result messages use concise language and reflect each game's rules.
 

@@ -1,8 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { crosswordPuzzles } from "./generated/puzzles";
-import { solved, wordCells, writeCell } from "./engine";
+import { lockedCells, solved, wordCells, writeCell } from "./engine";
 
 describe("crossword puzzles", () => {
+  it("locks only correctly checked words, including shared cells", () => {
+    const puzzle = { id: "test", version: 1, rows: 2, cols: 2, words: [
+      { word: "IM", clue: "", row: 0, col: 0, vertical: false },
+      { word: "IN", clue: "", row: 0, col: 0, vertical: true },
+    ] };
+    const cells = { "0,0": "I", "0,1": "M", "1,0": "X" };
+    expect([...lockedCells(puzzle, cells, [0, 1])]).toEqual(["0,0", "0,1"]);
+    expect([...lockedCells(puzzle, cells, [])]).toEqual([]);
+    expect([...lockedCells(puzzle, { ...cells, "0,1": "X" }, [0])]).toEqual([]);
+  });
+
   it("recognizes lowercase i and completes only when every crossing is correct", () => {
     const puzzle = { id: "test", version: 1, rows: 2, cols: 2, words: [
       { word: "IM", clue: "", row: 0, col: 0, vertical: false },
