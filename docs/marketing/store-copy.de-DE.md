@@ -54,26 +54,28 @@ Wörter finden, Buchstaben sortieren und jeden Tag drei Rätsel lösen.
 
 ## Google Play Full Description
 
-Manchmal sieht man das Wort sofort. Manchmal erst nach dem dritten Kaffee.
+Jeden Tag drei Worträtsel – und danach kannst du weiterspielen.
 
-Wortkniff versammelt verschiedene Wortspiele auf Deutsch. Sortiere Buchstaben, setze Silben zusammen oder finde mit jedem Versuch mehr über ein gesuchtes Wort heraus.
+Wortkniff versammelt verschiedene Wortspiele auf Deutsch. Errate Wörter, sortiere Buchstaben oder setze Silben zusammen.
 
-Jeden Tag drei neue Rätsel
+Drei Tageskniffe
 
-Jeden Tag warten drei neue Tageskniffe auf dich. Wenn du alle drei löst, wächst deine Serie. Nicht abgeschlossene Tageskniffe kannst du im Archiv nachholen.
+Jeden Tag warten drei neue Rätsel auf dich. Wenn du alle drei löst, wächst deine Serie. Nicht abgeschlossene Tageskniffe kannst du im Archiv nachholen.
 
-Worauf hast du Lust?
+Wortspiele entdecken
 
-- Bei Anagramm bringst du Buchstaben in die richtige Reihenfolge.
-- Bei Worttreffer helfen dir Farben bei der Suche nach dem richtigen Wort.
-- Bei Silbenmix setzt du mehrere Wörter aus gemischten Silben zusammen.
-- Bei Wabenwort suchst du möglichst viele Wörter aus sieben Buchstaben.
-- Bei Wortleiter änderst du Schritt für Schritt einen Buchstaben, bis du beim Zielwort bist.
-- Bei Wortcode findest du mit Logik heraus, welche Buchstaben wohin gehören.
+- Worttreffer: Errate ein deutsches Wort nach dem Wordle-Prinzip. Farbhinweise zeigen dir, welche Buchstaben passen.
+- Wabenwort: Finde Wörter aus sieben Buchstaben, ähnlich wie bei Spelling Bee. Der Buchstabe in der Mitte muss immer dabei sein.
+- Wortcode: Knacke ein Wort mit Logik wie bei Mastermind. Zahlen zeigen, wie viele Buchstaben stimmen und richtig platziert sind.
+- Galgenwort: Errate Buchstaben, bevor deine Fehlversuche aufgebraucht sind – ein Wortspiel nach dem Galgenmännchen-Prinzip.
+- Anagramm: Bring gemischte Buchstaben in die richtige Reihenfolge.
+- Silbenmix: Setze bei diesem Silbenrätsel mehrere Wörter aus gemischten Silben zusammen.
 
 Nach den Tageskniffen kannst du weiterspielen und neue Runden starten. Wenn du nicht weiterkommst, helfen dir Hinweise.
 
 Wortkniff funktioniert auch offline und braucht kein Konto. Dein Fortschritt und deine persönlichen Statistiken bleiben auf deinem Gerät.
+
+Wortkniff is independent and is not affiliated with the referenced games or their publishers. Third-party names are used only for comparison; store acceptance and trademark implications are not guaranteed.
 
 ## Keyword Pool
 
