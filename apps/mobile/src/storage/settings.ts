@@ -1,7 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const STORAGE_KEY = "wortkniff:settings:notifications";
-const BETA_GAMES_KEY = "wortkniff:settings:betaGames";
 const BACKGROUND_KEY = "wortkniff:settings:background";
 
 export type BackgroundSetting = "nature" | "classic" | "static";
@@ -17,18 +16,6 @@ export async function loadBackgroundSetting(): Promise<BackgroundSetting> {
 
 export async function saveBackgroundSetting(value: BackgroundSetting): Promise<void> {
   await AsyncStorage.setItem(BACKGROUND_KEY, value);
-}
-
-export async function loadBetaGamesEnabled(): Promise<boolean> {
-  try {
-    return (await AsyncStorage.getItem(BETA_GAMES_KEY)) === "true";
-  } catch {
-    return false;
-  }
-}
-
-export async function saveBetaGamesEnabled(enabled: boolean): Promise<void> {
-  await AsyncStorage.setItem(BETA_GAMES_KEY, String(enabled));
 }
 
 export type NotificationSettings = {

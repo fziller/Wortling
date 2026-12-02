@@ -15,17 +15,14 @@ import { HomeTape, type TapePosition } from "@/home/HomeTape";
 import { loadFreeStats, type FreeStats } from "@/stats/freeStats";
 import { achievementLabels } from "@/stats/achievements";
 import type { GameSessionRow } from "@/stats/types";
-import { loadBetaGamesEnabled } from "@/storage/settings";
 
 export default function StatsScreen() {
   const router = useRouter();
   const posthog = usePostHog();
   const today = getBerlinDateKey();
   const [stats, setStats] = useState<FreeStats | null>(null);
-  const [betaGamesEnabled, setBetaGamesEnabled] = useState(false);
 
   const load = useCallback(() => {
-    void loadBetaGamesEnabled().then(setBetaGamesEnabled);
     loadFreeStats(today)
       .then(setStats)
       .catch(() => {});
@@ -203,7 +200,7 @@ export default function StatsScreen() {
               </TapeSection>
             ) : null}
 
-            {betaGamesEnabled && stats.kreuzwort.rounds > 0 ? (
+            {stats.kreuzwort.rounds > 0 ? (
               <TapeSection delay={325}>
                 <Text style={styles.cardTitle}>Mini-Kreuzwort</Text>
                 <View style={styles.metricsGrid}>
@@ -216,7 +213,7 @@ export default function StatsScreen() {
               </TapeSection>
             ) : null}
 
-            {betaGamesEnabled && stats.wortsuche.rounds > 0 ? (
+            {stats.wortsuche.rounds > 0 ? (
               <TapeSection delay={325}>
                 <Text style={styles.cardTitle}>Wortsuche</Text>
                 <View style={styles.metricsGrid}>

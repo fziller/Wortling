@@ -16,7 +16,7 @@ import { createDailyKniffeSeed, generateDailyKniffe } from "@/dailyKniffe";
 import { tokens } from "@/design/tokens";
 import { gameRegistry, games } from "@/games/registry";
 import { clearDailyKniffeSeedOverride, loadDailyKniffeSeedOverride, saveDailyKniffeSeedOverride } from "@/storage/dailyKniffeDev";
-import { loadBackgroundSetting, loadBetaGamesEnabled, loadNotificationSettings, saveBackgroundSetting, saveBetaGamesEnabled, saveNotificationSettings, type BackgroundSetting, NotificationSettings } from "@/storage/settings";
+import { loadBackgroundSetting, loadNotificationSettings, saveBackgroundSetting, saveNotificationSettings, type BackgroundSetting, NotificationSettings } from "@/storage/settings";
 import { getBucketBooleans, getPreset, loadWordBucketSettings, saveWordBucketSettings, type WordBucketPreset, type WordBucketSettings } from "@/storage/wordBuckets";
 import { requestNotificationPermission } from "@/notifications/register";
 import { presentDevNotification, scheduleDailyReminder, scheduleHintWalletFullReminder } from "@/notifications/scheduler";
@@ -43,8 +43,6 @@ export default function SettingsScreen() {
     unfinishedEnabled: true,
   });
   const [notificationsGranted, setNotificationsGranted] = useState(false);
-  const [betaGamesEnabled, setBetaGamesEnabled] = useState(false);
-  const [betaGamesLoaded, setBetaGamesLoaded] = useState(false);
   const [background, setBackground] = useState<BackgroundSetting | null>(null);
   const [bucketSettings, setBucketSettings] = useState<WordBucketSettings>({ erweitert: false, hart: false });
   const [dailyKniffeSeedOverride, setDailyKniffeSeedOverride] = useState<number | undefined>();
@@ -70,10 +68,6 @@ export default function SettingsScreen() {
       .catch(() => {});
     loadWordBucketSettings().then(setBucketSettings);
     loadBackgroundSetting().then(setBackground);
-    loadBetaGamesEnabled().then((enabled) => {
-      setBetaGamesEnabled(enabled);
-      setBetaGamesLoaded(true);
-    });
     if (isDebugBuild) {
       loadDailyKniffeSeedOverride().then(setDailyKniffeSeedOverride);
       loadHintWallet().then(setHintWallet);
@@ -154,17 +148,6 @@ export default function SettingsScreen() {
       await saveBackgroundSetting(value);
       setBackground(value);
       captureEvent(posthog, "settings_changed", { key: "game_background", value });
-    } catch {
-      Alert.alert("Einstellung nicht gespeichert", "Bitte versuche es erneut.");
-    }
-  }
-
-  async function toggleBetaGames() {
-    const enabled = !betaGamesEnabled;
-    try {
-      await saveBetaGamesEnabled(enabled);
-      setBetaGamesEnabled(enabled);
-      captureEvent(posthog, "settings_changed", { key: "beta_games", value: String(enabled) });
     } catch {
       Alert.alert("Einstellung nicht gespeichert", "Bitte versuche es erneut.");
     }
@@ -362,9 +345,9 @@ export default function SettingsScreen() {
             <View style={styles.toggleRow}>
               <View style={{ flex: 1, paddingRight: 12 }}>
                 <Text style={styles.toggleLabel}>Beta-Spiele anzeigen</Text>
-                <Text style={styles.bucketDesc}>Zeigt Wortsuche und Mini-Kreuzwort auf der Startseite. Die Spiele sind noch in Entwicklung.</Text>
+                <Text style={styles.bucketDesc}>Aktuell sind keine Beta-Spiele verfügbar.</Text>
               </View>
-              <AnimatedSwitch label="Beta-Spiele anzeigen" checked={betaGamesEnabled} onPress={toggleBetaGames} disabled={!betaGamesLoaded} />
+              <AnimatedSwitch label="Beta-Spiele anzeigen" checked={false} disabled />
             </View>
           </AppCard>
         </Animated.View>
@@ -514,7 +497,7 @@ function AnimatedSwitch({ label, checked, onPress, disabled }: { label: string; 
 
   if (disabled) {
     return (
-      <Animated.View style={[styles.toggle, trackStyle, styles.toggleDisabled]}>
+      <Animated.View accessible accessibilityLabel={label} accessibilityRole="switch" accessibilityState={{ checked, disabled: true }} style={[styles.toggle, trackStyle, styles.toggleDisabled]}>
         <Animated.View style={[styles.toggleKnob, knobStyle]} />
       </Animated.View>
     );

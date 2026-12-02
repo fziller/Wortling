@@ -8,9 +8,9 @@ export type NewsConfig = {
 
 // Replace this announcement with a new ID when there is relevant news.
 export const currentNews: NewsConfig | null = {
-  id: "nature-background-videos-2026-11",
-  title: "Neue Hintergrundvideos verfügbar",
-  summary: "Bewegte Naturmotive bringen Ruhe in deine Spielrunden.",
-  body: "Die neuen Naturvideos sind standardmäßig aktiviert. In den Einstellungen kannst du jederzeit zu den klassischen Videos wechseln oder die Videos ausschalten.",
-  bullets: [],
+  id: "wortsuche-kreuzwort-release-2026-12",
+  title: "Zwei neue Spiele",
+  summary: "Wortsuche und Mini-Kreuzwort sind da.",
+  body: "Finde versteckte Wörter im Buchstabengitter oder löse Hinweise im Mini-Kreuzwort.",
+  bullets: ["Wortsuche: Markiere Wörter in alle Richtungen.", "Mini-Kreuzwort: Fülle das Gitter und prüfe jedes Wort."],
 };
