@@ -10,6 +10,19 @@ export function solved(puzzle: CrosswordPuzzle, cells: CrosswordCells): boolean 
   return puzzle.words.every((word) => wordCells(word).every((key, index) => cells[key] === word.word[index]));
 }
 
+export function lockedCells(puzzle: CrosswordPuzzle, cells: CrosswordCells, checkedWords: readonly number[]): Set<string> {
+  const locked = new Set<string>();
+  for (const index of checkedWords) {
+    const word = puzzle.words[index];
+    if (!word) continue;
+    const keys = wordCells(word);
+    if (keys.every((key, position) => cells[key] === word.word[position])) {
+      keys.forEach((key) => locked.add(key));
+    }
+  }
+  return locked;
+}
+
 export function writeCell(cells: CrosswordCells, key: string, value: string): CrosswordCells {
   return { ...cells, [key]: value.toLocaleUpperCase("de-DE") };
 }
