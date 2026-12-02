@@ -56,7 +56,7 @@ function Tile({ letter, size, active, found, onPress, label, row, col, drag, err
   }, [error, errorOpacity, reduced, shake]);
   const motion = useAnimatedStyle(() => ({ transform: [{ perspective: 500 }, { rotateY: `${flip.value}deg` }, { translateX: shake.value }] }));
   const errorStyle = useAnimatedStyle(() => ({ opacity: errorOpacity.value }));
-  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], [tokens.palette.neutral[0], tokens.palette.warning[50], "rgba(255,255,255,0)"]) }));
+  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], ["rgba(255,255,255,0)", tokens.palette.warning[50], "rgba(255,255,255,0)"]) }));
   const outline = useAnimatedStyle(() => {
     const d = drag.value;
     const dr = d.endRow - d.startRow, dc = d.endCol - d.startCol;
