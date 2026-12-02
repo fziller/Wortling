@@ -3,7 +3,7 @@ import { usePostHog } from "posthog-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { interpolateColor, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming, type SharedValue } from "react-native-reanimated";
+import Animated, { FadeIn, interpolateColor, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming, type SharedValue } from "react-native-reanimated";
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
@@ -15,7 +15,7 @@ import { HelpModal } from "@/components/HelpModal";
 import { SmallGameAction } from "@/components/SmallGameAction";
 import { getBerlinDateKey } from "@/daily/date";
 import { tokens } from "@/design/tokens";
-import { findWord, wordCells, type Cell, type SearchPuzzle } from "@/games/wortsuche/engine";
+import { findWord, wordCells, type Cell, type SearchPuzzle, type SearchWord } from "@/games/wortsuche/engine";
 import { wortsuchePuzzles } from "@/games/wortsuche/generated/puzzles";
 import { buildSimpleShareText } from "@/games/share/grid";
 import { useFirstGameHelp } from "@/games/useFirstGameHelp";
@@ -55,7 +55,7 @@ function Tile({ letter, size, active, found, onPress, label, row, col, drag, err
   }, [error, errorOpacity, reduced, shake]);
   const motion = useAnimatedStyle(() => ({ transform: [{ perspective: 500 }, { rotateY: `${flip.value}deg` }, { translateX: shake.value }] }));
   const errorStyle = useAnimatedStyle(() => ({ opacity: errorOpacity.value }));
-  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], [tokens.palette.neutral[0], tokens.palette.warning[50], tokens.palette.success[50]]) }));
+  const animated = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(value.value, [0, 1, 2], [tokens.palette.neutral[0], tokens.palette.warning[50], tokens.palette.success[500]]) }));
   const outline = useAnimatedStyle(() => {
     const d = drag.value;
     const dr = d.endRow - d.startRow, dc = d.endCol - d.startCol;
@@ -69,6 +69,24 @@ function Tile({ letter, size, active, found, onPress, label, row, col, drag, err
   return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
     <Animated.View style={[styles.tile, { width: size, height: size }, animated, motion]}><Text style={[styles.letter, { fontSize: Math.min(20, size * 0.52) }]}>{letter}</Text><Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderWidth: 2, borderColor: tokens.color.primary, borderRadius: 3 }, outline]} /><Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderWidth: 2, borderColor: tokens.palette.danger[500], borderRadius: 3 }, errorStyle]} /></Animated.View>
   </Pressable>;
+}
+
+function FoundOutline({ word, size }: { word: SearchWord; size: number }) {
+  const dx = word.dc * (word.word.length - 1) * size;
+  const dy = word.dr * (word.word.length - 1) * size;
+  const height = size * 0.68;
+  const width = Math.hypot(dx, dy) + height;
+  return <Animated.View pointerEvents="none" entering={FadeIn.duration(200)} style={{
+    position: "absolute",
+    left: (word.col + 0.5) * size + dx / 2 - width / 2,
+    top: (word.row + 0.5) * size + dy / 2 - height / 2,
+    width,
+    height,
+    borderRadius: height / 2,
+    borderWidth: 2,
+    borderColor: tokens.palette.success[700],
+    transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }],
+  }} />;
 }
 
 export default function WortsucheScreen() {
@@ -219,7 +237,8 @@ export default function WortsucheScreen() {
     setPuzzle(nextPuzzle); setState(initial(nextPuzzle, recent)); setSelected(null); setMessage("");
     setResultVisible(false); setFinishedAt(null); resetTimer();
   }
-  const marked = new Set((state.status === "revealed" ? puzzle.words.map((_, i) => i) : state.found).flatMap((index) => wordCells(puzzle.words[index]!).map(({ row, col }) => `${row},${col}`)));
+  const visibleWords = state.status === "revealed" ? puzzle.words.map((_, i) => i) : state.found;
+  const marked = new Set(visibleWords.flatMap((index) => wordCells(puzzle.words[index]!).map(({ row, col }) => `${row},${col}`)));
   const hintCell = state.hint === null ? null : puzzle.words[state.hint];
   return <>
     <GameScreenFrame dimVideoBackground title="Wortsuche" progressLabel={`${state.found.length}/${puzzle.words.length} Wörter`} onBack={() => {
@@ -230,6 +249,7 @@ export default function WortsucheScreen() {
       <View style={styles.content}>
         <GestureDetector gesture={pan}><View>
           {puzzle.grid.map((row, r) => <View key={r} style={styles.row}>{[...row].map((letter, c) => <Tile key={c} row={r} col={c} drag={drag} error={errorSelection?.cells.includes(`${r},${c}`) ? errorSelection.id : 0} letter={letter} size={size} found={marked.has(`${r},${c}`)} active={(selected?.row === r && selected.col === c) || (hintCell?.row === r && hintCell.col === c)} label={`Zeile ${r + 1}, Spalte ${c + 1}, ${letter}`} onPress={() => tap({ row: r, col: c })} />)}</View>)}
+          {visibleWords.map((index) => <FoundOutline key={`${puzzle.id}-${index}`} word={puzzle.words[index]!} size={size} />)}
         </View></GestureDetector>
         <View style={styles.words}>{puzzle.words.map((word, index) => <VideoText key={word.word} style={[styles.word, state.found.includes(index) && styles.foundWord]}>{word.word}</VideoText>)}</View>
         {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : null}
