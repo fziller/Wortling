@@ -20,6 +20,7 @@ Mini-Kreuzwort and Wortsuche are beta games hidden by default. The Settings swit
 ## Puzzle selection and word difficulty
 
 - A round is restored when it is still in progress; otherwise opening a game selects a new curated puzzle.
+- New installations get shorter words for the first five started free rounds of each game: four or five letters in Worttreffer, five in Wortcode. Daily and archive puzzles are unchanged; resuming a round does not count again.
 - The active word-vocabulary setting applies to target selection in supported games:
   - **Klassisch:** familiar base forms; verbs are infinitives and nouns are singular.
   - **Erweitert:** Klassisch plus plurals and conjugated verbs.
@@ -71,7 +72,7 @@ Game instructions and result messages use concise language and reflect the confi
 
 ## Onboarding, help, and feedback
 
-- First-run onboarding explains the Tageskniffe loop.
+- First-run onboarding introduces free Worttreffer and explains the Tageskniffe loop; its start button opens a free Worttreffer round.
 - Home can show one dismissible news banner after onboarding. `Mehr erfahren` opens details without dismissing the banner; a later announcement with a new ID can appear after dismissal. The current announcement introduces Mini-Kreuzwort and Wortsuche together.
 - Each game opens its rules modal once for players with no local history in that game. The help button in every game header remains available afterwards.
 - After a visible game result, Wortkniff asks once in its own modal whether players enjoy the app and want to rate it. If the reminder offer is shown first, the review prompt waits for a later result. The response is saved locally, including `Nein, danke`, so the result prompt appears only once. An accepted request tries the native review UI and falls back to the store review page when native review is unavailable. Settings always offers `App bewerten`, which directly opens the App Store or Play Store review page.

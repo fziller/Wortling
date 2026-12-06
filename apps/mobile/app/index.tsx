@@ -249,9 +249,9 @@ export default function HomeScreen() {
       />
       <OnboardingModal
         onClose={() => closeOnboarding("dismissed")}
-        onStart={() => {
-          closeOnboarding("started");
-          openNextDailyKniff();
+        onStart={async () => {
+          await closeOnboarding("started");
+          router.push("/games/worttreffer");
         }}
         visible={onboardingVisible}
       />

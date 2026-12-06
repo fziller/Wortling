@@ -63,6 +63,7 @@ import { usePersonalBest } from "@/stats/usePersonalBest";
 import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { buildMarkedGridShareText } from "@/games/share/grid";
 import { rejectMessage } from "@/games/rejectMessages";
+import { recordEasyRoundStart, useEasyRound } from "@/onboarding/easyRounds";
 
 type WorttrefferGame = ReturnType<typeof createNextWorttrefferGame>;
 type TileMark = "absent" | "present" | "correct";
@@ -139,7 +140,7 @@ export default function WorttrefferScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<WorttrefferState>("worttreffer", requestedDateKey, progressScope).then((progress) => {
+    Promise.all([loadProgress<WorttrefferState>("worttreffer", requestedDateKey, progressScope), dailyScope ? Promise.resolve(false) : useEasyRound("worttreffer")]).then(([progress, easy]) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = undefined;
@@ -155,6 +156,11 @@ export default function WorttrefferScreen() {
         setState(progress.state);
         setInputLetters(createEmptyInput(nextGame.puzzle.wordLength));
         setCursorIndex(0);
+      } else if (!dailyScope && easy) {
+        const nextGame = createNextWorttrefferGame(undefined, today, "klassisch", undefined, true);
+        setGame(nextGame);
+        setState(nextGame.state);
+        setInputLetters(createEmptyInput(nextGame.puzzle.wordLength));
       }
       setProgressLoaded(true);
     });
@@ -219,7 +225,8 @@ export default function WorttrefferScreen() {
   const nextDailyKniffRoute = useNextOpenDailyKniff("worttreffer", dateKey, dailyScope === "daily" && state.status === "won" && officialOutcomeRef.current !== "lost");
 
   function addLetter(letter: string) {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
+    startStats();
     setInputLetters((current) => current.map((item, index) => (index === cursorIndex ? letter : item)));
     setCursorIndex((current) => Math.min(current + 1, puzzle.wordLength - 1));
   }
@@ -236,7 +243,7 @@ export default function WorttrefferScreen() {
   }
 
   async function useHint() {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
     // ad policy branch – later shows ad, today falls through to wallet check
     if (hintPolicy === "ads") {
       const ok = await requestAdHint();
@@ -283,11 +290,13 @@ export default function WorttrefferScreen() {
   }
 
   function startStats() {
+    if (!dailyScope) recordEasyRoundStart("worttreffer", puzzle.id);
     trackGameStarted(puzzle.id);
     stats.start({ gameId: "worttreffer", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength });
   }
 
   async function submit() {
+    if (!progressLoaded) return;
     startStats();
     const result = submitWorttrefferGuess(puzzle, state, inputLetters.join(""), undefined, { ignoreAttemptLimit: continuedAfterLoss });
 
@@ -345,6 +354,7 @@ export default function WorttrefferScreen() {
   }
 
   function reveal() {
+    if (!progressLoaded) return;
     if (revealDoneTimeoutRef.current) clearTimeout(revealDoneTimeoutRef.current);
     startStats();
     if (continuedAfterLoss) stats.finishAfterLoss("revealed"); else stats.finish("revealed");
@@ -376,12 +386,12 @@ export default function WorttrefferScreen() {
     captureEvent(posthog, "game_continued_after_loss", { gameId: "worttreffer", dateKey, attempts: state.guesses.length });
   }
 
-  function startNextWord() {
+  async function startNextWord() {
     if (dailyScope) {
       router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
       return;
     }
-    const nextGame = createNextWorttrefferGame(puzzle.answer, today, bucketPreset, packs);
+    const nextGame = createNextWorttrefferGame(puzzle.answer, today, bucketPreset, packs, await useEasyRound("worttreffer"));
 
     if (revealDoneTimeoutRef.current) clearTimeout(revealDoneTimeoutRef.current);
     officialOutcomeRef.current = undefined;

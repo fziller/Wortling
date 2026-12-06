@@ -14,13 +14,13 @@ export function OnboardingModal({ onClose, onStart, visible }: OnboardingModalPr
     <Modal animationType="none" transparent visible={visible}>
       <Animated.View entering={FadeIn.duration(tokens.motion.quick)} exiting={FadeOut.duration(tokens.motion.quick)} style={styles.backdrop}>
         <Animated.View entering={FadeInDown.duration(tokens.motion.quick).withInitialValues({ transform: [{ translateY: 10 }] })} style={styles.card}>
-          <Text style={styles.kicker}>Tageskniffe</Text>
-          <Text style={styles.title}>Jeden Tag 3 kurze Worträtsel.</Text>
-          <Text style={styles.body}>Löse jeden Tag drei Rätsel und baue deine Serie aus.</Text>
+          <Text style={styles.kicker}>Willkommen bei Wortkniff</Text>
+          <Text style={styles.title}>Starte mit einem Worträtsel.</Text>
+          <Text style={styles.body}>Deine ersten Runden Worttreffer und Wortcode beginnen mit kürzeren Wörtern.</Text>
           <View style={styles.steps}>
-            <Text style={styles.step}>1 · Tageskniff auswählen</Text>
-            <Text style={styles.step}>2 · Rätsel lösen</Text>
-            <Text style={styles.step}>3 · Nächsten offenen Kniff spielen</Text>
+            <Text style={styles.step}>1 · Worttreffer ausprobieren</Text>
+            <Text style={styles.step}>2 · Weitere Wortspiele entdecken</Text>
+            <Text style={styles.step}>3 · Drei Tageskniffe lösen und eine Serie aufbauen</Text>
             <Text style={styles.step}>💡 Du startest mit 3 Hinweisen. Danach kommt alle 30 Minuten einer dazu.</Text>
           </View>
           <View style={styles.actions}>

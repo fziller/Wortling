@@ -27,11 +27,12 @@ export function createScheduledWortcodeGame(dateKey: string, entry: ScheduledDai
   return { dateKey, puzzle, state: createWortcodeState(puzzle) };
 }
 
-export function createNextWortcodeGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings) {
+export function createNextWortcodeGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings, easy = false) {
   const targets = preset === "klassisch" ? wortcodeTargetsByLength : getWordsByLengthForPreset(preset);
+  const weights = easy ? [{ length: 5 as const, weight: 1 }] : undefined;
   const { answer, wordLength } = pickFreshRound(
     "wortcode",
-    () => packs ? pickRandomTargetWordWithPack(targets, packs, previousAnswer) : pickRandomTargetWord(targets, previousAnswer),
+    () => packs ? pickRandomTargetWordWithPack(targets, packs, previousAnswer, weights) : pickRandomTargetWord(targets, previousAnswer, weights),
     (candidate) => candidate.answer,
   );
   if (!isWortcodeWordLength(wordLength)) throw new Error("Wortcode only supports 5- to 7-letter words.");

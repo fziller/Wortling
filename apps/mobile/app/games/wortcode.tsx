@@ -48,6 +48,7 @@ import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { useHintWallet } from "@/hints/useHintWallet";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
 import { usePostHog } from "posthog-react-native";
+import { recordEasyRoundStart, useEasyRound } from "@/onboarding/easyRounds";
 
 type WortcodeGame = ReturnType<typeof createNextWortcodeGame>;
 
@@ -111,7 +112,7 @@ export default function WortcodeScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<WortcodeState>("wortcode", requestedDateKey, progressScope).then((progress) => {
+    Promise.all([loadProgress<WortcodeState>("wortcode", requestedDateKey, progressScope), dailyScope ? Promise.resolve(false) : useEasyRound("wortcode")]).then(([progress, easy]) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = undefined;
@@ -127,6 +128,11 @@ export default function WortcodeScreen() {
         setState(progress.state);
         setInputLetters(createEmptyInput(nextGame.puzzle.wordLength));
         setCursorIndex(0);
+      } else if (!dailyScope && easy) {
+        const nextGame = createNextWortcodeGame(undefined, today, "klassisch", undefined, true);
+        setGame(nextGame);
+        setState(nextGame.state);
+        setInputLetters(createEmptyInput(nextGame.puzzle.wordLength));
       }
       setProgressLoaded(true);
     });
@@ -183,7 +189,8 @@ export default function WortcodeScreen() {
   const letterStates = getLetterStates(effectiveMarks, state);
 
   function addLetter(letter: string) {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
+    startStats();
     setInputLetters((current) => current.map((item, index) => (index === cursorIndex ? letter : item)));
     setCursorIndex((current) => Math.min(current + 1, puzzle.wordLength - 1));
   }
@@ -200,7 +207,7 @@ export default function WortcodeScreen() {
   }
 
   async function useHint() {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
     if (hintPolicy === "ads") {
       const ok = await requestAdHint();
       if (!ok) {
@@ -233,11 +240,13 @@ export default function WortcodeScreen() {
   }
 
   function startStats() {
+    if (!dailyScope) recordEasyRoundStart("wortcode", puzzle.id);
     trackGameStarted(puzzle.id, puzzle.difficulty);
     stats.start({ gameId: "wortcode", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
   }
 
   function submit() {
+    if (!progressLoaded) return;
     startStats();
     const result = submitWortcodeGuess(puzzle, state, inputLetters.join(""), { ignoreAttemptLimit: continuedAfterLoss });
 
@@ -282,6 +291,7 @@ export default function WortcodeScreen() {
   }
 
   function reveal() {
+    if (!progressLoaded) return;
     startStats();
     if (continuedAfterLoss) stats.finishAfterLoss("revealed");
     else stats.finish("revealed");
@@ -312,12 +322,12 @@ export default function WortcodeScreen() {
     captureEvent(posthog, "game_continued_after_loss", { gameId: "wortcode", dateKey, attempts: state.guesses.length });
   }
 
-  function startNextWord() {
+  async function startNextWord() {
     if (dailyScope) {
       router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
       return;
     }
-    const nextGame = createNextWortcodeGame(puzzle.answer, today, bucketPreset, packs);
+    const nextGame = createNextWortcodeGame(puzzle.answer, today, bucketPreset, packs, await useEasyRound("wortcode"));
 
     officialOutcomeRef.current = undefined;
     setGame(nextGame);

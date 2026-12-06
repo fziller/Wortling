@@ -32,13 +32,14 @@ export function createScheduledWorttrefferGame(dateKey: string, entry: Scheduled
   return { dateKey, puzzle, state: createWorttrefferState(puzzle) };
 }
 
-export function createNextWorttrefferGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings) {
+export function createNextWorttrefferGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings, easy = false) {
   const targets = preset === "klassisch" ? worttrefferTargetsByLength : getWordsByLengthForPreset(preset);
+  const weights = easy ? worttrefferWordLengthWeights.slice(0, 2) : worttrefferWordLengthWeights;
   const { answer, wordLength } = pickFreshRound(
     "worttreffer",
     () => packs
-      ? pickRandomTargetWordWithPack(targets, packs, previousAnswer, worttrefferWordLengthWeights)
-      : pickRandomTargetWord(targets, previousAnswer, worttrefferWordLengthWeights),
+      ? pickRandomTargetWordWithPack(targets, packs, previousAnswer, weights)
+      : pickRandomTargetWord(targets, previousAnswer, weights),
     (candidate) => candidate.answer,
   );
   const puzzle = createWorttrefferPuzzle(answer, wordLength, `worttreffer-next-${Date.now()}`);
