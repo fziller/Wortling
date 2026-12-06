@@ -58,7 +58,7 @@ export function OnboardingModal({ onClose, onStart, visible }: OnboardingModalPr
               ))}
             </View>
             <View style={styles.copy}>
-              <Text style={styles.title}>Ein Wort.{"\n"}Viele Möglichkeiten.</Text>
+              <Text style={styles.title}>Bereit für Worttreffer?</Text>
               <Text style={styles.body}>Löse jeden Tag drei Tageskniffe und baue deine Serie auf. Oder spiele einfach eine freie Runde.</Text>
             </View>
             <View style={styles.actions}>
