@@ -5,6 +5,7 @@ import { usePostHog } from "posthog-react-native";
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
 import { GameResultModal } from "@/components/GameResultModal";
@@ -57,6 +58,7 @@ export default function DoppelScreen() {
   const { dateKey, puzzle } = game;
   const trackGameStarted = useGameStarted(posthog, "doppel", dateKey);
   const [state, setState] = useState<DoppelState>(game.state);
+  useGameAnalyticsProgress("doppel", state.guesses.length);
   const [input, setInput] = useState("");
   const [message, setMessage] = useState("");
   const [shakeTick, setShakeTick] = useState(0);
@@ -135,7 +137,7 @@ export default function DoppelScreen() {
   }
 
   function startStats() {
-    trackGameStarted(puzzle.id);
+    trackGameStarted(puzzle.id, puzzle.difficulty);
     stats.start({
       gameId: "doppel",
       playDate: dateKey,

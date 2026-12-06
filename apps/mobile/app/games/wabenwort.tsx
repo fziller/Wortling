@@ -6,6 +6,7 @@ import Animated, { FadeInDown, LinearTransition, useAnimatedStyle, useSharedValu
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -55,6 +56,7 @@ export default function WabenwortScreen() {
   const completedStatusRef = useRef<StoredProgress["status"]>(undefined);
   const [game, setGame] = useState<WabenwortGame>(() => createNextWabenwortGame(undefined, today));
   const [state, setState] = useState<WabenwortState>(game.state);
+  useGameAnalyticsProgress(GAME_ID, state.foundWords.length, state.foundWords.length);
   const [input, setInput] = useState("");
   const [message, setMessage] = useState("");
   const [revealVisible, setRevealVisible] = useState(false);

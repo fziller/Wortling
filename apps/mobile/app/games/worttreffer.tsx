@@ -11,6 +11,7 @@ import { ConfirmModal } from "@/components/ConfirmModal";
 import { ContinueAfterLossModal } from "@/components/ContinueAfterLossModal";
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GrowingGuessBoard } from "@/components/GrowingGuessBoard";
@@ -102,6 +103,7 @@ export default function WorttrefferScreen() {
   const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "worttreffer", dateKey);
   const [state, setState] = useState<WorttrefferState>(game.state);
+  useGameAnalyticsProgress("worttreffer", state.guesses.length);
   const [inputLetters, setInputLetters] = useState(() =>
     createEmptyInput(game.puzzle.wordLength),
   );

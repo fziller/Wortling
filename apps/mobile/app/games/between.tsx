@@ -17,6 +17,7 @@ import Animated, {
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { getBerlinDateKey } from "@/daily/date";
 import { useNextOpenDailyKniff } from "@/dailyKniffe/continuation";
 import { hashSeed } from "@/daily/seed";
@@ -89,6 +90,7 @@ export default function BetweenScreen() {
   const [bucketPreset, setBucketPreset] = useState<BucketPreset>("klassisch");
   const { packs } = usePacksSettings();
   const [state, setState] = useState<BetweenState>(() => createNextBetweenGame(undefined, today, "klassisch").state);
+  useGameAnalyticsProgress("between", state.guesses.length);
 
   useEffect(() => {
     loadWordBucketSettings().then((s) => setBucketPreset(getPreset(s)));

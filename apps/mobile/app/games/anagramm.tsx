@@ -6,6 +6,7 @@ import Animated, { FadeInDown, LinearTransition, useAnimatedStyle, useSharedValu
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { ContinueAfterLossModal } from "@/components/ContinueAfterLossModal";
 import { DraggableTile } from "@/components/DraggableTile";
@@ -73,6 +74,7 @@ export default function AnagrammScreen() {
   const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "anagramm", dateKey);
   const [state, setState] = useState<AnagrammState>(game.state);
+  useGameAnalyticsProgress("anagramm", state.guesses.length);
   const [message, setMessage] = useState("");
   const [shakeTick, setShakeTick] = useState(0);
   const [giveUpVisible, setGiveUpVisible] = useState(false);
@@ -146,7 +148,7 @@ export default function AnagrammScreen() {
   const hintLabel = hintPolicy === "ads" ? "💡 Hinweis (Werbung)" : `💡 Hinweis (${hintWallet.wallet.balance}/3)`;
 
   function startStats() {
-    trackGameStarted(puzzle.id);
+    trackGameStarted(puzzle.id, puzzle.difficulty);
     stats.start({ gameId: "anagramm", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
   }
 

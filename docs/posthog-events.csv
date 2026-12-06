@@ -6,17 +6,17 @@ daily_kniffe_viewed,daily,Home zeigt Tageskniffe,dateKey|total,No gameplay conte
 daily_kniffe_archive_opened,daily,Offenen Archivtag geöffnet,dateKey|completed|total,No guesses or answers
 daily_kniffe_archive_viewed,daily,Tageskniff-Archiv angezeigt,availableDays,No gameplay content
 daily_streak_updated,daily,Tageskniff-Serie wächst,dateKey|streak,No gameplay content
-game_abandoned,game,Spiel mit Fortschritt verlassen,gameId|dateKey|attempts|score?|foundWordCount,No guesses or answers
+game_abandoned,game,Spiel verlassen oder App im Hintergrund,gameId|dateKey|attempts|score?|foundWordCount|game_session_id?|difficulty?|reason?,No guesses or answers
 help_closed,game,Spielhilfe geschlossen,gameId|source|duration_seconds|game_session_id?,No guesses or answers
 install_onboarding_seen,onboarding,Erstes Onboarding abgeschlossen,action|duration_seconds,No gameplay content
-game_completed,game,Runde endet,gameId|dateKey|durationMs|attempts|outcome|success|score?|rank?|foundWordCount?|totalWords?|pangramCount?|highestWordLength?,No guesses or answers
+game_completed,game,Runde endet,gameId|dateKey|durationMs|attempts|outcome|success|score?|rank?|foundWordCount?|totalWords?|pangramCount?|highestWordLength?|game_session_id?|difficulty?,No guesses or answers
 game_continued_after_loss,game,Nach Verlust weiterspielen,gameId|dateKey|attempts,No guesses or answers
 game_feedback_submitted,game,Schwierigkeitsfeedback im Ergebnis,gameId|dateKey|rating|outcome,No guesses or answers
 game_solved_after_loss,game,Nach Verlust doch gelöst,gameId|dateKey|attempts,No guesses or answers
-game_started,game,Erste semantische Aktion der Runde,gameId|dateKey|background,No guesses or answers; background is nature classic or static
-help_opened,engagement,Hilfe automatisch oder manuell geöffnet,gameId?|screen?|dateKey?|source?,No gameplay content
+game_started,game,Erste semantische Aktion der Runde,gameId|dateKey|background|game_session_id|difficulty?,No guesses or answers; background is nature classic or static
+help_opened,engagement,Hilfe automatisch oder manuell geöffnet,gameId?|screen?|dateKey?|source?|game_session_id?,No gameplay content
 hint_unavailable,game,Hinweis kann nicht genutzt werden,gameId|dateKey|reason,No guesses or answers
-hint_used,game,Hinweis erfolgreich genutzt,gameId|dateKey|source?,No guesses or answers
+hint_used,game,Hinweis erfolgreich genutzt,gameId|dateKey|source?|game_session_id?,No guesses or answers
 news_dismissed,engagement,News-Banner ausgeblendet,id,No gameplay content
 news_viewed,engagement,News-Banner auf Home angezeigt,id,No gameplay content
 news_opened,engagement,News-Details über Banner geöffnet,id,No gameplay content

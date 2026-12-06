@@ -6,6 +6,7 @@ import Animated, { interpolateColor, useAnimatedStyle, useReducedMotion, useShar
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -63,6 +64,7 @@ function CrosswordScreen() {
   const [height, setHeight] = useState(400);
   const [puzzle, setPuzzle] = useState<CrosswordPuzzle>(pick);
   const [state, setState] = useState<State>(() => initial(puzzle));
+  useGameAnalyticsProgress(GAME_ID, state.attempts, state.checkedWords?.length ?? 0);
   const [loaded, setLoaded] = useState(false);
   const [selectedWord, setSelectedWord] = useState(0);
   const [cursor, setCursor] = useState(0);
@@ -231,7 +233,7 @@ function CrosswordScreen() {
   }
 
   return <>
-    <GameScreenFrame dimVideoBackground title="Mini-Kreuzwort" progressLabel={state.overtime ? "Weiterraten · Runde verloren" : `${state.wrongChecks ?? 0}/5 Fehler`} onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
+    <GameScreenFrame dimVideoBackground title="Mini-Kreuzwort" progressLabel={state.overtime ? "Weiterraten · Runde verloren" : `${state.wrongChecks ?? 0}/5 Fehler`} onBack={() => { if (state.status === "playing" && Object.values(state.cells).some(Boolean)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts, foundWordCount: state.checkedWords?.length ?? 0 }); router.back(); }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
       actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}
       keyboard={{ disabled: !loaded || state.status !== "playing", onLetter: letter, onBackspace: backspace, onSubmit: submit }}>
       <View style={styles.content}>

@@ -7,6 +7,7 @@ import Animated, { FadeIn, interpolateColor, runOnJS, useAnimatedStyle, useReduc
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -101,6 +102,7 @@ export default function WortsucheScreen() {
   const [height, setHeight] = useState(500);
   const [puzzle, setPuzzle] = useState<SearchPuzzle>(pick);
   const [state, setState] = useState<State>(() => initial(puzzle));
+  useGameAnalyticsProgress(GAME_ID, state.attempts, state.found.length);
   const [loaded, setLoaded] = useState(false);
   const [selected, setSelected] = useState<Cell | null>(null);
   const [message, setMessage] = useState("");
@@ -253,7 +255,7 @@ export default function WortsucheScreen() {
   const hintCell = state.hint === null ? null : puzzle.words[state.hint];
   return <>
     <GameScreenFrame dimVideoBackground title="Wortsuche" progressLabel={`${state.found.length}/${puzzle.words.length} Wörter`} onBack={() => {
-      if (state.status === "playing" && (state.attempts || state.hint !== null)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts });
+      if (state.status === "playing" && (state.attempts || state.hint !== null)) captureEvent(posthog, "game_abandoned", { gameId: GAME_ID, dateKey, attempts: state.attempts, foundWordCount: state.found.length });
       router.back();
     }} onHelp={() => { help.open(); captureEvent(posthog, "help_opened", { gameId: GAME_ID, dateKey, source: "manual" }); }} onContentLayout={setHeight} contentScroll
       actions={state.status === "playing" ? <><SmallGameAction disabled={!loaded} label={getHintPolicy() === "ads" ? "Hinweis (Werbung)" : `Hinweis (${wallet.wallet.balance}/3)`} onPress={hint} /><SmallGameAction disabled={!loaded} label="Lösung anzeigen" onPress={() => setConfirm(true)} variant="reveal" /></> : <SmallGameAction label="Neues Rätsel" onPress={next} />}>

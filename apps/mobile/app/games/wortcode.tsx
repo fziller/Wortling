@@ -5,6 +5,7 @@ import Animated, { FadeInDown, LinearTransition } from "react-native-reanimated"
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { ContinueAfterLossModal } from "@/components/ContinueAfterLossModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -81,6 +82,7 @@ export default function WortcodeScreen() {
   const { dateKey, puzzle } = game;
   const personalBest = usePersonalBest(puzzle.id);
   const [state, setState] = useState<WortcodeState>(game.state);
+  useGameAnalyticsProgress("wortcode", state.guesses.length);
   const [inputLetters, setInputLetters] = useState(() => createEmptyInput(game.puzzle.wordLength));
   const [cursorIndex, setCursorIndex] = useState(0);
   const [message, setMessage] = useState("");
@@ -231,7 +233,7 @@ export default function WortcodeScreen() {
   }
 
   function startStats() {
-    trackGameStarted(puzzle.id);
+    trackGameStarted(puzzle.id, puzzle.difficulty);
     stats.start({ gameId: "wortcode", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
   }
 

@@ -1,18 +1,27 @@
+import { getAnalyticsSession } from "./gameSession";
+
 type AnalyticsValue = string | number | boolean | null | AnalyticsValue[] | { [key: string]: AnalyticsValue };
 type AnalyticsProperties = Record<string, AnalyticsValue>;
+type SessionProperties = { game_session_id?: string };
+type GameSessionProperties = SessionProperties & { difficulty?: string };
 
 export const AnalyticsEvent = {
+  gameStarted: "game_started",
+  gameCompleted: "game_completed",
+  gameAbandoned: "game_abandoned",
+  hintUsed: "hint_used",
+  helpOpened: "help_opened",
   helpClosed: "help_closed",
   installOnboardingSeen: "install_onboarding_seen",
-} as const;
+} as const satisfies Record<string, keyof WortkniffEvents>;
 
 export type WortkniffEvents = {
-  game_started: { gameId: string; dateKey: string; background: "nature" | "classic" | "static" };
-  game_completed: { gameId: string; dateKey: string; durationMs: number; attempts: number; outcome: "won" | "lost" | "revealed"; success: boolean; score?: number; rank?: string; foundWordCount?: number; totalWords?: number; pangramCount?: number; highestWordLength?: number };
-  game_abandoned: { gameId: string; dateKey: string; attempts: number; score?: number; foundWordCount?: number };
-  help_opened: { gameId?: string; screen?: string; dateKey?: string; source?: "automatic" | "manual" };
-  help_closed: { gameId: string; source: "automatic" | "manual"; duration_seconds: number; game_session_id?: string };
-  hint_used: { gameId: string; dateKey: string; source?: string };
+  game_started: { gameId: string; dateKey: string; background: "nature" | "classic" | "static" } & GameSessionProperties;
+  game_completed: { gameId: string; dateKey: string; durationMs: number; attempts: number; outcome: "won" | "lost" | "revealed"; success: boolean; score?: number; rank?: string; foundWordCount?: number; totalWords?: number; pangramCount?: number; highestWordLength?: number } & GameSessionProperties;
+  game_abandoned: { gameId: string; dateKey: string; attempts: number; score?: number; foundWordCount?: number; reason?: "app_backgrounded" | "app_terminated" } & GameSessionProperties;
+  help_opened: { gameId?: string; screen?: string; dateKey?: string; source?: "automatic" | "manual" } & SessionProperties;
+  help_closed: { gameId: string; source: "automatic" | "manual"; duration_seconds: number } & SessionProperties;
+  hint_used: { gameId: string; dateKey: string; source?: string } & SessionProperties;
   hint_unavailable: { gameId: string; dateKey: string; reason: "ad_unavailable" | "wallet_empty" | "no_hint_available" };
   game_continued_after_loss: { gameId: string; dateKey: string; attempts: number };
   game_solved_after_loss: { gameId: string; dateKey: string; attempts: number };
@@ -57,7 +66,19 @@ export type AnalyticsClient = {
 export function captureEvent<TEvent extends keyof WortkniffEvents>(client: AnalyticsClient, event: TEvent, properties: WortkniffEvents[TEvent]): void {
   try {
     const payload = properties as AnalyticsProperties;
-    client.capture(event, event === "game_abandoned" ? { foundWordCount: 0, ...payload } : payload);
+    const current = typeof payload.gameId === "string" ? getAnalyticsSession(payload.gameId) : null;
+    if (event === AnalyticsEvent.gameAbandoned && current && !current.active) return;
+    const gameEvent = event === AnalyticsEvent.gameStarted || event === AnalyticsEvent.gameCompleted || event === AnalyticsEvent.gameAbandoned;
+    const sessionEvent = gameEvent || event === AnalyticsEvent.hintUsed || event === AnalyticsEvent.helpOpened || event === AnalyticsEvent.helpClosed;
+    const extra: AnalyticsProperties = {};
+    if (sessionEvent && current?.active && !payload.game_session_id) extra.game_session_id = current.id;
+    if (gameEvent && event !== AnalyticsEvent.gameStarted && current?.active && current.difficulty) extra.difficulty = current.difficulty;
+    if (event === AnalyticsEvent.gameAbandoned) extra.foundWordCount = 0;
+    if ((event === AnalyticsEvent.gameCompleted || event === AnalyticsEvent.gameAbandoned) && current?.active) {
+      current.active = false;
+      current.endedBy = event === AnalyticsEvent.gameCompleted ? "completed" : payload.reason === "app_backgrounded" ? "background" : "abandoned";
+    }
+    client.capture(event, { ...extra, ...payload });
   } catch {
     // Analytics must never break offline gameplay.
   }

@@ -15,6 +15,7 @@ import Animated, {
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -87,6 +88,7 @@ export default function WortleiterScreen() {
   const achievement = useAchievement("wortleiter", puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "wortleiter", dateKey);
   const [state, setState] = useState<WortleiterState>(game.state);
+  useGameAnalyticsProgress("wortleiter", Math.max(0, state.words.length - 1));
   const playerWords = state.status === "revealed" ? (state.playerWords ?? state.words) : state.words;
   const playedSteps = Math.max(0, playerWords.length - 1);
   const [inputLetters, setInputLetters] = useState(() =>

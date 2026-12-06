@@ -6,6 +6,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { ContinueAfterLossModal } from "@/components/ContinueAfterLossModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -67,6 +68,7 @@ export default function GalgenwortScreen() {
   const personalBest = usePersonalBest(puzzle.id, "galgenwort");
   const trackGameStarted = useGameStarted(posthog, "galgenwort", dateKey);
   const [state, setState] = useState<GalgenwortState>(game.state);
+  useGameAnalyticsProgress("galgenwort", state.guessedLetters.length);
   const [message, setMessage] = useState("");
   const [shakeTick, setShakeTick] = useState(0);
   const [giveUpVisible, setGiveUpVisible] = useState(false);

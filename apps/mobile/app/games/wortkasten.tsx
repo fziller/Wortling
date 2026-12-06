@@ -6,6 +6,7 @@ import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withSprin
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { GameResultModal } from "@/components/GameResultModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -42,6 +43,7 @@ export default function WortkastenScreen() {
   const completedStatusRef = useRef<StoredProgress["status"]>(undefined);
   const [game, setGame] = useState<WortkastenGame>(() => createNextWortkastenGame(undefined, today));
   const [state, setState] = useState<WortkastenState>(game.state);
+  useGameAnalyticsProgress(GAME_ID, state.chain.length);
   const [input, setInput] = useState("");
   const [message, setMessage] = useState("");
   const [progressLoaded, setProgressLoaded] = useState(false);
@@ -107,7 +109,7 @@ export default function WortkastenScreen() {
   }, [dateKey, input, progressLoaded, puzzle, state]);
 
   function startStats() {
-    trackGameStarted(puzzle.id);
+    trackGameStarted(puzzle.id, puzzle.difficulty);
     stats.start({ gameId: GAME_ID, playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: 12, difficulty: puzzle.difficulty });
   }
 

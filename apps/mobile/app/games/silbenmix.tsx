@@ -6,6 +6,7 @@ import Animated, { FadeInDown, LinearTransition, useAnimatedStyle, useSharedValu
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { DraggableTile } from "@/components/DraggableTile";
 import { GameResultModal } from "@/components/GameResultModal";
@@ -69,6 +70,7 @@ export default function SilbenmixScreen() {
   const achievement = useAchievement("silbenmix", puzzle.id);
   const trackGameStarted = useGameStarted(posthog, GAME_ID, dateKey);
   const [state, setState] = useState<SilbenmixState>(game.state);
+  useGameAnalyticsProgress(GAME_ID, state.solvedTargetIds.length, state.solvedTargetIds.length);
   const [message, setMessage] = useState("");
   const [shakeTick, setShakeTick] = useState(0);
   const [revealVisible, setRevealVisible] = useState(false);
@@ -123,7 +125,7 @@ export default function SilbenmixScreen() {
   }, [dateKey, state.status]);
 
   function startStats() {
-    trackGameStarted(puzzle.id);
+    trackGameStarted(puzzle.id, puzzle.difficulty);
     stats.start({ gameId: GAME_ID, playDate: dateKey, puzzleId: puzzle.id, gameVersion: puzzle.version, difficulty: puzzle.difficulty });
   }
 

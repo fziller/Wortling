@@ -6,6 +6,7 @@ import Animated, { FadeInDown, LinearTransition, interpolate, interpolateColor, 
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { ContinueAfterLossModal } from "@/components/ContinueAfterLossModal";
 import { GameResultModal } from "@/components/GameResultModal";
@@ -75,6 +76,7 @@ export default function WortschmelzeScreen() {
   const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, GAME_ID, dateKey);
   const [state, setState] = useState<WortschmelzeState>(game.state);
+  useGameAnalyticsProgress(GAME_ID, state.guesses.length);
   const [inputLetters, setInputLetters] = useState(() => createEmptyInput(game.puzzle.wordLength));
   const [cursorIndex, setCursorIndex] = useState(0);
   const [message, setMessage] = useState("");

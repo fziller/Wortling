@@ -6,6 +6,7 @@ import Animated, { FadeInDown, LinearTransition } from "react-native-reanimated"
 
 import { captureEvent } from "@/analytics/events";
 import { useGameStarted } from "@/analytics/useGameStarted";
+import { useGameAnalyticsProgress } from "@/analytics/useGameAnalyticsProgress";
 import { ConfirmModal } from "@/components/ConfirmModal";
 import { ContinueAfterLossModal } from "@/components/ContinueAfterLossModal";
 import { GameScreenFrame } from "@/components/GameScreenFrame";
@@ -110,6 +111,7 @@ export default function FormwortScreen() {
   const personalBest = usePersonalBest(puzzle.id);
   const trackGameStarted = useGameStarted(posthog, "formwort", dateKey);
   const [state, setState] = useState<FormwortState>(game.state);
+  useGameAnalyticsProgress("formwort", state.guesses.length);
   const [inputLetters, setInputLetters] = useState(() => createEmptyInput(game.puzzle.wordLength));
   const [cursorIndex, setCursorIndex] = useState(0);
   const [message, setMessage] = useState("");
