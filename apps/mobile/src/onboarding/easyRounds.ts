@@ -1,7 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-type EasyGame = "worttreffer" | "wortcode";
-type EasyRounds = Record<EasyGame, string[]>;
+type EasyRounds = string[];
 
 const KEY = "wortkniff:easy-rounds:v1";
 let pending: Promise<void> = Promise.resolve();
@@ -10,7 +9,7 @@ export async function initializeEasyRounds(): Promise<void> {
   try {
     const keys = await AsyncStorage.getAllKeys();
     if (keys.includes(KEY) || keys.some((key) => key.startsWith("wortkniff:progress:"))) return;
-    await AsyncStorage.setItem(KEY, JSON.stringify({ worttreffer: [], wortcode: [] }));
+    await AsyncStorage.setItem(KEY, JSON.stringify([]));
   } catch {}
 }
 
@@ -19,24 +18,29 @@ async function load(): Promise<EasyRounds | null> {
     const raw = await AsyncStorage.getItem(KEY);
     if (!raw) return null;
     const value = JSON.parse(raw);
-    if (!Array.isArray(value.worttreffer) || !Array.isArray(value.wortcode)) return null;
-    return value as EasyRounds;
+    if (Array.isArray(value) && value.every((item) => typeof item === "string")) return value;
+    if (Array.isArray(value.worttreffer) && Array.isArray(value.wortcode)) {
+      return [...value.worttreffer.map((id: string) => `worttreffer:${id}`), ...value.wortcode.map((id: string) => `wortcode:${id}`)];
+    }
+    return null;
   } catch {
     return null;
   }
 }
 
-export async function useEasyRound(game: EasyGame): Promise<boolean> {
+export async function useEasyRound(_game?: string): Promise<boolean> {
   await pending;
   const rounds = await load();
-  return rounds !== null && rounds[game].length < 5;
+  return rounds !== null && rounds.length < 5;
 }
 
-export function recordEasyRoundStart(game: EasyGame, puzzleId: string): void {
+export function recordEasyRoundStart(game: string, puzzleId: string, scope: "free" | "daily" | "daily_archive" = "free"): void {
+  if (scope !== "free") return;
   pending = pending.then(async () => {
     const rounds = await load();
-    if (!rounds || rounds[game].includes(puzzleId) || rounds[game].length >= 5) return;
-    rounds[game].push(puzzleId);
+    const roundId = `${game}:${puzzleId}`;
+    if (!rounds || rounds.includes(roundId) || rounds.length >= 5) return;
+    rounds.push(roundId);
     await AsyncStorage.setItem(KEY, JSON.stringify(rounds));
   }).catch(() => {});
 }

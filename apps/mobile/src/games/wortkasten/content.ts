@@ -24,8 +24,8 @@ export function wortkastenLetterSetKey(sides: readonly (readonly string[])[]): s
   return sides.flat().sort().join("");
 }
 
-export function pickFreshWortkastenPuzzle(previousPuzzleId?: string): WortkastenPuzzle {
-  const options = generatedWortkastenPuzzles.filter((puzzle) => puzzle.id !== previousPuzzleId) as unknown as WortkastenPuzzle[];
+export function pickFreshWortkastenPuzzle(previousPuzzleId?: string, easy = false): WortkastenPuzzle {
+  const options = generatedWortkastenPuzzles.filter((puzzle) => puzzle.id !== previousPuzzleId && (!easy || puzzle.difficulty === "easy")) as unknown as WortkastenPuzzle[];
   const puzzle = pickRecentRound("wortkasten:letter-sets", () => options[Math.floor(Math.random() * options.length)] ?? options[0], (item) => wortkastenLetterSetKey(item.sides));
   if (!puzzle) throw new Error("No Wortkasten puzzles available.");
   return puzzle;

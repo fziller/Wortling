@@ -161,7 +161,8 @@ export default function WortschmelzeScreen() {
   const hintLabel = hintPolicy === "ads" ? "💡 Hinweis (Werbung)" : `💡 Hinweis (${hintWallet.wallet.balance}/3)`;
 
   function addLetter(letter: string) {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
+    startStats();
     setInputLetters((current) => current.map((item, index) => (index === cursorIndex ? letter : item)));
     setCursorIndex((current) => Math.min(current + 1, puzzle.wordLength - 1));
   }

@@ -28,6 +28,7 @@ import { useHintWallet } from "@/hints/useHintWallet";
 import { isStartedProgress, loadProgress, mergeCompletedStatus, saveProgress, type StoredProgress } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
 import { useAchievement } from "@/stats/useAchievement";
+import { useEasyRound } from "@/onboarding/easyRounds";
 
 const GAME_ID = "wortkasten";
 type WortkastenGame = ReturnType<typeof createNextWortkastenGame>;
@@ -76,7 +77,7 @@ export default function WortkastenScreen() {
   useEffect(() => { captureEvent(posthog, "screen_viewed", { screen: GAME_ID, params: { dateKey } }); }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<WortkastenState>(GAME_ID, today).then((progress) => {
+    Promise.all([loadProgress<WortkastenState>(GAME_ID, today), useEasyRound()]).then(([progress, easy]) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       const restoredPuzzle = restoreWortkastenPuzzle(progress?.puzzle);
@@ -94,6 +95,11 @@ export default function WortkastenScreen() {
         completedAtRef.current = undefined;
         completedStatusRef.current = undefined;
         setFinishedAt(null);
+        if (easy) {
+          const next = createNextWortkastenGame(undefined, today, true);
+          setGame(next);
+          setState(next.state);
+        }
       }
       setProgressLoaded(true);
     });
@@ -122,9 +128,10 @@ export default function WortkastenScreen() {
   }
 
   function addLetter(letter: string) {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
     if (requiredStart && input === requiredStart && letter === requiredStart) return; // already locked
     if (isTileDisabled(letter)) return;
+    startStats();
     setInput((value) => value + letter);
   }
 
@@ -195,8 +202,8 @@ export default function WortkastenScreen() {
     finish("revealed", next);
   }
 
-  function nextGame() {
-    const next = createNextWortkastenGame(puzzle.id, today);
+  async function nextGame() {
+    const next = createNextWortkastenGame(puzzle.id, today, await useEasyRound());
     setGame(next); setState(next.state); setInput(""); setMessage(""); setResultVisible(false); setFinishedAt(null); resetTimer();
   }
 

@@ -11,8 +11,8 @@ function createPuzzle(item: WortkastenPuzzle): WortkastenPuzzle {
   return { ...item, version: WORTKASTEN_CONTENT_VERSION, sides: item.sides.map((side) => [...side]) as unknown as WortkastenPuzzle["sides"], solutionWords: [...item.solutionWords] };
 }
 
-export function createNextWortkastenGame(previousPuzzleId?: string, dateKey = "Freies Spiel") {
-  const puzzle = createPuzzle(pickFreshWortkastenPuzzle(previousPuzzleId));
+export function createNextWortkastenGame(previousPuzzleId?: string, dateKey = "Freies Spiel", easy = false) {
+  const puzzle = createPuzzle(pickFreshWortkastenPuzzle(previousPuzzleId, easy));
   return { dateKey, puzzle, state: createWortkastenState(puzzle) };
 }
 

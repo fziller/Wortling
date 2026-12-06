@@ -286,7 +286,8 @@ export default function BetweenScreen() {
   }
 
   function addLetter(letter: string) {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
+    startStats();
     setInputLetters((current) => current.map((item, index) => index === cursorIndex ? letter : item));
     setCursorIndex((current) => Math.min(current + 1, 4));
   }

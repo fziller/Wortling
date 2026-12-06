@@ -26,11 +26,12 @@ export function createScheduledFormwortGame(dateKey: string, entry: ScheduledDai
   return { dateKey, puzzle, state: createFormwortState(puzzle) };
 }
 
-export function createNextFormwortGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings) {
+export function createNextFormwortGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", packs?: PacksSettings, easy = false) {
   const targets = preset === "klassisch" ? formwortTargetsByLength : getWordsByLengthForPreset(preset);
+  const weights = easy ? [{ length: 5 as const, weight: 1 }] : undefined;
   const { answer, wordLength } = pickFreshRound(
     "formwort",
-    () => packs ? pickRandomTargetWordWithPack(targets, packs, previousAnswer) : pickRandomTargetWord(targets, previousAnswer),
+    () => packs ? pickRandomTargetWordWithPack(targets, packs, previousAnswer, weights) : pickRandomTargetWord(targets, previousAnswer, weights),
     (candidate) => candidate.answer,
   );
   if (!isFormwortWordLength(wordLength)) throw new Error("Formwort only supports 5- to 7-letter words.");

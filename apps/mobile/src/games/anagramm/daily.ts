@@ -25,9 +25,9 @@ export function createScheduledAnagrammGame(dateKey: string, entry: ScheduledDai
   return { dateKey, puzzle, state: createAnagrammState(puzzle) };
 }
 
-export function createNextAnagrammGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch") {
+export function createNextAnagrammGame(previousAnswer?: string, dateKey = "Freies Spiel", preset: BucketPreset = "klassisch", easy = false) {
   const targetsByLength = anagrammTargetsByPreset[preset];
-  const wordLength = pickLength(targetsByLength);
+  const wordLength = easy && targetsByLength[5].length ? 5 : pickLength(targetsByLength);
   const targets = targetsByLength[wordLength];
   const options = targets.filter((word) => word !== previousAnswer);
   const answer = pickFreshRound("anagramm", () => (options.length ? options : targets)[Math.floor(Math.random() * (options.length ? options.length : targets.length))], (candidate) => candidate);

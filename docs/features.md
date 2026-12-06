@@ -20,7 +20,7 @@ Mini-Kreuzwort and Wortsuche are beta games hidden by default. The Settings swit
 ## Puzzle selection and word difficulty
 
 - A round is restored when it is still in progress; otherwise opening a game selects a new curated puzzle.
-- New installations get shorter words for the first five started free rounds of each game: four or five letters in Worttreffer, five in Wortcode. Daily and archive puzzles are unchanged; resuming a round does not count again.
+- New installations get five introductory free rounds across all games. Worttreffer uses four or five letters; Wortcode, Formwort, and Anagramm use five; Silbenmix uses three words; Wortkasten selects easy boards. Games without a suitable existing easy variant keep their normal selection but still count. Daily and archive puzzles are unchanged and do not count; resuming a round does not count again.
 - The active word-vocabulary setting applies to target selection in supported games:
   - **Klassisch:** familiar base forms; verbs are infinitives and nouns are singular.
   - **Erweitert:** Klassisch plus plurals and conjugated verbs.

@@ -16,7 +16,7 @@ export function OnboardingModal({ onClose, onStart, visible }: OnboardingModalPr
         <Animated.View entering={FadeInDown.duration(tokens.motion.quick).withInitialValues({ transform: [{ translateY: 10 }] })} style={styles.card}>
           <Text style={styles.kicker}>Willkommen bei Wortkniff</Text>
           <Text style={styles.title}>Starte mit einem Worträtsel.</Text>
-          <Text style={styles.body}>Deine ersten Runden Worttreffer und Wortcode beginnen mit kürzeren Wörtern.</Text>
+          <Text style={styles.body}>Deine ersten fünf freien Runden sind bei vielen Spielen leichter.</Text>
           <View style={styles.steps}>
             <Text style={styles.step}>1 · Worttreffer ausprobieren</Text>
             <Text style={styles.step}>2 · Weitere Wortspiele entdecken</Text>

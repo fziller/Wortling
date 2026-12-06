@@ -157,7 +157,8 @@ export default function WabenwortScreen() {
   }
 
   function addLetter(letter: string) {
-    if (state.status !== "playing" || !puzzle.letters.includes(letter)) return;
+    if (!progressLoaded || state.status !== "playing" || !puzzle.letters.includes(letter)) return;
+    startStats();
     selectionHaptic();
     setActiveLetter(letter);
     setActiveLetterTick((current) => current + 1);

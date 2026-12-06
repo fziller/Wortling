@@ -10,6 +10,7 @@ const repository = vi.hoisted(() => ({
   markContinuedAfterLoss: vi.fn().mockResolvedValue(undefined),
   updateSessionProgress: vi.fn().mockResolvedValue(undefined),
 }));
+const recordEasyRoundStart = vi.hoisted(() => vi.fn());
 
 vi.mock("react", () => ({
   useRef: (value: unknown) => ({ current: value }),
@@ -17,6 +18,7 @@ vi.mock("react", () => ({
 }));
 vi.mock("react-native", () => ({ AppState: { addEventListener: () => ({ remove: () => undefined }) } }));
 vi.mock("./repository", () => repository);
+vi.mock("@/onboarding/easyRounds", () => ({ recordEasyRoundStart }));
 
 import { useGameRecorder } from "./recorder";
 
@@ -24,6 +26,17 @@ const round = { gameId: "wortleiter", playDate: "2026-10-26", puzzleId: "wortlei
 
 describe("game recorder queue", () => {
   beforeEach(() => vi.clearAllMocks());
+
+  it("passes free and daily round scopes to the introductory counter once per start", () => {
+    const recorder = useGameRecorder();
+    recorder.start(round);
+    recorder.start(round);
+    expect(recordEasyRoundStart).toHaveBeenCalledOnce();
+    expect(recordEasyRoundStart).toHaveBeenCalledWith("wortleiter", "wortleiter-test", undefined);
+
+    recorder.start({ ...round, puzzleId: "daily-test", roundScope: "daily" });
+    expect(recordEasyRoundStart).toHaveBeenLastCalledWith("wortleiter", "daily-test", "daily");
+  });
 
   it("persists a winning guess before the completed session", async () => {
     const recorder = useGameRecorder();

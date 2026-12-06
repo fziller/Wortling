@@ -35,6 +35,7 @@ import { rejectMessage } from "@/games/rejectMessages";
 import { isStartedProgress, loadProgress, loadProgressForGames, mergeCompletedStatus, saveProgress, type StoredProgress } from "@/storage/progress";
 import { useGameRecorder } from "@/stats/recorder";
 import { useAchievement } from "@/stats/useAchievement";
+import { useEasyRound } from "@/onboarding/easyRounds";
 
 const GAME_ID = "silbenmix";
 type SilbenmixGame = ReturnType<typeof createDailySilbenmixGame>;
@@ -94,7 +95,7 @@ export default function SilbenmixScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<SilbenmixState>(GAME_ID, today).then((progress) => {
+    Promise.all([loadProgress<SilbenmixState>(GAME_ID, today), useEasyRound()]).then(([progress, easy]) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       const restoredPuzzle = restoreSilbenmixPuzzle(progress?.puzzle);
@@ -103,6 +104,10 @@ export default function SilbenmixScreen() {
         setState(progress.state);
         setFinishedAt(progress.completedAt ? Date.parse(progress.completedAt) : null);
         setResultVisible(progress.status !== "playing");
+      } else if (easy) {
+        const next = createNextSilbenmixGame(undefined, today, Math.random, true);
+        setGame(next);
+        setState(next.state);
       }
       setProgressLoaded(true);
     });
@@ -144,6 +149,7 @@ export default function SilbenmixScreen() {
   }
 
   function chooseAt(tileId: string, insertIndex: number) {
+    if (!progressLoaded) return;
     startStats();
     const next = selectSilbenmixTile(puzzle, state, tileId, insertIndex);
     if (next === state) return;
@@ -244,8 +250,8 @@ export default function SilbenmixScreen() {
     finish(next, next.solvedTargetIds.length);
   }
 
-  function nextGame() {
-    const next = createNextSilbenmixGame(puzzle.id, today);
+  async function nextGame() {
+    const next = createNextSilbenmixGame(puzzle.id, today, Math.random, await useEasyRound());
     setGame(next); setState(next.state); setMessage(""); setResultVisible(false); setRevealVisible(false); setFinishedAt(null); resetTimer();
   }
 

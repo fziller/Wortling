@@ -16,16 +16,26 @@ import { initializeEasyRounds, recordEasyRoundStart, useEasyRound } from "./easy
 beforeEach(() => storage.data.clear());
 
 describe("easy rounds", () => {
-  it("counts unique started rounds separately for each game", async () => {
+  it("counts unique free rounds across all games, but not daily rounds", async () => {
     await initializeEasyRounds();
-    for (let i = 0; i < 4; i++) recordEasyRoundStart("worttreffer", String(i));
-    recordEasyRoundStart("worttreffer", "0");
+    const games = ["worttreffer", "silbenmix", "wabenwort", "formwort"];
+    recordEasyRoundStart("wortcode", "daily", "daily");
+    recordEasyRoundStart("wortcode", "archive", "daily_archive");
+    for (const game of games) recordEasyRoundStart(game, "same-id");
+    recordEasyRoundStart("worttreffer", "same-id");
     expect(await useEasyRound("worttreffer")).toBe(true);
-    recordEasyRoundStart("worttreffer", "4");
+    recordEasyRoundStart("wortcode", "same-id");
     expect(await useEasyRound("worttreffer")).toBe(false);
-    expect(await useEasyRound("wortcode")).toBe(true);
+    expect(await useEasyRound("wortcode")).toBe(false);
     await initializeEasyRounds();
     expect(await useEasyRound("worttreffer")).toBe(false);
+  });
+
+  it("carries forward rounds recorded by the former per-game counter", async () => {
+    storage.data.set("wortkniff:easy-rounds:v1", JSON.stringify({ worttreffer: ["a", "b"], wortcode: ["c", "d"] }));
+    expect(await useEasyRound()).toBe(true);
+    recordEasyRoundStart("silbenmix", "e");
+    expect(await useEasyRound()).toBe(false);
   });
 
   it("does not enable the introduction for existing progress", async () => {

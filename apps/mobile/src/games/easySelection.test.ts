@@ -18,6 +18,10 @@ import { getScheduledDailyKniffDates, getScheduledDailyPuzzle } from "@/dailyKni
 import { initializeEasyRounds, recordEasyRoundStart, useEasyRound } from "@/onboarding/easyRounds";
 import { createNextWortcodeGame, createScheduledWortcodeGame } from "./wortcode/daily";
 import { createNextWorttrefferGame, createScheduledWorttrefferGame } from "./worttreffer/daily";
+import { createNextFormwortGame } from "./formwort/daily";
+import { createNextSilbenmixGame } from "./silbenmix/daily";
+import { createNextAnagrammGame } from "./anagramm/daily";
+import { createNextWortkastenGame } from "./wortkasten/daily";
 
 beforeEach(() => storage.data.clear());
 
@@ -33,29 +37,41 @@ describe("introductory word lengths", () => {
   });
 
   it.each(["worttreffer", "wortcode"] as const)(
-    "uses normal selection after five started %s rounds, regardless of the other game",
+    "uses normal selection after five started rounds across games for %s",
     async (game) => {
       await initializeEasyRounds();
       const other = game === "worttreffer" ? "wortcode" : "worttreffer";
       const create = game === "worttreffer" ? createNextWorttrefferGame : createNextWortcodeGame;
       const random = vi.spyOn(Math, "random").mockReturnValue(0.99);
       try {
-        recordEasyRoundStart(other, "other-round");
         for (let i = 0; i < 5; i++) {
           expect(await useEasyRound(game)).toBe(true);
           const round = create(undefined, "test", "klassisch", undefined, await useEasyRound(game));
           expect(game === "worttreffer" ? [4, 5] : [5]).toContain(round.puzzle.wordLength);
-          recordEasyRoundStart(game, `${game}-${i}`);
-          recordEasyRoundStart(game, `${game}-${i}`);
+          const startedGame = i % 2 ? other : game;
+          recordEasyRoundStart(startedGame, `${startedGame}-${i}`);
+          recordEasyRoundStart(startedGame, `${startedGame}-${i}`);
         }
         expect(await useEasyRound(game)).toBe(false);
         expect(create(undefined, "test", "klassisch", undefined, await useEasyRound(game)).puzzle.wordLength).toBe(7);
-        expect(await useEasyRound(other)).toBe(true);
+        expect(await useEasyRound(other)).toBe(false);
       } finally {
         random.mockRestore();
       }
     },
   );
+
+  it("uses existing easier variants in other supported games", () => {
+    const random = vi.spyOn(Math, "random").mockReturnValue(0.99);
+    try {
+      expect(createNextFormwortGame(undefined, "test", "klassisch", undefined, true).puzzle.wordLength).toBe(5);
+      expect(createNextAnagrammGame(undefined, "test", "klassisch", true).puzzle.wordLength).toBe(5);
+      expect(createNextSilbenmixGame(undefined, "test", () => 0.99, true).puzzle.targets).toHaveLength(3);
+      expect(createNextWortkastenGame(undefined, "test", true).puzzle.difficulty).toBe("easy");
+    } finally {
+      random.mockRestore();
+    }
+  });
 
   it.each(["worttreffer", "wortcode"] as const)(
     "preserves scheduled hard %s puzzles before and after the introductory rounds",

@@ -48,7 +48,7 @@ import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { useHintWallet } from "@/hints/useHintWallet";
 import { getHintPolicy, requestAdHint } from "@/hints/policy";
 import { usePostHog } from "posthog-react-native";
-import { recordEasyRoundStart, useEasyRound } from "@/onboarding/easyRounds";
+import { useEasyRound } from "@/onboarding/easyRounds";
 
 type WortcodeGame = ReturnType<typeof createNextWortcodeGame>;
 
@@ -240,7 +240,6 @@ export default function WortcodeScreen() {
   }
 
   function startStats() {
-    if (!dailyScope) recordEasyRoundStart("wortcode", puzzle.id);
     trackGameStarted(puzzle.id, puzzle.difficulty);
     stats.start({ gameId: "wortcode", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength, difficulty: puzzle.difficulty });
   }

@@ -41,6 +41,7 @@ import { getStoredOfficialOutcome, isRestorableRound, loadProgress, loadProgress
 import { getPreset, loadWordBucketSettings } from "@/storage/wordBuckets";
 import { isFinishedGameStatus, useGameRecorder } from "@/stats/recorder";
 import { usePersonalBest } from "@/stats/usePersonalBest";
+import { useEasyRound } from "@/onboarding/easyRounds";
 
 type AnagrammGame = ReturnType<typeof createNextAnagrammGame>;
 type DropRect = { height: number; width: number; x: number; y: number };
@@ -100,7 +101,7 @@ export default function AnagrammScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<AnagrammState>("anagramm", requestedDateKey, progressScope).then((progress) => {
+    Promise.all([loadProgress<AnagrammState>("anagramm", requestedDateKey, progressScope), dailyScope ? Promise.resolve(false) : useEasyRound()]).then(([progress, easy]) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = undefined;
@@ -113,6 +114,10 @@ export default function AnagrammScreen() {
         setContinuedAfterLoss(Boolean(progress.continuedAfterLoss && !progress.postLossCompletion));
         setGame({ dateKey: progress.dateKey, puzzle: restoredPuzzle, state: progress.state });
         setState(progress.state);
+      } else if (!dailyScope && easy) {
+        const next = createNextAnagrammGame(undefined, today, "klassisch", true);
+        setGame(next);
+        setState(next.state);
       }
       setProgressLoaded(true);
     });
@@ -153,8 +158,10 @@ export default function AnagrammScreen() {
   }
 
   function place(tileIndex: number, preferredSlotIndex?: number) {
+    if (!progressLoaded) return;
     const next = placeAnagrammTile(puzzle, state, tileIndex, preferredSlotIndex);
     if (next === state) return;
+    startStats();
     selectionHaptic();
     setState(next);
   }
@@ -260,12 +267,12 @@ export default function AnagrammScreen() {
     captureEvent(posthog, "game_continued_after_loss", { gameId: "anagramm", dateKey, attempts: state.guesses.length });
   }
 
-  function nextGame() {
+  async function nextGame() {
     if (dailyScope) {
       router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
       return;
     }
-    const next = createNextAnagrammGame(puzzle.answer, today, bucketPreset);
+    const next = createNextAnagrammGame(puzzle.answer, today, bucketPreset, await useEasyRound());
     officialOutcomeRef.current = undefined;
     setGame(next); setState(next.state); setMessage(""); setResultVisible(false); setLossVisible(false); setContinuedAfterLoss(false); setFinishedAt(null); resetTimer();
   }

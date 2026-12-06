@@ -14,12 +14,12 @@ function clonePuzzle(puzzle: SilbenmixPuzzle, id = puzzle.id): SilbenmixPuzzle {
   };
 }
 
-export function createNextSilbenmixGame(previousPuzzleId?: string, dateKey = "Freies Spiel", random = Math.random) {
+export function createNextSilbenmixGame(previousPuzzleId?: string, dateKey = "Freies Spiel", random = Math.random, easy = false) {
   const options = silbenmixPuzzleCandidates.filter((puzzle) => puzzle.id !== previousPuzzleId);
   const pool = options.length ? options : silbenmixPuzzleCandidates;
   const source = pickFreshRound("silbenmix", () => {
     const roll = random();
-    const wordCount = roll < 0.35 ? 3 : roll < 0.7 ? 4 : 5;
+    const wordCount = easy ? 3 : roll < 0.35 ? 3 : roll < 0.7 ? 4 : 5;
     const profilePool = pool.filter((puzzle) => puzzle.targetIndexes.length === wordCount);
     return profilePool[Math.floor(random() * profilePool.length)] ?? pool[0];
   }, (candidate) => candidate.id);

@@ -13,6 +13,7 @@ import {
 } from "./repository";
 import type { GameOutcome, GameSessionRow, SessionStartInput, StatsEventType } from "./types";
 import type { GameStatus } from "@/games/types";
+import { recordEasyRoundStart } from "@/onboarding/easyRounds";
 
 export function isFinishedGameStatus(status: GameStatus): status is Exclude<GameOutcome, "abandoned"> {
   return status === "won" || status === "lost" || status === "revealed";
@@ -114,6 +115,7 @@ export function useGameRecorder(): GameRecorder {
     const state = stateRef.current;
 
     if (state.input && !state.finished && state.input.puzzleId === input.puzzleId) return;
+    recordEasyRoundStart(input.gameId, input.puzzleId, input.roundScope);
 
     const next = initialState();
     next.input = input;

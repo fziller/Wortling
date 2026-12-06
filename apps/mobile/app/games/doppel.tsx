@@ -128,7 +128,8 @@ export default function DoppelScreen() {
   }, [dateKey, posthog]);
 
   function addLetter(letter: string) {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
+    startStats();
     setInput((current) => Array.from(current).length >= maxInputLength ? current : current + letter);
   }
 

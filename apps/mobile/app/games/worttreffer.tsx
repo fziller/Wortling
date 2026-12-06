@@ -63,7 +63,7 @@ import { usePersonalBest } from "@/stats/usePersonalBest";
 import { usePacksSettings } from "@/hooks/usePacksSettings";
 import { buildMarkedGridShareText } from "@/games/share/grid";
 import { rejectMessage } from "@/games/rejectMessages";
-import { recordEasyRoundStart, useEasyRound } from "@/onboarding/easyRounds";
+import { useEasyRound } from "@/onboarding/easyRounds";
 
 type WorttrefferGame = ReturnType<typeof createNextWorttrefferGame>;
 type TileMark = "absent" | "present" | "correct";
@@ -290,7 +290,6 @@ export default function WorttrefferScreen() {
   }
 
   function startStats() {
-    if (!dailyScope) recordEasyRoundStart("worttreffer", puzzle.id);
     trackGameStarted(puzzle.id);
     stats.start({ gameId: "worttreffer", playDate: dateKey, roundScope, puzzleId: puzzle.id, gameVersion: puzzle.version, wordLength: puzzle.wordLength });
   }

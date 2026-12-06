@@ -19,6 +19,7 @@ import { getBerlinDateKey } from "@/daily/date";
 import { useNextOpenDailyKniff } from "@/dailyKniffe/continuation";
 import { tokens } from "@/design/tokens";
 import { createNextFormwortGame, createScheduledFormwortGame, restoreFormwortPuzzle } from "@/games/formwort/daily";
+import { useEasyRound } from "@/onboarding/easyRounds";
 import { getScheduledDailyPuzzle } from "@/dailyKniffe/schedule";
 import {
   applyFormwortHint,
@@ -138,7 +139,7 @@ export default function FormwortScreen() {
   }, [dateKey, posthog]);
 
   useEffect(() => {
-    loadProgress<FormwortState>("formwort", requestedDateKey, progressScope).then((progress) => {
+    Promise.all([loadProgress<FormwortState>("formwort", requestedDateKey, progressScope), dailyScope ? Promise.resolve(false) : useEasyRound()]).then(([progress, easy]) => {
       completedAtRef.current = progress?.completedAt;
       completedStatusRef.current = progress?.completedStatus;
       officialOutcomeRef.current = undefined;
@@ -154,6 +155,11 @@ export default function FormwortScreen() {
         setState(progress.state);
         setInputLetters(createEmptyInput(nextGame.puzzle.wordLength));
         setCursorIndex(0);
+      } else if (!dailyScope && easy) {
+        const nextGame = createNextFormwortGame(undefined, today, "klassisch", undefined, true);
+        setGame(nextGame);
+        setState(nextGame.state);
+        setInputLetters(createEmptyInput(nextGame.puzzle.wordLength));
       }
       setProgressLoaded(true);
     });
@@ -195,7 +201,8 @@ export default function FormwortScreen() {
   const visibleRows = state.guesses.length + (state.status === "playing" ? 1 : 0);
 
   function addLetter(letter: string) {
-    if (state.status !== "playing") return;
+    if (!progressLoaded || state.status !== "playing") return;
+    startStats();
     setInputLetters((current) => {
       const next = applyFormwortInputLetter(puzzle.symbols, current, cursorIndex, letter);
       setCursorIndex(next.cursorIndex);
@@ -302,12 +309,12 @@ export default function FormwortScreen() {
     captureEvent(posthog, "game_continued_after_loss", { gameId: "formwort", dateKey, attempts: state.guesses.length });
   }
 
-  function startNextWord() {
+  async function startNextWord() {
     if (dailyScope) {
       router.replace((dailyScope === "daily_archive" ? "/tageskniffe-archiv" : "/") as never);
       return;
     }
-    const nextGame = createNextFormwortGame(puzzle.answer, today, bucketPreset, packs);
+    const nextGame = createNextFormwortGame(puzzle.answer, today, bucketPreset, packs, await useEasyRound());
 
     officialOutcomeRef.current = undefined;
     setGame(nextGame);
