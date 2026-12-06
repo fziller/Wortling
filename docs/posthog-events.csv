@@ -6,7 +6,7 @@ daily_kniffe_viewed,daily,Home zeigt Tageskniffe,dateKey|total,No gameplay conte
 daily_kniffe_archive_opened,daily,Offenen Archivtag geöffnet,dateKey|completed|total,No guesses or answers
 daily_kniffe_archive_viewed,daily,Tageskniff-Archiv angezeigt,availableDays,No gameplay content
 daily_streak_updated,daily,Tageskniff-Serie wächst,dateKey|streak,No gameplay content
-game_abandoned,game,Spiel mit Fortschritt verlassen,gameId|dateKey|attempts|score?|foundWordCount?,No guesses or answers
+game_abandoned,game,Spiel mit Fortschritt verlassen,gameId|dateKey|attempts|score?|foundWordCount,No guesses or answers
 game_completed,game,Runde endet,gameId|dateKey|durationMs|attempts|outcome|success|score?|rank?|foundWordCount?|totalWords?|pangramCount?|highestWordLength?,No guesses or answers
 game_continued_after_loss,game,Nach Verlust weiterspielen,gameId|dateKey|attempts,No guesses or answers
 game_feedback_submitted,game,Schwierigkeitsfeedback im Ergebnis,gameId|dateKey|rating|outcome,No guesses or answers

@@ -49,7 +49,8 @@ export type AnalyticsClient = {
 
 export function captureEvent<TEvent extends keyof WortkniffEvents>(client: AnalyticsClient, event: TEvent, properties: WortkniffEvents[TEvent]): void {
   try {
-    client.capture(event, properties as AnalyticsProperties);
+    const payload = properties as AnalyticsProperties;
+    client.capture(event, event === "game_abandoned" ? { foundWordCount: 0, ...payload } : payload);
   } catch {
     // Analytics must never break offline gameplay.
   }
