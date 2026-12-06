@@ -15,13 +15,13 @@ export function OnboardingModal({ onClose, onStart, visible }: OnboardingModalPr
       <Animated.View entering={FadeIn.duration(tokens.motion.quick)} exiting={FadeOut.duration(tokens.motion.quick)} style={styles.backdrop}>
         <Animated.View entering={FadeInDown.duration(tokens.motion.quick).withInitialValues({ transform: [{ translateY: 10 }] })} style={styles.card}>
           <Text style={styles.kicker}>Willkommen bei Wortkniff</Text>
-          <Text style={styles.title}>Starte mit einem Worträtsel.</Text>
-          <Text style={styles.body}>Deine ersten fünf freien Runden sind bei vielen Spielen leichter.</Text>
+          <Text style={styles.title}>Schön, dass du da bist.</Text>
+          <Text style={styles.body}>Deine ersten fünf freien Runden sind bei vielen Spielen etwas leichter.</Text>
           <View style={styles.steps}>
-            <Text style={styles.step}>1 · Worttreffer ausprobieren</Text>
-            <Text style={styles.step}>2 · Weitere Wortspiele entdecken</Text>
-            <Text style={styles.step}>3 · Drei Tageskniffe lösen und eine Serie aufbauen</Text>
-            <Text style={styles.step}>💡 Du startest mit 3 Hinweisen. Danach kommt alle 30 Minuten einer dazu.</Text>
+            <Text style={styles.step}>1 · Probiere Worttreffer aus.</Text>
+            <Text style={styles.step}>2 · Entdecke weitere Wortspiele.</Text>
+            <Text style={styles.step}>3 · Löse täglich drei Tageskniffe und baue deine Serie auf.</Text>
+            <Text style={styles.step}>💡 Du startest mit drei Hinweisen. Alle 30 Minuten kommt einer dazu, bis du wieder drei hast.</Text>
           </View>
           <View style={styles.actions}>
             <Pressable accessibilityRole="button" onPress={onClose} style={styles.secondary}>
@@ -60,21 +60,21 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.color.primaryLight,
     color: tokens.color.primaryDark,
     fontSize: tokens.type.small,
-    fontWeight: "900",
+    fontFamily: tokens.font.ui.semibold,
     letterSpacing: 1,
     textTransform: "uppercase",
   },
   title: {
     color: tokens.color.ink,
-    fontSize: 34,
-    fontWeight: "900",
-    letterSpacing: -1.4,
-    lineHeight: 38,
+    fontSize: tokens.type.h1,
+    fontFamily: tokens.font.ui.semibold,
+    letterSpacing: -0.5,
+    lineHeight: 36,
   },
   body: {
     color: tokens.color.muted,
     fontSize: tokens.type.body,
-    fontWeight: "700",
+    fontFamily: tokens.font.ui.regular,
     lineHeight: 24,
   },
   steps: {
@@ -86,7 +86,8 @@ const styles = StyleSheet.create({
   step: {
     color: tokens.color.ink,
     fontSize: tokens.type.body,
-    fontWeight: "900",
+    fontFamily: tokens.font.ui.regular,
+    lineHeight: 24,
   },
   actions: {
     flexDirection: "row",
@@ -113,11 +114,11 @@ const styles = StyleSheet.create({
   primaryText: {
     color: "white",
     fontSize: tokens.type.body,
-    fontWeight: "900",
+    fontFamily: tokens.font.ui.semibold,
   },
   secondaryText: {
     color: tokens.color.ink,
     fontSize: tokens.type.body,
-    fontWeight: "900",
+    fontFamily: tokens.font.ui.semibold,
   },
 });
