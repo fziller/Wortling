@@ -5,7 +5,7 @@ import { BackHandler, ScrollView, StyleSheet, View } from "react-native";
 import Animated from "react-native-reanimated";
 
 import { Screen } from "@/components/Screen";
-import { captureEvent } from "@/analytics/events";
+import { AnalyticsEvent, captureEvent } from "@/analytics/events";
 import { getBerlinDateKey } from "@/daily/date";
 import { generateDailyKniffe, getDailyKniffeSummary, isDailyKniffCompleted } from "@/dailyKniffe";
 import { tokens } from "@/design/tokens";
@@ -23,7 +23,7 @@ import { NewsBanner, newsLayout } from "@/news/NewsBanner";
 import { NewsModal } from "@/news/NewsModal";
 import { hasSeenNews, markNewsSeen } from "@/news/storage";
 import { OnboardingModal } from "@/onboarding/OnboardingModal";
-import { hasSeenOnboarding, markOnboardingSeen } from "@/onboarding/storage";
+import { claimFirstInstallOnboarding, hasSeenOnboarding, markOnboardingSeen } from "@/onboarding/storage";
 import { loadDailyKniffeSeedOverride } from "@/storage/dailyKniffeDev";
 import { hasSeenDailyKniffeReward, markDailyKniffeRewardSeen } from "@/dailyKniffe/rewardStorage";
 import { hasUnfinishedArchivedDailyKniffe } from "@/dailyKniffe/archive";
@@ -51,6 +51,8 @@ export default function HomeScreen() {
   const celebratedDateKeys = useRef(new Set<string>());
   const dismissedNews = useRef<string | null>(null);
   const viewedNews = useRef<string | null>(null);
+  const installOnboardingOpened = useRef<Promise<number | null> | null>(null);
+  const checkedInstallOnboarding = useRef(false);
   const orderedGames = homeOrder
     .map((id) => games.find((game) => game.id === id))
     .filter((game): game is (typeof games)[number] => Boolean(game))
@@ -108,6 +110,12 @@ export default function HomeScreen() {
       updateBadgeCount(progress, dateKey, nextSeedOverride);
       scheduleDailyReminder().catch(() => {});
       if (!seenOnboarding) setOnboardingVisible(true);
+      if (!checkedInstallOnboarding.current) {
+        checkedInstallOnboarding.current = true;
+        const openedAt = Date.now();
+        installOnboardingOpened.current = claimFirstInstallOnboarding(seenOnboarding)
+          .then((firstInstall) => firstInstall ? openedAt : null);
+      }
       setNewsAvailable(Boolean(currentNews && !seenNews && dismissedNews.current !== currentNews.id));
     }).catch(() => {
       // Streak display is nice-to-have; home must stay offline-safe.
@@ -161,6 +169,14 @@ export default function HomeScreen() {
   }
 
   async function closeOnboarding(action: "started" | "dismissed") {
+    const opening = installOnboardingOpened.current;
+    installOnboardingOpened.current = null;
+    const closedAt = Date.now();
+    const openedAt = await opening;
+    if (openedAt !== null && openedAt !== undefined) captureEvent(posthog, AnalyticsEvent.installOnboardingSeen, {
+      action,
+      duration_seconds: Math.max(0, Math.floor((closedAt - openedAt) / 1000)),
+    });
     await markOnboardingSeen();
     setOnboardingVisible(false);
     captureEvent(posthog, "onboarding_completed", { dateKey, action });

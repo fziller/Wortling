@@ -1,11 +1,17 @@
 type AnalyticsValue = string | number | boolean | null | AnalyticsValue[] | { [key: string]: AnalyticsValue };
 type AnalyticsProperties = Record<string, AnalyticsValue>;
 
+export const AnalyticsEvent = {
+  helpClosed: "help_closed",
+  installOnboardingSeen: "install_onboarding_seen",
+} as const;
+
 export type WortkniffEvents = {
   game_started: { gameId: string; dateKey: string; background: "nature" | "classic" | "static" };
   game_completed: { gameId: string; dateKey: string; durationMs: number; attempts: number; outcome: "won" | "lost" | "revealed"; success: boolean; score?: number; rank?: string; foundWordCount?: number; totalWords?: number; pangramCount?: number; highestWordLength?: number };
   game_abandoned: { gameId: string; dateKey: string; attempts: number; score?: number; foundWordCount?: number };
   help_opened: { gameId?: string; screen?: string; dateKey?: string; source?: "automatic" | "manual" };
+  help_closed: { gameId: string; source: "automatic" | "manual"; duration_seconds: number; game_session_id?: string };
   hint_used: { gameId: string; dateKey: string; source?: string };
   hint_unavailable: { gameId: string; dateKey: string; reason: "ad_unavailable" | "wallet_empty" | "no_hint_available" };
   game_continued_after_loss: { gameId: string; dateKey: string; attempts: number };
@@ -25,6 +31,7 @@ export type WortkniffEvents = {
   result_shared: { gameId?: string; dateKey: string; scope: "game" | "daily_kniffe"; outcome?: string };
   result_share_failed: { gameId: string; dateKey: string; scope: "game"; reason: "native_share_failed" };
   onboarding_completed: { dateKey: string; action: "started" | "dismissed" | "reset" };
+  install_onboarding_seen: { action: "started" | "dismissed"; duration_seconds: number };
   notification_tested: { kind: "daily" | "unfinished" | "hint_wallet_full" };
   notification_opened: { kind: "daily" | "unfinished" | "hint_wallet_full" | "unknown"; url?: string };
   notification_permission_result: { granted: boolean; source: "settings" | "dev" | "first_result" };

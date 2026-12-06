@@ -1,6 +1,17 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const STORAGE_KEY = "wortkniff:onboarding:v1";
+const INSTALL_KEY = "wortkniff:install-onboarding-checked:v1";
+
+export async function claimFirstInstallOnboarding(seenOnboarding: boolean): Promise<boolean> {
+  try {
+    if (await AsyncStorage.getItem(INSTALL_KEY)) return false;
+    await AsyncStorage.setItem(INSTALL_KEY, "1");
+    return !seenOnboarding;
+  } catch {
+    return false;
+  }
+}
 
 export async function hasSeenOnboarding(): Promise<boolean> {
   try {
