@@ -1,5 +1,5 @@
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import Animated, { FadeIn, FadeInDown, FadeOut } from "react-native-reanimated";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import Animated, { Easing, FadeIn, FadeOut, ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
 import { tokens } from "@/design/tokens";
 
@@ -9,29 +9,64 @@ type OnboardingModalProps = {
   visible: boolean;
 };
 
+const preview = [
+  { letter: "R", color: tokens.semantic.eliminated },
+  { letter: "A", color: tokens.semantic.correct },
+  { letter: "T", color: tokens.semantic.correct },
+  { letter: "E", color: tokens.semantic.partial },
+  { letter: "N", color: tokens.semantic.eliminated },
+];
+
+function Action({ label, onPress, primary = false }: { label: string; onPress: () => void; primary?: boolean }) {
+  const scale = useSharedValue(1);
+  const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const setPressed = (pressed: boolean) => {
+    scale.value = withTiming(pressed ? 0.97 : 1, { duration: 120, reduceMotion: ReduceMotion.System });
+  };
+
+  return (
+    <Animated.View style={[primary ? styles.primaryWrap : styles.secondaryWrap, animatedStyle]}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={onPress}
+        onPressIn={() => setPressed(true)}
+        onPressOut={() => setPressed(false)}
+        style={primary ? styles.primary : styles.secondary}
+      >
+        <Text style={primary ? styles.primaryText : styles.secondaryText}>{label}</Text>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
 export function OnboardingModal({ onClose, onStart, visible }: OnboardingModalProps) {
   return (
-    <Modal animationType="none" transparent visible={visible}>
+    <Modal animationType="none" onRequestClose={onClose} transparent visible={visible}>
       <Animated.View entering={FadeIn.duration(tokens.motion.quick)} exiting={FadeOut.duration(tokens.motion.quick)} style={styles.backdrop}>
-        <Animated.View entering={FadeInDown.duration(tokens.motion.quick).withInitialValues({ transform: [{ translateY: 10 }] })} style={styles.card}>
-          <Text style={styles.kicker}>Willkommen bei Wortkniff</Text>
-          <Text style={styles.title}>Schön, dass du da bist.</Text>
-          <Text style={styles.body}>Deine ersten fünf freien Runden sind bei vielen Spielen etwas leichter.</Text>
-          <View style={styles.steps}>
-            <Text style={styles.step}>1 · Probiere Worttreffer aus.</Text>
-            <Text style={styles.step}>2 · Entdecke weitere Wortspiele.</Text>
-            <Text style={styles.step}>3 · Löse täglich drei Tageskniffe und baue deine Serie auf.</Text>
-            <Text style={styles.step}>💡 Du startest mit drei Hinweisen. Alle 30 Minuten kommt einer dazu, bis du wieder drei hast.</Text>
-          </View>
-          <View style={styles.actions}>
-            <Pressable accessibilityRole="button" onPress={onClose} style={styles.secondary}>
-              <Text style={styles.secondaryText}>Später</Text>
-            </Pressable>
-            <Pressable accessibilityRole="button" onPress={onStart} style={styles.primary}>
-              <Text style={styles.primaryText}>Loslegen</Text>
-            </Pressable>
-          </View>
-        </Animated.View>
+        <ScrollView bounces={false} contentContainerStyle={styles.scrollContent}>
+          <Animated.View entering={FadeIn.duration(tokens.motion.normal)} style={styles.card}>
+            <Text style={styles.kicker}>Willkommen bei Wortkniff</Text>
+            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.preview}>
+              {preview.map(({ letter, color }, index) => (
+                <Animated.View
+                  entering={FadeIn.delay(index * 45).duration(200).easing(Easing.out(Easing.quad)).reduceMotion(ReduceMotion.System)}
+                  key={letter}
+                  style={[styles.tile, { backgroundColor: color }]}
+                >
+                  <Text style={styles.tileText}>{letter}</Text>
+                </Animated.View>
+              ))}
+            </View>
+            <View style={styles.copy}>
+              <Text style={styles.title}>Ein Wort.{"\n"}Viele Möglichkeiten.</Text>
+              <Text style={styles.body}>Entdecke jeden Tag neue Worträtsel. Deine ersten freien Runden sind bei vielen Spielen etwas leichter.</Text>
+            </View>
+            <View style={styles.actions}>
+              <Action label="Worttreffer spielen" onPress={onStart} primary />
+              <Action label="Später" onPress={onClose} />
+            </View>
+          </Animated.View>
+        </ScrollView>
       </Animated.View>
     </Modal>
   );
@@ -44,81 +79,83 @@ const styles = StyleSheet.create({
     padding: tokens.space.lg,
     backgroundColor: "rgba(23, 19, 13, 0.56)",
   },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: "center",
+    paddingVertical: tokens.space.md,
+  },
   card: {
-    gap: tokens.space.md,
+    gap: tokens.space.lg,
     padding: tokens.space.lg,
-    borderRadius: tokens.radius.lg,
-    borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.62)",
+    borderRadius: tokens.radius.surface,
     backgroundColor: tokens.color.card,
   },
   kicker: {
-    alignSelf: "flex-start",
-    paddingHorizontal: tokens.space.sm,
-    paddingVertical: 5,
-    borderRadius: tokens.radius.pill,
-    backgroundColor: tokens.color.primaryLight,
     color: tokens.color.primaryDark,
-    fontSize: tokens.type.small,
-    fontFamily: tokens.font.ui.semibold,
-    letterSpacing: 1,
+    ...tokens.typography.uiLabel,
     textTransform: "uppercase",
+  },
+  preview: {
+    flexDirection: "row",
+    gap: tokens.space.xs,
+    alignSelf: "flex-start",
+    maxWidth: "100%",
+  },
+  tile: {
+    width: 44,
+    height: 48,
+    maxWidth: "18%",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: tokens.radius.tile,
+  },
+  tileText: {
+    color: tokens.text.inverse,
+    fontSize: tokens.type.h2,
+    ...tokens.typography.gameLetter,
+  },
+  copy: {
+    gap: tokens.space.sm,
   },
   title: {
     color: tokens.color.ink,
-    fontSize: tokens.type.h1,
     fontFamily: tokens.font.ui.semibold,
-    letterSpacing: -0.5,
+    fontSize: tokens.type.h1,
     lineHeight: 36,
   },
   body: {
     color: tokens.color.muted,
-    fontSize: tokens.type.body,
-    fontFamily: tokens.font.ui.regular,
-    lineHeight: 24,
-  },
-  steps: {
-    gap: tokens.space.xs,
-    padding: tokens.space.md,
-    borderRadius: tokens.radius.md,
-    backgroundColor: "rgba(255, 255, 255, 0.62)",
-  },
-  step: {
-    color: tokens.color.ink,
-    fontSize: tokens.type.body,
-    fontFamily: tokens.font.ui.regular,
-    lineHeight: 24,
+    ...tokens.typography.uiBody,
   },
   actions: {
-    flexDirection: "row",
-    gap: tokens.space.sm,
+    gap: tokens.space.xs,
+  },
+  primaryWrap: {
+    alignSelf: "stretch",
+  },
+  secondaryWrap: {
+    alignSelf: "center",
   },
   primary: {
-    flex: 1,
     minHeight: 52,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: tokens.radius.pill,
+    paddingHorizontal: tokens.space.md,
+    borderRadius: tokens.radius.control,
     backgroundColor: tokens.color.primary,
   },
   secondary: {
-    flex: 1,
-    minHeight: 52,
-    alignItems: "center",
+    minHeight: 48,
     justifyContent: "center",
-    borderRadius: tokens.radius.pill,
-    borderWidth: 1,
-    borderColor: tokens.color.line,
-    backgroundColor: "white",
+    paddingHorizontal: tokens.space.lg,
   },
   primaryText: {
-    color: "white",
-    fontSize: tokens.type.body,
-    fontFamily: tokens.font.ui.semibold,
+    color: tokens.text.inverse,
+    ...tokens.typography.uiControl,
+    textAlign: "center",
   },
   secondaryText: {
-    color: tokens.color.ink,
-    fontSize: tokens.type.body,
-    fontFamily: tokens.font.ui.semibold,
+    color: tokens.color.muted,
+    ...tokens.typography.uiControl,
   },
 });
