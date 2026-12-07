@@ -5,9 +5,11 @@ import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { HeaderActionButton } from "@/components/AppHeader";
 import { tokens } from "@/design/tokens";
 
+type HelpParagraph = string | { readonly example: string; readonly shapes?: readonly string[]; readonly letters?: readonly string[] } | { readonly hint: string } | { readonly legend: "tiles" | "code" };
+
 type HelpModalProps = {
   title: string;
-  paragraphs: readonly (string | { readonly example: string } | { readonly hint: string })[];
+  paragraphs: readonly HelpParagraph[];
   visible: boolean;
   onClose: () => void;
 };
@@ -29,11 +31,30 @@ export function HelpModal({ title, paragraphs, visible, onClose }: HelpModalProp
                 <View key={paragraph.example} style={styles.example}>
                   <Text style={styles.exampleLabel}>Beispiel</Text>
                   <Text style={styles.exampleText}>{paragraph.example}</Text>
+                  {paragraph.shapes && paragraph.letters && (
+                    <View accessibilityLabel={`Formen: ${paragraph.shapes.join(" ")}. Buchstaben: ${paragraph.letters.join(" ")}`} style={styles.shapeRow}>
+                      {paragraph.shapes.map((shape, index) => (
+                        <View key={index} style={styles.shapeColumn}>
+                          <Text style={styles.shape}>{shape}</Text>
+                          <Text style={styles.shapeLetter}>{paragraph.letters?.[index]}</Text>
+                        </View>
+                      ))}
+                    </View>
+                  )}
+                </View>
+              );
+              if ("legend" in paragraph) return (
+                <View key={paragraph.legend}>
+                  <Text style={styles.body}><Text style={styles.green}>Grün:</Text> richtige Stelle.</Text>
+                  <Text style={styles.body}><Text style={styles.yellow}>Gelb:</Text> im Wort, aber an einer anderen Stelle.</Text>
+                  <Text style={styles.body}>
+                    <Text style={paragraph.legend === "code" ? styles.red : styles.gray}>{paragraph.legend === "code" ? "Rot:" : "Grau:"}</Text> kein Treffer.
+                  </Text>
                 </View>
               );
               return (
                 <View key={paragraph.hint} style={styles.hint}>
-                  <Ionicons name="bulb-outline" size={18} color={tokens.color.muted} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+                  <Ionicons name="bulb" size={18} color={tokens.color.warning} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
                   <Text style={styles.hintText}><Text style={styles.hintLabel}>Hinweis: </Text>{paragraph.hint}</Text>
                 </View>
               );
@@ -91,6 +112,27 @@ const styles = StyleSheet.create({
     color: tokens.color.ink,
     ...tokens.typography.uiBody,
   },
+  shapeRow: {
+    flexDirection: "row",
+    gap: tokens.space.xs,
+    marginTop: tokens.space.xs,
+  },
+  shapeColumn: {
+    width: 36,
+    alignItems: "center",
+  },
+  shape: {
+    color: tokens.color.primaryDark,
+    fontSize: tokens.type.h2,
+  },
+  shapeLetter: {
+    color: tokens.color.ink,
+    ...tokens.typography.uiControl,
+  },
+  green: { color: tokens.palette.success[700], fontFamily: tokens.font.ui.semibold },
+  yellow: { color: tokens.palette.warning[700], fontFamily: tokens.font.ui.semibold },
+  red: { color: tokens.palette.danger[700], fontFamily: tokens.font.ui.semibold },
+  gray: { color: tokens.color.eliminated, fontFamily: tokens.font.ui.semibold },
   hint: {
     flexDirection: "row",
     alignItems: "flex-start",

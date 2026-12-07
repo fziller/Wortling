@@ -11,7 +11,7 @@ export const gameHelp = {
     title: "So geht Dazwischen",
     paragraphs: [
       "Finde das Wort in alphabetischer Reihenfolge. Nach jedem Versuch siehst du, ob es davor oder danach steht.",
-      { example: "Zwischen APFEL und ZEBRA liegt BIRNE." },
+      { example: "Zwischen KARTE und KATZE liegt KASSE." },
       "Die Zahlen zeigen, wie viele Wörter zwischen dem Ziel und den Grenzen liegen. Der Buchstabenstreifen zeigt mögliche Buchstaben an der gewählten Stelle."
     ]
   },
@@ -34,15 +34,15 @@ export const gameHelp = {
     title: "So geht Formwort",
     paragraphs: [
       "Errate das Wort. Gleiche Formen stehen für gleiche Buchstaben, verschiedene Formen für verschiedene.",
-      { example: "Bei EBBE sind die erste und letzte Form gleich, ebenso die beiden mittleren." },
-      "Grün: richtige Stelle. Gelb: im Wort, aber an einer anderen Stelle. Grau: kein Treffer."
+      { example: "Gleiche Buchstaben haben gleiche Formen.", shapes: ["◆", "◼", "◼", "▲", "▲"], letters: ["A", "L", "L", "E", "E"] },
+      { legend: "tiles" }
     ]
   },
   worttreffer: {
     title: "So geht Worttreffer",
     paragraphs: [
       "Errate das Wort in den angezeigten Versuchen.",
-      "Grün: richtige Stelle.\nGelb: im Wort, aber an einer anderen Stelle.\nGrau: kein Treffer.",
+      { legend: "tiles" },
       "Bei mehrfachen Buchstaben kann ein Buchstabe grau sein, obwohl er an anderer Stelle im Wort vorkommt."
     ]
   },
@@ -51,7 +51,8 @@ export const gameHelp = {
     paragraphs: [
       "Verbinde zwei Wörter mit je fünf Buchstaben. Die letzten zwei Buchstaben des ersten Worts sind die ersten zwei des zweiten.",
       { example: "WALZE + ZEBRA = WALZEBRA" },
-      "Du hast sechs Versuche. Grün: richtige Stelle. Gelb: an einer anderen Stelle. Grau: kein Treffer."
+      "Du hast sechs Versuche.",
+      { legend: "tiles" }
     ]
   },
   wortkasten: {
@@ -60,7 +61,7 @@ export const gameHelp = {
       "Bilde Wörter mit mindestens vier Buchstaben und nutze alle zwölf Buchstaben am Rand.",
       "Zwei aufeinanderfolgende Buchstaben dürfen nicht von derselben Kante stammen.",
       "Jedes neue Wort beginnt mit dem letzten Buchstaben des vorherigen.",
-      { example: "Nach HAUS beginnt das nächste Wort mit S." },
+      { example: "HAUS → SEIL: Das nächste Wort beginnt mit S, sofern die Kanten passen." },
       { hint: "Der Hinweis-Button fügt ein gültiges nächstes Wort ein." }
     ]
   },
@@ -92,8 +93,8 @@ export const gameHelp = {
     title: "So geht Wortcode",
     paragraphs: [
       "Errate das Wort. Nach jedem Versuch zeigen Zahlen, wie viele Buchstaben passen.",
-      "Grün: richtige Stelle.\nGelb: im Wort, aber an einer anderen Stelle.\nRot: kein Treffer.",
-      { example: "Lösung KATZE, Versuch RATEN: 2 grün, 1 gelb und 2 rot." },
+      { legend: "code" },
+      { example: "Lösung: KATZE · Versuch: RATEN\nA und T stehen richtig, E steht woanders. R und N sind nicht enthalten. Ergebnis: 2 grün, 1 gelb, 2 rot." },
       "Die Zahlen verraten nicht, welche Buchstaben gemeint sind. Tippe Buchstaben an, um eigene Markierungen zu setzen."
     ]
   }
