@@ -4,14 +4,14 @@ export const gameHelp = {
     paragraphs: [
       "Ordne alle Buchstaben zu einem gültigen Wort. Tippe oder ziehe sie in die Lösungszeile.",
       "Du hast fünf Fehlversuche. Auch andere gültige Lösungen zählen.",
-      "Ein Hinweis setzt einen Buchstaben an die richtige Stelle."
+      { hint: "Der Hinweis-Button setzt einen Buchstaben an die richtige Stelle." }
     ]
   },
   between: {
     title: "So geht Dazwischen",
     paragraphs: [
       "Finde das Wort in alphabetischer Reihenfolge. Nach jedem Versuch siehst du, ob es davor oder danach steht.",
-      "Beispiel: Zwischen APFEL und ZEBRA liegt BIRNE.",
+      { example: "Zwischen APFEL und ZEBRA liegt BIRNE." },
       "Die Zahlen zeigen, wie viele Wörter zwischen dem Ziel und den Grenzen liegen. Der Buchstabenstreifen zeigt mögliche Buchstaben an der gewählten Stelle."
     ]
   },
@@ -19,8 +19,8 @@ export const gameHelp = {
     title: "So geht Doppel",
     paragraphs: [
       "Finde das Wort, das mit beiden Seiten je ein neues Wort bildet.",
-      "Beispiel: KINDER + SPIEL + PLATZ ergibt Kinderspiel und Spielplatz.",
-      "Hinweise zeigen nacheinander Länge, Anfangsbuchstaben und Bedeutung."
+      { example: "KINDER + SPIEL + PLATZ ergibt Kinderspiel und Spielplatz." },
+      { hint: "Der Hinweis-Button zeigt nacheinander Länge, Anfangsbuchstaben und Bedeutung." }
     ]
   },
   galgenwort: {
@@ -34,7 +34,7 @@ export const gameHelp = {
     title: "So geht Formwort",
     paragraphs: [
       "Errate das Wort. Gleiche Formen stehen für gleiche Buchstaben, verschiedene Formen für verschiedene.",
-      "Beispiel: Bei EBBE sind die erste und letzte Form gleich, ebenso die beiden mittleren.",
+      { example: "Bei EBBE sind die erste und letzte Form gleich, ebenso die beiden mittleren." },
       "Grün: richtige Stelle. Gelb: im Wort, aber an einer anderen Stelle. Grau: kein Treffer."
     ]
   },
@@ -50,7 +50,7 @@ export const gameHelp = {
     title: "So geht Wortschmelze",
     paragraphs: [
       "Verbinde zwei Wörter mit je fünf Buchstaben. Die letzten zwei Buchstaben des ersten Worts sind die ersten zwei des zweiten.",
-      "Beispiel: WALZE + ZEBRA = WALZEBRA.",
+      { example: "WALZE + ZEBRA = WALZEBRA" },
       "Du hast sechs Versuche. Grün: richtige Stelle. Gelb: an einer anderen Stelle. Grau: kein Treffer."
     ]
   },
@@ -59,15 +59,17 @@ export const gameHelp = {
     paragraphs: [
       "Bilde Wörter mit mindestens vier Buchstaben und nutze alle zwölf Buchstaben am Rand.",
       "Zwei aufeinanderfolgende Buchstaben dürfen nicht von derselben Kante stammen.",
-      "Jedes neue Wort beginnt mit dem letzten Buchstaben des vorherigen: HAUS → S…",
-      "Ein Hinweis fügt ein gültiges nächstes Wort ein."
+      "Jedes neue Wort beginnt mit dem letzten Buchstaben des vorherigen.",
+      { example: "Nach HAUS beginnt das nächste Wort mit S." },
+      { hint: "Der Hinweis-Button fügt ein gültiges nächstes Wort ein." }
     ]
   },
   wabenwort: {
     title: "So geht Wabenwort",
     paragraphs: [
       "Finde Wörter mit mindestens vier Buchstaben. Der mittlere Buchstabe muss immer dabei sein; Buchstaben dürfen sich wiederholen.",
-      "Finde genug Wörter für Gold, um die Runde abzuschließen. Ein Hinweis fügt ein noch nicht gefundenes Wort hinzu."
+      "Finde genug Wörter für Gold, um die Runde abzuschließen.",
+      { hint: "Der Hinweis-Button fügt ein noch nicht gefundenes Wort hinzu." }
     ]
   },
   silbenmix: {
@@ -75,14 +77,14 @@ export const gameHelp = {
     paragraphs: [
       "Setze aus den Silben alle Wörter zusammen. Tippe oder ziehe die Silben in die Wortzeile und prüfe dein Wort.",
       "Richtige Wörter bleiben stehen; ihre Silben verschwinden aus dem Vorrat.",
-      "Hinweise markieren eine Startsilbe oder ein Silbenpaar oder decken ein Wort auf."
+      { hint: "Die Hinweis-Buttons markieren eine Startsilbe oder ein Silbenpaar oder decken ein Wort auf." }
     ]
   },
   wortleiter: {
     title: "So geht Wortleiter",
     paragraphs: [
       "Verwandle das Startwort in das Zielwort. Ändere pro Schritt genau einen Buchstaben; jedes neue Wort muss gültig sein.",
-      "Beispiel: HAUS → MAUS → MAIS.",
+      { example: "HAUS → MAUS → MAIS" },
       "Ein Wort darf in derselben Leiter nur einmal vorkommen. Mit „Zurück“ nimmst du den letzten Schritt zurück."
     ]
   },
@@ -91,7 +93,7 @@ export const gameHelp = {
     paragraphs: [
       "Errate das Wort. Nach jedem Versuch zeigen Zahlen, wie viele Buchstaben passen.",
       "Grün: richtige Stelle.\nGelb: im Wort, aber an einer anderen Stelle.\nRot: kein Treffer.",
-      "Beispiel: Bei Lösung KATZE und Versuch RATEN sind es 2 grün, 1 gelb und 2 rot.",
+      { example: "Lösung KATZE, Versuch RATEN: 2 grün, 1 gelb und 2 rot." },
       "Die Zahlen verraten nicht, welche Buchstaben gemeint sind. Tippe Buchstaben an, um eigene Markierungen zu setzen."
     ]
   }

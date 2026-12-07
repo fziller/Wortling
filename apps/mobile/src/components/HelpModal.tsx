@@ -1,4 +1,5 @@
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 
 import { HeaderActionButton } from "@/components/AppHeader";
@@ -6,7 +7,7 @@ import { tokens } from "@/design/tokens";
 
 type HelpModalProps = {
   title: string;
-  paragraphs: readonly string[];
+  paragraphs: readonly (string | { readonly example: string } | { readonly hint: string })[];
   visible: boolean;
   onClose: () => void;
 };
@@ -22,9 +23,21 @@ export function HelpModal({ title, paragraphs, visible, onClose }: HelpModalProp
         <Animated.View entering={FadeInDown.duration(tokens.motion.quick).withInitialValues({ transform: [{ translateY: 10 }] })} style={styles.card}>
           <Text style={styles.title}>{title}</Text>
           <ScrollView style={styles.content} contentContainerStyle={styles.paragraphs}>
-            {paragraphs.map((paragraph) => (
-              <Text key={paragraph} style={styles.body}>{paragraph}</Text>
-            ))}
+            {paragraphs.map((paragraph) => {
+              if (typeof paragraph === "string") return <Text key={paragraph} style={styles.body}>{paragraph}</Text>;
+              if ("example" in paragraph) return (
+                <View key={paragraph.example} style={styles.example}>
+                  <Text style={styles.exampleLabel}>Beispiel</Text>
+                  <Text style={styles.exampleText}>{paragraph.example}</Text>
+                </View>
+              );
+              return (
+                <View key={paragraph.hint} style={styles.hint}>
+                  <Ionicons name="bulb-outline" size={18} color={tokens.color.muted} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+                  <Text style={styles.hintText}><Text style={styles.hintLabel}>Hinweis: </Text>{paragraph.hint}</Text>
+                </View>
+              );
+            })}
           </ScrollView>
           <Pressable accessibilityRole="button" onPress={onClose} style={styles.closeButton}>
             <Text style={styles.closeText}>Alles klar</Text>
@@ -63,6 +76,33 @@ const styles = StyleSheet.create({
   body: {
     color: tokens.color.muted,
     ...tokens.typography.uiBody,
+  },
+  example: {
+    gap: tokens.space.xs,
+    padding: tokens.space.md,
+    borderRadius: tokens.radius.control,
+    backgroundColor: tokens.surface.subdued,
+  },
+  exampleLabel: {
+    color: tokens.color.primaryDark,
+    ...tokens.typography.uiLabel,
+  },
+  exampleText: {
+    color: tokens.color.ink,
+    ...tokens.typography.uiBody,
+  },
+  hint: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: tokens.space.sm,
+  },
+  hintText: {
+    flex: 1,
+    color: tokens.color.muted,
+    ...tokens.typography.uiBody,
+  },
+  hintLabel: {
+    fontFamily: tokens.font.ui.semibold,
   },
   closeButton: {
     minHeight: 52,
