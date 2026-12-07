@@ -5,7 +5,7 @@ import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import { HeaderActionButton } from "@/components/AppHeader";
 import { tokens } from "@/design/tokens";
 
-type HelpParagraph = string | { readonly example: string; readonly shapes?: readonly string[]; readonly letters?: readonly string[] } | { readonly hint: string } | { readonly legend: "tiles" | "code" };
+type HelpParagraph = string | { readonly example: string; readonly shapes?: readonly string[]; readonly letters?: readonly string[] } | { readonly hint: string } | { readonly legend: "tiles" | "code" } | { readonly codeExample: { readonly answer: string; readonly guess: string; readonly exact: number; readonly misplaced: number; readonly absent: number } };
 
 type HelpModalProps = {
   title: string;
@@ -27,6 +27,28 @@ export function HelpModal({ title, paragraphs, visible, onClose }: HelpModalProp
           <ScrollView style={styles.content} contentContainerStyle={styles.paragraphs}>
             {paragraphs.map((paragraph) => {
               if (typeof paragraph === "string") return <Text key={paragraph} style={styles.body}>{paragraph}</Text>;
+              if ("codeExample" in paragraph) {
+                const { answer, guess, exact, misplaced, absent } = paragraph.codeExample;
+                return (
+                  <View key={guess} style={styles.example}>
+                    <Text style={styles.exampleLabel}>Beispiel</Text>
+                    <Text style={styles.exampleText}>Lösung: {answer}</Text>
+                    <View accessible accessibilityLabel={`Versuch ${guess}. ${exact} grün, ${misplaced} gelb, ${absent} rot.`} style={styles.codeRow}>
+                      <View style={styles.codeLetters}>
+                        {Array.from(guess).map((letter, index) => (
+                          <View key={index} style={styles.codeLetterTile}><Text style={styles.codeLetter}>{letter}</Text></View>
+                        ))}
+                      </View>
+                      <View style={styles.codeFeedback}>
+                        {[{ value: exact, color: tokens.semantic.correct }, { value: misplaced, color: tokens.semantic.partial }, { value: absent, color: tokens.semantic.wrong }].map(({ value, color }, index) => (
+                          <View key={index} style={[styles.codeFeedbackBox, { backgroundColor: color }]}><Text style={styles.codeFeedbackText}>{value}</Text></View>
+                        ))}
+                      </View>
+                    </View>
+                    <Text style={styles.exampleText}>A und T stehen richtig, E steht woanders. R und N sind nicht enthalten.</Text>
+                  </View>
+                );
+              }
               if ("example" in paragraph) return (
                 <View key={paragraph.example} style={styles.example}>
                   <Text style={styles.exampleLabel}>Beispiel</Text>
@@ -111,6 +133,49 @@ const styles = StyleSheet.create({
   exampleText: {
     color: tokens.color.ink,
     ...tokens.typography.uiBody,
+  },
+  codeRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: tokens.space.xs,
+    marginVertical: tokens.space.xs,
+  },
+  codeLetters: {
+    flex: 1,
+    flexDirection: "row",
+    gap: 3,
+  },
+  codeLetterTile: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 38,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: tokens.radius.sm,
+    borderWidth: 2,
+    borderColor: tokens.color.line,
+    backgroundColor: tokens.surface.control,
+  },
+  codeLetter: {
+    color: tokens.color.ink,
+    fontSize: 18,
+    ...tokens.typography.gameLetter,
+  },
+  codeFeedback: {
+    flexDirection: "row",
+    gap: 4,
+  },
+  codeFeedbackBox: {
+    width: 24,
+    height: 28,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 6,
+  },
+  codeFeedbackText: {
+    color: tokens.text.inverse,
+    fontSize: tokens.type.small,
+    fontWeight: "900",
   },
   shapeRow: {
     flexDirection: "row",

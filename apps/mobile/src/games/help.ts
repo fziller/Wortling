@@ -94,7 +94,7 @@ export const gameHelp = {
     paragraphs: [
       "Errate das Wort. Nach jedem Versuch zeigen Zahlen, wie viele Buchstaben passen.",
       { legend: "code" },
-      { example: "Lösung: KATZE · Versuch: RATEN\nA und T stehen richtig, E steht woanders. R und N sind nicht enthalten. Ergebnis: 2 grün, 1 gelb, 2 rot." },
+      { codeExample: { answer: "KATZE", guess: "RATEN", exact: 2, misplaced: 1, absent: 2 } },
       "Die Zahlen verraten nicht, welche Buchstaben gemeint sind. Tippe Buchstaben an, um eigene Markierungen zu setzen."
     ]
   }
