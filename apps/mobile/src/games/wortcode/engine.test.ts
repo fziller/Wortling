@@ -16,6 +16,10 @@ describe("wortcode engine", () => {
     expect(evaluateGuess("abstand", "abstand")).toEqual({ exactMatches: 7, misplacedMatches: 0 });
   });
 
+  it("scores the help example", () => {
+    expect(evaluateGuess("katze", "raten")).toEqual({ exactMatches: 2, misplacedMatches: 1 });
+  });
+
   it("handles duplicate letters without reusing target letters", () => {
     expect(evaluateGuess("banane", "ananas")).toEqual({ exactMatches: 0, misplacedMatches: 4 });
     expect(evaluateGuess("massee", "assess")).toEqual({ exactMatches: 1, misplacedMatches: 3 });

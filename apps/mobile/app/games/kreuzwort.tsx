@@ -257,7 +257,7 @@ function CrosswordScreen() {
         {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : null}
       </View>
     </GameScreenFrame>
-    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus und prüfe jedes Wort. Richtig geprüfte Wörter sind gesperrt, auch an Kreuzungen.", "Fünf falsch geprüfte vollständige Wörter verlieren die Runde. Danach kannst du unbegrenzt weiterraten."]} onClose={help.close} />
+    <HelpModal visible={help.visible} title="Mini-Kreuzwort" paragraphs={["Fülle die Wörter mithilfe der Hinweise aus und prüfe sie. Richtig geprüfte Buchstaben bleiben gesperrt.", "Nach fünf falsch geprüften Wörtern ist die Runde verloren. Du kannst danach trotzdem weiterspielen."]} onClose={help.close} />
     <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
     <GameResultModal
       visible={resultVisible}

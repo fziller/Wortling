@@ -268,7 +268,7 @@ export default function WortsucheScreen() {
         {message ? <VideoText accessibilityLiveRegion="polite" style={styles.message}>{message}</VideoText> : null}
       </View>
     </GameScreenFrame>
-    <HelpModal visible={help.visible} title="Wortsuche" paragraphs={["Finde alle Wörter im Gitter. Sie können waagerecht, senkrecht oder diagonal und auch rückwärts stehen.", "Streiche über ein Wort oder tippe seinen Anfang und sein Ende an."]} onClose={help.close} />
+    <HelpModal visible={help.visible} title="Wortsuche" paragraphs={["Finde alle Wörter im Gitter. Sie können waagerecht, senkrecht, diagonal oder rückwärts stehen.", "Streiche über ein Wort oder tippe Anfang und Ende an."]} onClose={help.close} />
     <ConfirmModal visible={confirm} title="Lösung anzeigen?" message="Die Runde zählt dann nicht als gelöst." confirmLabel="Lösung anzeigen" onCancel={() => setConfirm(false)} onConfirm={reveal} />
     <GameResultModal visible={resultVisible} title="Wortsuche" gameId={GAME_ID} dateKey={dateKey} outcome={state.status} success={state.status === "won"} message={state.status === "won" ? "Du hast alle Wörter gefunden." : "Die Lösung wurde aufgedeckt."} stats={[{ label: "Gefunden", value: state.found.length }, { label: "Versuche", value: state.attempts }]} actionLabel="Neues Rätsel" onViewGrid={() => setResultVisible(false)} onHome={() => router.replace("/")} onNext={next}
       onViewed={() => captureEvent(posthog, "result_viewed", { gameId: GAME_ID, dateKey, scope: "game", outcome: state.status, success: state.status === "won" })}

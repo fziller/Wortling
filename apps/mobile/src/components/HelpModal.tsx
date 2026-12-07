@@ -1,4 +1,4 @@
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 
 import { HeaderActionButton } from "@/components/AppHeader";
@@ -21,9 +21,11 @@ export function HelpModal({ title, paragraphs, visible, onClose }: HelpModalProp
       <Animated.View entering={FadeIn.duration(tokens.motion.quick)} style={styles.backdrop}>
         <Animated.View entering={FadeInDown.duration(tokens.motion.quick).withInitialValues({ transform: [{ translateY: 10 }] })} style={styles.card}>
           <Text style={styles.title}>{title}</Text>
-          {paragraphs.map((paragraph) => (
-            <Text key={paragraph} style={styles.body}>{paragraph}</Text>
-          ))}
+          <ScrollView style={styles.content} contentContainerStyle={styles.paragraphs}>
+            {paragraphs.map((paragraph) => (
+              <Text key={paragraph} style={styles.body}>{paragraph}</Text>
+            ))}
+          </ScrollView>
           <Pressable accessibilityRole="button" onPress={onClose} style={styles.closeButton}>
             <Text style={styles.closeText}>Alles klar</Text>
           </Pressable>
@@ -42,9 +44,16 @@ const styles = StyleSheet.create({
   },
   card: {
     gap: tokens.space.md,
+    maxHeight: "90%",
     padding: tokens.space.lg,
     borderRadius: tokens.radius.surface,
     backgroundColor: tokens.surface.raised,
+  },
+  content: {
+    flexShrink: 1,
+  },
+  paragraphs: {
+    gap: tokens.space.md,
   },
   title: {
     color: tokens.color.ink,
