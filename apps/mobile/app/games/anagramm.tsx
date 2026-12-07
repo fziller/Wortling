@@ -285,6 +285,7 @@ export default function AnagrammScreen() {
   return (
     <GameScreenFrame
       dimVideoBackground
+      contentScroll
       actions={<View style={styles.actions}>{state.status === "playing" ? <SmallGameAction disabled={hintDisabled} label={hintLabel} onPress={useHint} /> : null}{state.status === "playing" && !dailyScope ? <SmallGameAction label="Lösung anzeigen" onPress={() => setGiveUpVisible(true)} variant="reveal" /> : null}</View>}
       keyboard={{ disabled: state.status !== "playing", onBackspace: () => undefined, onLetter: () => undefined, onSubmit: submit, showBackspace: false, showLetters: false, showSubmit: true, submitDisabled: !canSubmit }}
       onBack={goBack}
@@ -295,8 +296,11 @@ export default function AnagrammScreen() {
     >
       <View style={styles.content}>
         <VideoText style={styles.label}>BUCHSTABEN</VideoText>
-        <View style={[styles.tiles, { gap: tileLayout.gap + 3 }]}>
-          {puzzle.shuffledLetters.map((letter, index) => <DraggableTile disabled={state.status !== "playing" || usedTiles.has(index)} key={`${letter}-${index}`} onDrop={(x, y) => dropPoolTile(index, x, y)} style={tileWrapperStyle}><LetterTile disabled={state.status !== "playing" || usedTiles.has(index)} label={letter} minHeight={tileMinHeight} onPress={() => place(index)} textSize={tileLayout.fontSize + 3} /></DraggableTile>)}
+        <View style={styles.letterCircle}>
+          {puzzle.shuffledLetters.map((letter, index) => {
+            const angle = (index * 2 * Math.PI) / puzzle.shuffledLetters.length - Math.PI / 2;
+            return <View key={`${letter}-${index}`} style={[styles.circleTile, { left: 85 + 80 * Math.cos(angle), top: 85 + 80 * Math.sin(angle) }]}><DraggableTile disabled={state.status !== "playing" || usedTiles.has(index)} onDrop={(x, y) => dropPoolTile(index, x, y)} style={styles.circleTileInner}><LetterTile disabled={state.status !== "playing" || usedTiles.has(index)} label={letter} minHeight={50} onPress={() => place(index)} textSize={tileLayout.fontSize + 3} /></DraggableTile></View>;
+          })}
         </View>
         <VideoText style={styles.label}>LÖSUNG</VideoText>
         <ShakeView trigger={shakeTick}>
@@ -343,6 +347,9 @@ const styles = StyleSheet.create({
   content: { flex: 1, gap: tokens.space.md, justifyContent: "center" },
   label: { color: tokens.color.muted, fontFamily: tokens.font.ui.semibold, fontSize: 11, letterSpacing: 1, textAlign: "center" },
   tiles: { flexDirection: "row", justifyContent: "center" },
+  letterCircle: { alignSelf: "center", height: 220, width: 220 },
+  circleTile: { position: "absolute", height: 50, width: 50 },
+  circleTileInner: { flex: 1 },
   draggableTile: { flex: 1, minWidth: 0 }, tilePressable: { flex: 1, minWidth: 0 },
   tile: { alignItems: "center", backgroundColor: tokens.surface.control, borderColor: tokens.border.control, borderRadius: tokens.radius.sm, borderWidth: 2, flex: 1, justifyContent: "center", minWidth: 0 },
   tileText: { color: tokens.color.ink, ...tokens.typography.gameLetter },
